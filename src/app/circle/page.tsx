@@ -42,7 +42,7 @@ export default function CirclePage() {
           <WaitlistForm list="circle" button="Ask for an invitation" />
         </div>
       </section>
-      <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-3 rounded-3xl bg-[#1c1d22] p-7 text-[#e9e9ee]">
+      <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-3 rounded-3xl bg-feature p-7 text-feature-ink">
         <h2 className="text-lg font-semibold">Need to talk to someone now?</h2>
         <p className="leading-relaxed text-[#c3c5d0]">
           Free call or text <strong className="text-white">1737</strong> any time to reach a trained counsellor. In an

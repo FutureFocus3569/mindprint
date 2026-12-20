@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/unbounded";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/sora";
+import "@fontsource-variable/manrope";
 import "@fontsource/atkinson-hyperlegible/400.css";
 import "@fontsource/atkinson-hyperlegible/700.css";
 import "./globals.css";
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className="h-full antialiased">
+    <html lang="en" data-brand="aurora" data-theme="dark" suppressHydrationWarning className="h-full antialiased">
       <head>
         {/* Applies saved comfort settings before first paint, so there is no flash. */}
         <script dangerouslySetInnerHTML={{ __html: COMFORT_BOOT_SCRIPT }} />

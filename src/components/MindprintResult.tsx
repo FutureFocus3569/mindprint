@@ -38,11 +38,13 @@ export function MindprintResult({ art, traits, hiddenOnCard, headline, onToggleC
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#121318";
+    // Share cards always use Aurora, Mindprint's public look.
+    ctx.fillStyle = "#0e1024";
     ctx.fillRect(0, 0, W, H);
-    const glow = ctx.createRadialGradient(W / 2, 560, 40, W / 2, 560, 520);
-    glow.addColorStop(0, "#23233a");
-    glow.addColorStop(1, "#121318");
+    const glow = ctx.createRadialGradient(W / 2, 560, 40, W / 2, 560, 560);
+    glow.addColorStop(0, "rgba(124,245,210,0.30)");
+    glow.addColorStop(0.45, "rgba(140,124,255,0.22)");
+    glow.addColorStop(1, "#0e1024");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
@@ -54,15 +56,15 @@ export function MindprintResult({ art, traits, hiddenOnCard, headline, onToggleC
 
     await document.fonts.ready;
     ctx.textAlign = "center";
-    ctx.fillStyle = "#e9e9ee";
-    ctx.font = '300 58px "Fraunces Variable", Georgia, serif';
+    ctx.fillStyle = "#eef0ff";
+    ctx.font = '400 58px "Space Grotesk Variable", system-ui, sans-serif';
     wrapText(ctx, title, W / 2, 1040, 900, 66);
-    ctx.fillStyle = "#b3a6ff";
-    ctx.font = '500 30px "Inter Variable", system-ui, sans-serif';
+    ctx.fillStyle = "#7cf5d2";
+    ctx.font = '500 30px "Space Grotesk Variable", system-ui, sans-serif';
     const names = shown.map((s) => getCharacteristic(s)?.name).filter(Boolean).join("  ·  ");
     if (names) wrapText(ctx, names, W / 2, 1200, 940, 40);
-    ctx.fillStyle = "#a2a5b4";
-    ctx.font = '400 26px "Inter Variable", system-ui, sans-serif';
+    ctx.fillStyle = "#9ea3cc";
+    ctx.font = '400 26px "Space Grotesk Variable", system-ui, sans-serif';
     ctx.fillText("My Mindprint  ·  self-described, not a diagnosis", W / 2, 1300);
 
     const a = document.createElement("a");

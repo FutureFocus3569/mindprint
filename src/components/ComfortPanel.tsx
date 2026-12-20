@@ -2,6 +2,9 @@
 
 import { useRef, useState } from "react";
 import {
+  BRANDS,
+  NATURAL_THEME,
+  type Brand,
   applyComfort,
   COMFORT_KEY,
   DEFAULT_COMFORT,
@@ -16,6 +19,7 @@ type Option<K extends keyof ComfortSettings> = {
 };
 
 const GROUPS = [
+  { key: "brand", legend: "Look", choices: BRANDS.map((b) => ({ value: b.value, label: b.label })) },
   { key: "theme", legend: "Colour", choices: [{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }] },
   { key: "motion", legend: "Motion", choices: [{ value: "on", label: "Gentle motion" }, { value: "off", label: "No motion" }] },
   { key: "text", legend: "Text size", choices: [{ value: "normal", label: "Normal" }, { value: "large", label: "Large" }, { value: "larger", label: "Larger" }] },
@@ -30,6 +34,7 @@ export function ComfortButton() {
 
   function update<K extends keyof ComfortSettings>(key: K, value: ComfortSettings[K]) {
     const next = { ...settings, [key]: value };
+    if (key === "brand") next.theme = NATURAL_THEME[value as Brand];
     setSettings(next);
     applyComfort(next);
     try {
@@ -96,6 +101,13 @@ export function ComfortButton() {
                         onChange={() => update(g.key, c.value)}
                         className="sr-only"
                       />
+                      {g.key === "brand" && (
+                        <span
+                          aria-hidden="true"
+                          className="mr-2 size-4 rounded-full border border-line-strong"
+                          style={{ background: BRANDS.find((b) => b.value === c.value)?.swatch }}
+                        />
+                      )}
                       {c.label}
                     </label>
                   );

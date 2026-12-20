@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandPicker } from "@/components/BrandPicker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CHARACTERISTICS } from "@/lib/characteristics";
@@ -115,6 +116,7 @@ export function MindprintJourney() {
                 <li>No scores, no diagnosis, no labels you didn’t choose.</li>
               </ul>
             </div>
+            <BrandPicker />
             <div className="flex flex-wrap gap-3">
               <button type="button" onClick={() => go({ kind: "dimension", index: 0 })} className="min-h-13 rounded-full bg-accent-fill px-7 text-[17px] font-medium text-accent-ink">
                 {Object.keys(answers).length ? "Continue my Mindprint" : "Begin"}

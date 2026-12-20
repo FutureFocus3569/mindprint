@@ -12,7 +12,7 @@ export const EVIDENCE: Record<
   clinical: {
     label: "Clinical diagnosis",
     meaning: "Defined in diagnostic manuals and assessed by clinicians.",
-    dot: "#1c1d22",
+    dot: "var(--ink)",
   },
   research: {
     label: "Research concept",

@@ -122,7 +122,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto flex max-w-[1240px] flex-wrap gap-6 px-6 pb-28 sm:px-8">
-        <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-4 rounded-3xl bg-[#1c1d22] p-10 text-[#e9e9ee]">
+        <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-4 rounded-3xl bg-feature p-10 text-feature-ink">
           <span className="text-[13px] font-medium uppercase tracking-[0.08em] text-[#b3a6ff]">From the research</span>
           <h2 className="font-display text-3xl">Not everybody has an inner voice</h2>
           <p className="text-[17px] leading-relaxed text-[#c3c5d0]">

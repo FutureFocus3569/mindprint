@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Discover the uniqueness of your mind. Find what connects you to others.",
     start_url: "/",
     display: "standalone",
-    background_color: "#121318",
-    theme_color: "#121318",
+    background_color: "#0e1024",
+    theme_color: "#0e1024",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
