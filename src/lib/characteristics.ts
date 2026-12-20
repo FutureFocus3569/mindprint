@@ -17,7 +17,7 @@ export type Characteristic = {
   /** One-line hook used on cards and the homepage. */
   question?: string;
   summary: string;
-  /** Pages carry this until an expert reviewer signs them off. */
+  /** Kept for a possible future review; pages currently say "not expert-reviewed" (no reviewer planned). */
   reviewStatus: "in-progress" | "reviewed";
   contentNote?: string;
   experiences?: string[];
@@ -30,7 +30,7 @@ export type Characteristic = {
 /**
  * Launch library. Only fully written pages are published; the rest are listed
  * as "coming soon" so the library shows its shape without thin content.
- * Evidence placements are a first draft for expert review (see the plan doc).
+ * Evidence placements are written by the Mindprint team from the linked research. Not expert-reviewed.
  */
 export const CHARACTERISTICS: Characteristic[] = [
   {

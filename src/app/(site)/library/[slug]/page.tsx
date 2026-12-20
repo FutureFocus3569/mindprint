@@ -31,7 +31,7 @@ export default async function CharacteristicPage({ params }: PageProps<"/library
           <div className="flex flex-wrap gap-2.5">
             <EvidenceTag status={c.evidence} suffix={c.evidence === "clinical" ? "" : ", not a diagnosis"} />
             <span className="inline-flex items-center rounded-full border border-line-strong px-3 py-1 text-[13px] text-ink-quiet">
-              {c.reviewStatus === "reviewed" ? "Expert reviewed" : "Evidence-linked · review in progress"}
+              Evidence-linked · not expert-reviewed
             </span>
           </div>
           {c.contentNote && (
@@ -62,7 +62,7 @@ export default async function CharacteristicPage({ params }: PageProps<"/library
               ))}
             </div>
             <p className="text-[13px] text-ink-faint">
-              Illustrative descriptions written by our editors, based on published accounts. Real stories from members
+              Illustrative descriptions written by the Mindprint team, based on published accounts. Real stories from members
               will appear here with their permission.
             </p>
           </section>
@@ -104,8 +104,10 @@ export default async function CharacteristicPage({ params }: PageProps<"/library
         ) : (
           <p className="text-sm text-ink-quiet">Sources are being gathered for this page.</p>
         )}
-        <p className="mt-2.5 text-[13px] text-ink-faint">
-          <a href={`mailto:hello@example.com?subject=Correction: ${encodeURIComponent(c.name)}`}>Suggest a correction</a>
+        <p className="mt-2.5 text-[13px] leading-normal text-ink-faint">
+          Written by the Mindprint team from the research linked above. It hasn’t been checked by an independent expert,
+          so if you spot something wrong, please{" "}
+          <a href={`mailto:hello@example.com?subject=Correction: ${encodeURIComponent(c.name)}`}>suggest a correction</a>.
         </p>
         <p className="mt-3.5 border-t border-line pt-3.5 text-[13px] leading-normal text-ink-faint">
           Mindprint does not diagnose. If something here worries you, talk to a GP or a psychologist.
