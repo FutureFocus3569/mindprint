@@ -5,6 +5,7 @@ export const metadata: Metadata = { title: "Your privacy" };
 const POINTS = [
   ["Your answers stay on your device", "Until you choose to save to an account, your Mindprint answers are stored only in this browser. We never see them."],
   ["Private by default", "Nothing about your Mindprint is shared unless you make a share card, and you choose every trait it shows."],
+  ["Waitlists", "If you join a waitlist, we keep your email and, for Find my people, only the traits, interests and connection style you ticked. They're used only to contact you or introduce you, and only staff can see them. Email us to be removed."],
   ["No selling, no advertising", "We will never sell your information or use it for advertising."],
   ["No diagnosis", "Mindprint is for reflection. It does not diagnose, screen for or treat any condition."],
   ["Delete any time", "You can delete your Mindprint from this device at any time from your Mindprint page."],

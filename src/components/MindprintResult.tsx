@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { getCharacteristic } from "@/lib/characteristics";
 import type { MindprintArt as Art } from "@/lib/mindprint/engine";
 import { MindprintArt } from "./MindprintArt";
+import { WaitlistForm } from "./WaitlistForm";
+import { PREVALENCE } from "@/lib/prevalence";
 
 type Props = {
   art: Art;
@@ -131,13 +133,52 @@ export function MindprintResult({ art, traits, hiddenOnCard, headline, onToggleC
           </div>
           <p role="status" className="min-h-5 text-sm text-ink-quiet">{status}</p>
 
+          <section aria-labelledby="not-alone" className="flex flex-col gap-4 rounded-[20px] border border-line bg-surface-solid p-6">
+            <h2 id="not-alone" className="font-display text-3xl font-light">You’re not alone</h2>
+            {traits.some((t) => PREVALENCE[t]) ? (
+              <ul className="flex flex-col gap-3">
+                {traits
+                  .filter((t) => PREVALENCE[t])
+                  .map((t) => {
+                    const p = PREVALENCE[t];
+                    return (
+                      <li key={t} className="flex flex-col gap-0.5 text-[16px] leading-relaxed">
+                        <span>
+                          <strong className="font-semibold text-lavender">{p.figure}</strong> {p.detail}
+                        </span>
+                        <a href={p.url} target="_blank" rel="noreferrer" className="text-[13px] text-ink-faint">
+                          Research estimate: {p.source}
+                        </a>
+                      </li>
+                    );
+                  })}
+              </ul>
+            ) : (
+              <p className="text-[16px] leading-relaxed text-ink-quiet">
+                Every way of thinking you described is shared by many others. As Mindprint grows, you’ll see how many
+                members share yours.
+              </p>
+            )}
+          </section>
+
+          <section aria-labelledby="find-people" className="wash flex flex-col gap-4 rounded-[20px] p-6">
+            <div className="flex flex-col gap-2">
+              <h2 id="find-people" className="font-display text-3xl font-light">Find my people</h2>
+              <p className="text-[16px] leading-relaxed text-ink-quiet">
+                Want a friend whose mind works like yours? Mindprint can introduce you to people who share your quirks
+                and interests, by pseudonym only. Nobody can contact you unless you both say yes. Always free.
+              </p>
+            </div>
+            <WaitlistForm list="find_my_people" button="Count me in" traits={traits} />
+          </section>
+
           <div className="flex flex-col gap-2 rounded-[20px] border border-line p-5 text-sm leading-relaxed text-ink-quiet">
             <p>
               <strong className="text-ink">Saved on this device only.</strong> Saving to an account, so you can open it
               anywhere, is coming soon.
             </p>
             <p>
-              Want to go deeper? The full Mindprint report is coming. <Link href="/report">Join the waitlist</Link>
+              Want to go deeper? The full Mindprint report is coming. <Link href="/report">Join the report waitlist</Link>
             </p>
             <p>
               <button type="button" onClick={onDelete} className="underline">Delete my Mindprint from this device</button>

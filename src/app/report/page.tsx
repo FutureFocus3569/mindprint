@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WaitlistForm } from "@/components/WaitlistForm";
 
 export const metadata: Metadata = { title: "The Mindprint report" };
 
@@ -27,7 +28,8 @@ export default function ReportPage() {
       </ul>
       <div className="wash flex flex-col gap-2 rounded-3xl p-8">
         <p className="font-display text-3xl">NZ$29, one-off</p>
-        <p className="text-ink-quiet">The report is being written. The waitlist opens soon.</p>
+        <p className="mb-3 text-ink-quiet">The report is being written. Join the waitlist and we&apos;ll tell you first.</p>
+        <WaitlistForm list="report" button="Join the waitlist" />
       </div>
     </main>
   );

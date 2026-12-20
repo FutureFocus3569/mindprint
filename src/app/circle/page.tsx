@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WaitlistForm } from "@/components/WaitlistForm";
 
 export const metadata: Metadata = { title: "The founding circle" };
 
@@ -34,11 +35,11 @@ export default function CirclePage() {
           </ul>
         </div>
         <div className="flex flex-col gap-2 rounded-3xl border border-line bg-surface p-8">
-          <h2 className="text-xl font-semibold">Invitations open soon</h2>
-          <p className="text-ink-quiet">
-            We&apos;re setting the circle up carefully. Make your Mindprint now, and you&apos;ll be among the first invited when
-            it opens.
+          <h2 className="text-xl font-semibold">Ask to join</h2>
+          <p className="mb-3 text-ink-quiet">
+            We&apos;re setting the circle up carefully. Leave your email and you&apos;ll be among the first invited.
           </p>
+          <WaitlistForm list="circle" button="Ask for an invitation" />
         </div>
       </section>
       <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-3 rounded-3xl bg-[#1c1d22] p-7 text-[#e9e9ee]">
