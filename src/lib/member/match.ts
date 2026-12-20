@@ -1,14 +1,15 @@
 import { WAVELENGTHS, type Wavelength } from "./sample";
 
 /**
- * Preview matching: words plus a small synonym map, so "food when I forget" finds ADHD and cooking.
+ * Preview matching: words plus a small synonym map, so "my brain forgets to eat" finds Body signals.
  * The real version will match on meaning (text embeddings in Supabase), not just shared words.
  */
 const GROUPS = [
-  ["cook", "cooking", "food", "meal", "meals", "recipe", "recipes", "kitchen", "eat", "eating", "dinner"],
+  ["cook", "cooking", "food", "meal", "meals", "recipe", "recipes", "kitchen", "eating", "dinner", "safe"],
   ["draw", "drawing", "paint", "painting", "art", "artist", "sketch", "create", "creative", "faces"],
   ["aphantasia", "picture", "imagine", "imagery", "visualise", "visualize", "mind's", "minds", "eye"],
-  ["adhd", "attention", "focus", "hyperfocus", "forget", "forgetting", "distracted"],
+  ["adhd", "attention", "focus", "hyperfocus", "distracted"],
+  ["hunger", "hungry", "eat", "forget", "forgets", "forgetting", "thirst", "thirsty", "signals", "interoception", "body", "notice", "noticing"],
   ["autism", "autistic", "asd"],
   ["sensory", "noise", "noisy", "sound", "sounds", "light", "lights", "texture", "textures", "overload", "loud", "misophonia"],
   ["diagnosis", "diagnosed", "late", "adult", "identified", "finding", "realised", "realized"],
