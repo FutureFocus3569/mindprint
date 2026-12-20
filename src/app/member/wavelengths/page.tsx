@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ForYou } from "@/components/member/ForYou";
 import { ACTIVITY_LABEL, WAVELENGTHS, type Wavelength } from "@/lib/member/sample";
 
 export const metadata: Metadata = { title: "Wavelengths" };
@@ -30,8 +31,9 @@ export default function WavelengthsPage() {
         <h2 id="mine" className="text-xs font-medium uppercase tracking-[0.08em] text-lavender">Yours</h2>
         {mine.map((w) => <Row key={w.slug} w={w} />)}
       </section>
+      <ForYou />
       <section aria-labelledby="more" className="flex flex-col gap-3">
-        <h2 id="more" className="text-xs font-medium uppercase tracking-[0.08em] text-lavender">You might like</h2>
+        <h2 id="more" className="text-xs font-medium uppercase tracking-[0.08em] text-lavender">All Wavelengths</h2>
         {more.map((w) => <Row key={w.slug} w={w} />)}
       </section>
       <Link href="/member/wavelengths/new" className="flex min-h-13 items-center justify-center rounded-full border border-dashed border-line-strong text-ink-quiet no-underline">

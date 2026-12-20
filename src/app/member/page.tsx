@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MyPrint } from "@/components/member/MyPrint";
 import { PersonPrint } from "@/components/member/PersonPrint";
+import { ForYouToday } from "@/components/member/ForYou";
 import { TodayQuestion } from "@/components/member/TodayQuestion";
 import { ME, TWINS, WAVELENGTHS } from "@/lib/member/sample";
 
@@ -43,6 +44,7 @@ export default function TodayPage() {
           <div className="rounded-3xl border border-line bg-surface p-5 md:p-6">
             <TodayQuestion />
           </div>
+          {fresh.length === 0 && <ForYouToday />}
           {fresh.map((w) => (
             <Link key={w.slug} href={`/member/wavelengths/${w.slug}`} className="flex flex-col gap-2 rounded-3xl border border-line bg-surface p-5 text-ink no-underline md:p-6">
               <span className="text-xs font-medium uppercase tracking-[0.08em] text-lavender">New in your Wavelengths</span>

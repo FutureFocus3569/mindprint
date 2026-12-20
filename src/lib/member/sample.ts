@@ -40,6 +40,8 @@ export type Wavelength = {
   slug: string;
   activity: Activity;
   keywords: string;
+  /** Spaces about a diagnosis or identity are never suggested automatically; people find them themselves. */
+  aboutALabel?: boolean;
   name: string;
   about: string;
   host: string;
@@ -169,6 +171,7 @@ export const WAVELENGTHS: Wavelength[] = [
   },
   {
     slug: "late-diagnosed",
+    aboutALabel: true,
     activity: "busy",
     keywords: "late diagnosis diagnosed adult autism adhd identity finding out 30s 40s self-identified",
     name: "Found out later",
