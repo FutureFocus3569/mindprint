@@ -32,10 +32,14 @@ export default function WavelengthsPage() {
         {mine.map((w) => <Row key={w.slug} w={w} />)}
       </section>
       <ForYou />
-      <section aria-labelledby="more" className="flex flex-col gap-3">
-        <h2 id="more" className="text-xs font-medium uppercase tracking-[0.08em] text-lavender">All Wavelengths</h2>
-        {more.map((w) => <Row key={w.slug} w={w} />)}
-      </section>
+      <details className="group rounded-3xl border border-line">
+        <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between px-5 text-ink">
+          Browse all Wavelengths <span aria-hidden="true" className="text-ink-faint group-open:rotate-90">›</span>
+        </summary>
+        <div className="flex flex-col gap-3 px-3 pb-3">
+          {more.map((w) => <Row key={w.slug} w={w} />)}
+        </div>
+      </details>
       <Link href="/member/wavelengths/new" className="flex min-h-13 items-center justify-center rounded-full border border-dashed border-line-strong text-ink-quiet no-underline">
         + Start a Wavelength
       </Link>
