@@ -4,6 +4,7 @@ import { PersonPrint } from "@/components/member/PersonPrint";
 import { ForYouToday } from "@/components/member/ForYou";
 import { TodayQuestion } from "@/components/member/TodayQuestion";
 import { ME, TWINS, WAVELENGTHS } from "@/lib/member/sample";
+import { TodaySync } from "@/components/account/MemberBits";
 
 export default function TodayPage() {
   const twin = TWINS.find((t) => t.unread);
@@ -27,6 +28,7 @@ export default function TodayPage() {
       </section>
 
       <section aria-labelledby="today-heading" className="flex min-w-0 flex-1 flex-col gap-4">
+        <TodaySync />
         <h2 id="today-heading" className="text-ink-faint">Three things today. That’s all.</h2>
 
         {twin && (

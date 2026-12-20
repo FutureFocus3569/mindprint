@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MyPrint } from "@/components/member/MyPrint";
 import { getCharacteristic } from "@/lib/characteristics";
 import { ME } from "@/lib/member/sample";
+import { MeAccount } from "@/components/account/MemberBits";
 
 export const metadata: Metadata = { title: "Me" };
 
@@ -37,7 +38,7 @@ export default function MePage() {
         ))}
       </nav>
       <p className="text-center text-sm text-ink-faint">Look and comfort settings are in the Comfort button at the top.</p>
-      <Link href="/" className="self-center text-sm">Sign out</Link>
+      <MeAccount />
     </div>
   );
 }

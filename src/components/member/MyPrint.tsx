@@ -6,7 +6,10 @@ import { generateMindprint } from "@/lib/mindprint/engine";
 import { loadMindprint } from "@/lib/mindprint/storage";
 import { ME, sampleAnswers } from "@/lib/member/sample";
 
-const noop = () => () => {};
+const noop = (cb: () => void) => {
+  window.addEventListener("storage", cb);
+  return () => window.removeEventListener("storage", cb);
+};
 const read = () => {
   const saved = loadMindprint();
   return saved ? JSON.stringify(saved.answers) : null;

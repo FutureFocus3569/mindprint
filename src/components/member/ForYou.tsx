@@ -7,7 +7,10 @@ import { similarWavelengths } from "@/lib/member/match";
 import { ACTIVITY_LABEL, ME, type Wavelength } from "@/lib/member/sample";
 import { loadMindprint } from "@/lib/mindprint/storage";
 
-const noop = () => () => {};
+const noop = (cb: () => void) => {
+  window.addEventListener("storage", cb);
+  return () => window.removeEventListener("storage", cb);
+};
 const readTraits = () => JSON.stringify(loadMindprint()?.traits ?? null);
 
 /** Wavelengths picked from the experiences someone confirmed in their Mindprint. */
