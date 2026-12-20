@@ -18,6 +18,9 @@ export function SiteFooter() {
         <span className="flex gap-5">
           <Link href="/privacy">Privacy</Link>
           <Link href="/library">Library</Link>
+          <a href="https://www.instagram.com/mindprint.world/" target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
         </span>
       </div>
     </footer>
