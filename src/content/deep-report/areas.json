@@ -1,0 +1,161 @@
+{
+  "_about": "Deep Report area introductions. One per Mindprint area. 'glance' gives one sentence for where the person's answers in this area mostly sit: towards the left-hand descriptions, in between, or towards the right-hand ones. DRAFT for adviser and psychologist review. 'familiar' holds a light, relatable 'Sound familiar?' moment for each side of the area (written examples, not real member stories). Areas in the middle use the line for whichever side the answers lean towards.",
+  "areas": {
+    "imagination": {
+      "name": "Imagination",
+      "intro": "Imagination is how your mind brings back or invents things that aren't in front of you: places, voices, scenes and possibilities. Some people see and hear things vividly in their mind, and others know things without any pictures or sounds at all. Both are complete, working ways to imagine.",
+      "glance": {
+        "left": "Your imagination seems to work mostly through knowing and ideas rather than pictures and sounds.",
+        "middle": "Your imagination seems to move between knowing and picturing, depending on what you're thinking about.",
+        "right": "Your imagination seems rich with pictures, sounds and scenes."
+      },
+      "familiar": {
+        "left": "Someone says 'close your eyes and picture a beach', and you close your eyes and think about the concept of sand.",
+        "right": "You re-watched an entire argument in your head in the shower, and you won it, in high definition."
+      }
+    },
+    "inner": {
+      "name": "Inner world",
+      "intro": "Your inner world is what it's like inside your own head and body: whether thinking feels like words or something wordless, how busy or quiet your mind is, and how clearly you notice signals like hunger or tiredness.",
+      "glance": {
+        "left": "Your inner world sounds quiet, wordless and calm, and body signals may be easy to miss.",
+        "middle": "Your inner world sounds like a mix of words and quiet, busy and calm.",
+        "right": "Your inner world sounds full of words and thoughts, and you notice your body's signals clearly."
+      },
+      "familiar": {
+        "left": "Someone asks 'What are you thinking?' and the honest answer is 'Nothing. Genuinely nothing.'",
+        "right": "It's 2am and your brain has decided now is the moment to review a conversation from 2014."
+      }
+    },
+    "communication": {
+      "name": "Communication",
+      "intro": "Communication covers how you like to give and receive messages: plainly or with nuance, in writing or out loud, and how social chit-chat feels. No style is the right one. Things go best when people know each other's style.",
+      "glance": {
+        "left": "You seem to prefer clear, direct communication, often in writing, and small talk can feel like hard work.",
+        "middle": "You seem comfortable with more than one communication style, depending on the person and the moment.",
+        "right": "You seem at home with nuance, conversation and easy social chat."
+      },
+      "familiar": {
+        "left": "Someone said 'We should get coffee sometime', so you got your calendar out.",
+        "right": "You read a one-word text five times, trying to work out the tone of 'Ok.'"
+      }
+    },
+    "memory": {
+      "name": "Memory",
+      "intro": "People remember in very different ways. Some relive events like a film, and others simply know what happened. Some hold the big picture and others the tiny details. Faces can be easy or surprisingly hard. These are differences in style, not in how much someone cares.",
+      "glance": {
+        "left": "Your memory seems to work through facts and the big picture, and faces may take more effort.",
+        "middle": "Your memory seems to blend facts and vivid moments, big picture and detail.",
+        "right": "Your memory seems vivid and detailed, and faces come easily."
+      },
+      "familiar": {
+        "left": "A friend says 'Remember that amazing day at the beach?' You remember that it happened. You'll take their word on 'amazing'.",
+        "right": "You can't remember why you walked into the kitchen, but you know exactly what your teacher wore in 2009."
+      }
+    },
+    "senses": {
+      "name": "Senses",
+      "intro": "Everyone's senses are tuned differently. Sounds, textures and strong sensations can fade into the background for one person and fill the whole world for another. Some people look for intense sensations, and others protect themselves from them.",
+      "glance": {
+        "left": "Your senses seem to sit in the background, and you may prefer gentler sensations.",
+        "middle": "Your senses seem to vary, noticing some things strongly and others hardly at all.",
+        "right": "Your senses seem finely tuned. Sound and texture matter, and you may enjoy strong sensations."
+      },
+      "familiar": {
+        "left": "Someone asks if the music is too loud, and you realise there was music.",
+        "right": "One clock was ticking in the room. Just one. It was all you could hear for the entire meeting."
+      }
+    },
+    "attention": {
+      "name": "Attention",
+      "intro": "Attention is where your mind goes and how it moves. Some minds spread lightly across many things, and others pour deeply into one. Switching can feel easy or jarring, and time can tick along or vanish completely when you're absorbed.",
+      "glance": {
+        "left": "Your attention seems to move flexibly across many things, and switching comes fairly easily.",
+        "middle": "Your attention seems to move between spreading wide and diving deep.",
+        "right": "Your attention seems to pour deeply into one thing at a time. Interruptions can jar, and time can disappear."
+      },
+      "familiar": {
+        "left": "You had eleven browser tabs open, and you were genuinely using all of them.",
+        "right": "You sat down to check one thing about octopuses, and now it's dark outside and you're an octopus expert."
+      }
+    },
+    "curiosity": {
+      "name": "Curiosity",
+      "intro": "Curiosity is what pulls you towards learning, new experiences and big questions. Some people like to learn just enough, and others need to know everything. Some love the new, and others prefer the familiar.",
+      "glance": {
+        "left": "Your curiosity seems measured. You learn what's useful and enjoy the familiar.",
+        "middle": "Your curiosity seems to rise and fall with the topic and the moment.",
+        "right": "Your curiosity seems deep and restless. You want to know everything and big questions stay with you."
+      },
+      "familiar": {
+        "left": "You ordered your usual. Why risk a perfectly good dinner?",
+        "right": "A simple question about bread led you to the history of the Roman Empire."
+      }
+    },
+    "social": {
+      "name": "Connection",
+      "intro": "Connection is about how being with people feels: whether it fills you up or uses energy, whether you like one or two people or a crowd, and how comfortable shared silence is. There's no right amount of social life, only the amount that suits you.",
+      "glance": {
+        "left": "Connection seems to suit you best in small, quiet doses, with time alone to recover.",
+        "middle": "Connection seems to suit you in a mix of quiet one-to-one time and livelier company.",
+        "right": "Connection seems to energise you, especially in lively company."
+      },
+      "familiar": {
+        "left": "You were excited about the party all week, and then thrilled when it was cancelled.",
+        "right": "Your phone has 14 group chats, and you're the reason most of them are still active."
+      }
+    },
+    "processing": {
+      "name": "Thinking style",
+      "intro": "Thinking style is how you make sense of new information: through patterns and systems or through stories and examples, whole picture first or step by step, in the moment or later on reflection.",
+      "glance": {
+        "left": "You seem to think in patterns and systems, want the whole picture first and often process things later.",
+        "middle": "You seem to use more than one way of thinking, depending on the task.",
+        "right": "You seem to think through stories and examples, go step by step and process things in the moment."
+      },
+      "familiar": {
+        "left": "You thought of the perfect reply to a conversation three days after it happened.",
+        "right": "Someone gave you a diagram, and you asked for an example of someone actually using it."
+      }
+    },
+    "emotions": {
+      "name": "Feelings",
+      "intro": "Feelings cover how easily you can name what you feel, how big your emotions are and how much other people's moods affect you. Some people feel gently and steadily, and others feel everything at full volume.",
+      "glance": {
+        "left": "Your feelings seem steady, and naming them or reading others' moods may take more effort.",
+        "middle": "Your feelings seem to vary in size and clarity, depending on the situation.",
+        "right": "Your feelings seem big and clear, and other people's moods can soak into you."
+      },
+      "familiar": {
+        "left": "Someone asks how you're feeling, and you answer 'hungry?', which may or may not be correct.",
+        "right": "An advert about a lonely robot made you cry on a Tuesday afternoon."
+      }
+    },
+    "creativity": {
+      "name": "Creativity",
+      "intro": "Everyone is creative in some way. Some people create by building and solving, and others by expressing and imagining. Ideas can arrive slowly or in bursts, and rules can feel like a comfort or a challenge.",
+      "glance": {
+        "left": "Your creativity seems to come through building and solving, at a careful pace, within a clear structure.",
+        "middle": "Your creativity seems to mix building and expressing, structure and freedom.",
+        "right": "Your creativity seems expressive and imaginative, arriving in bursts and bending the rules."
+      },
+      "familiar": {
+        "left": "The instructions said 'some assembly required'. You were delighted.",
+        "right": "You had a brilliant idea in the shower and had to repeat it out loud until you found a pen."
+      }
+    },
+    "interests": {
+      "name": "Interests",
+      "intro": "Interests are what you love to spend time on. Some people have a few deep, long-lasting passions, and others have many lighter ones that change over time. Sharing them with someone who understands can matter a great deal.",
+      "glance": {
+        "left": "Your interests seem deep and long-lasting.",
+        "middle": "Your interests seem to be a mix of lasting passions and newer curiosities.",
+        "right": "Your interests seem wide-ranging and changing, with plenty of variety."
+      },
+      "familiar": {
+        "left": "Someone asked one small question about your favourite topic. They were there for forty minutes.",
+        "right": "Your cupboard holds the evidence: a ukulele, a sourdough starter and half a knitted scarf."
+      }
+    }
+  }
+}

@@ -36,6 +36,9 @@ create policy "Members read own profile" on public.profiles
   for select to authenticated using ((select auth.uid()) = id);
 create policy "Members update own profile" on public.profiles
   for update to authenticated using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
+-- Members may only change their display name, never other columns.
+revoke update on public.profiles from authenticated, anon;
+grant update (display_name) on public.profiles to authenticated;
 
 create policy "Members read own Mindprint" on public.mindprints
   for select to authenticated using ((select auth.uid()) = user_id);

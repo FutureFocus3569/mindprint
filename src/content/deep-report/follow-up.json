@@ -1,0 +1,16 @@
+{
+  "_about": "Questions a Deep Report buyer answers after paying. The four prompts are free text and are woven into the report in the person's own words. Every prompt is optional.",
+  "intro": "Thank you for ordering your Deep Report. These questions help make it yours. Answer in as few or as many words as you like, and skip anything you'd rather not answer. Only you, and the person who prepares your report, will see what you write.",
+  "prompts": [
+    { "id": "energy", "question": "What drains your energy, and what fills it back up?", "hint": "For example: crowded shops drain me; a long walk with my dog fills me back up." },
+    { "id": "focus", "question": "What helps you focus or do your best work?", "hint": "Think about places, times of day, sounds, people or tools." },
+    { "id": "wish", "question": "What do you wish the people around you understood about how your mind works?", "hint": "This can go into your 'How my mind works' guide, if you choose." },
+    { "id": "yourself", "question": "When do you feel most like yourself?", "hint": "A place, an activity, a person or a moment." }
+  ],
+  "choices": [
+    { "id": "name", "question": "What name should appear on your report?", "hint": "Your first name, a nickname or your Mindprint name. It doesn't need to be your real name." },
+    { "id": "country", "question": "Which country do you live in?", "hint": "So we can point you to support and information where you live." },
+    { "id": "guideSections", "question": "Which sections would you like in your shareable 'How my mind works' guide?", "options": ["I communicate best when...", "I focus and think best when...", "Sensory things that matter to me", "With people and feelings", "What lights me up", "Please know"] },
+    { "id": "aiConsent", "question": "May we use an AI writing assistant to help weave your words into your report? It doesn't keep or learn from your answers, and a person reads every report before it's sent.", "options": ["Yes", "No, please have it written by hand only"] }
+  ]
+}

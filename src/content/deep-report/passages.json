@@ -1,0 +1,660 @@
+{
+  "_about": "Deep Report passages. One set per Mindprint question, three positions each. Answers 0-1 use 'left', 2 uses 'middle', 3-4 use 'right'. 'experience' describes the experience, 'tryThis' offers one everyday idea framed as optional, and 'tellOthers' is a first-person line for the How My Mind Works guide. 'guide' names the guide section the line belongs to. DRAFT for adviser and psychologist review. No diagnostic language, no comparisons with other people, no medical advice.",
+  "guideSections": {
+    "communicate": "I communicate best when...",
+    "focus": "I focus and think best when...",
+    "senses": "Sensory things that matter to me",
+    "people": "With people and feelings",
+    "lights": "What lights me up"
+  },
+  "passages": {
+    "img-place": {
+      "guide": "lights",
+      "left": {
+        "experience": "When you imagine a place you love, you mostly know things about it rather than seeing it. Many people describe imagination like this: rich in meaning and facts but light on pictures. Some of them find this is called aphantasia, and others simply call it how they think.",
+        "tryThis": "If someone asks you to 'picture' something, it's fine to translate it into what you know: 'I can't see it, but I know it had a blue door.'",
+        "tellOthers": "Describe things to me in words or show me a photo. 'Picture this' doesn't always work for me."
+      },
+      "middle": {
+        "experience": "When you imagine a place you love, you get a mix of knowing and seeing. Some details may come as pictures while others are simply known.",
+        "tryThis": "Notice which places come back most clearly. Often those are the ones linked to strong feelings or repeated visits.",
+        "tellOthers": "I remember places through a mix of pictures and facts."
+      },
+      "right": {
+        "experience": "When you imagine a place you love, you see it in detail, almost as if you were there. People with vivid imagery often say it's a source of comfort and creativity, and sometimes of distraction.",
+        "tryThis": "A favourite remembered place can be a quick way to settle yourself. Some people visit one in their mind for a minute when things get busy.",
+        "tellOthers": "I think in vivid pictures. Visual examples and images help me understand."
+      }
+    },
+    "img-voice": {
+      "guide": "lights",
+      "left": {
+        "experience": "You know how a friend's voice sounds without hearing it in your mind. Your memory of people holds meaning and character rather than sound.",
+        "tryThis": "If you'd like to keep a voice close, a saved voice message can give you the sound your mind doesn't replay.",
+        "tellOthers": "I remember what people said more than how they sounded."
+      },
+      "middle": {
+        "experience": "Some voices come back to you clearly and others are more of a sense than a sound. That often depends on how familiar the person is.",
+        "tryThis": "Notice which voices you can almost hear. They're often from the people you've spent the most time with.",
+        "tellOthers": "Some voices stay with me and others fade."
+      },
+      "right": {
+        "experience": "You can almost hear a friend's voice when you remember them. People who hear voices vividly in memory often find it comforting, and also find that words, songs and conversations replay easily.",
+        "tryThis": "If a conversation keeps replaying, writing it down can help your mind put it away.",
+        "tellOthers": "Conversations replay in my head, so a kind word stays with me a long time, and so does a harsh one."
+      }
+    },
+    "img-daydream": {
+      "guide": "lights",
+      "left": {
+        "experience": "Your daydreams are mostly ideas and plans rather than scenes. Your mind wanders through possibilities, systems and what-ifs.",
+        "tryThis": "Keep somewhere to catch your daydream plans. A notes app or notebook turns wandering into a useful idea bank.",
+        "tellOthers": "My mind wanders into ideas and plans. Ask me what I'm thinking about, it might be interesting."
+      },
+      "middle": {
+        "experience": "Your daydreams mix ideas and images. Sometimes you're planning and sometimes you're watching a scene unfold.",
+        "tryThis": "Notice what kind of daydream helps you rest and what kind keeps you busy, and choose accordingly.",
+        "tellOthers": "My daydreams are part planning, part storytelling."
+      },
+      "right": {
+        "experience": "Your daydreams are vivid scenes, like films playing in your mind. Many people describe this as an inner world that's rich, absorbing and sometimes hard to leave.",
+        "tryThis": "If vivid daydreams sometimes pull you away from tasks, a gentle timer or a 'daydream break' you plan for can help you enjoy them without losing time.",
+        "tellOthers": "If I seem far away, I'm probably somewhere vivid in my head. A gentle word brings me back."
+      }
+    },
+    "inn-voice": {
+      "guide": "focus",
+      "left": {
+        "experience": "Thinking feels like wordless knowing for you, without much of an inner voice. Some people describe this as anendophasia. For many, thoughts arrive as understanding, shapes or feelings rather than sentences.",
+        "tryThis": "If you need to explain your thinking to others, talking it through or sketching it can help turn wordless ideas into words.",
+        "tellOthers": "I often know the answer before I have the words for it. Give me a moment to translate."
+      },
+      "middle": {
+        "experience": "Your thinking is sometimes words and sometimes wordless. You might talk to yourself when planning and simply know things at other times.",
+        "tryThis": "Notice which tasks bring out your inner voice. Many people use it more when rehearsing or making decisions.",
+        "tellOthers": "I think in a mix of words and wordless understanding."
+      },
+      "right": {
+        "experience": "Thinking feels like talking to yourself, and your inner voice is a constant companion. People with a strong inner monologue often use it to plan, rehearse and reason things out.",
+        "tryThis": "When your inner voice gets loud or critical, try answering it the way you'd speak to a friend.",
+        "tellOthers": "I think in words, so talking or writing things through helps me decide."
+      }
+    },
+    "inn-busy": {
+      "guide": "focus",
+      "left": {
+        "experience": "On a quiet evening your mind is calm and spacious. Quiet seems to come naturally to you.",
+        "tryThis": "That calm can be a good place to make decisions. Some people save big choices for those quiet moments.",
+        "tellOthers": "I do my best thinking when things are calm and quiet."
+      },
+      "middle": {
+        "experience": "On a quiet evening your mind is sometimes calm and sometimes busy, often depending on the day you've had.",
+        "tryThis": "Notice what makes the difference between a calm evening and a busy one, such as screens, plans or company.",
+        "tellOthers": "Some evenings I need to wind down before my mind settles."
+      },
+      "right": {
+        "experience": "On a quiet evening your mind stays busy with thoughts. Many people describe a mind that keeps generating ideas, worries and plans even when the world goes still.",
+        "tryThis": "Writing a quick list before bed of everything that's buzzing around can help some people set their thoughts down for the night.",
+        "tellOthers": "My mind stays busy. Late-night chats can keep me going for hours afterwards."
+      }
+    },
+    "inn-body": {
+      "guide": "senses",
+      "left": {
+        "experience": "Hunger, thirst and tiredness are easy for you to miss. This sense of signals from inside your body is called interoception. When it's quiet, people often notice they've skipped a meal only when they feel unwell or irritable.",
+        "tryThis": "Many people find gentle outside cues help, such as regular meal times, a water bottle in view or a phone reminder.",
+        "tellOthers": "I don't always notice I'm hungry or tired. If I'm short with you, a snack or a break might help."
+      },
+      "middle": {
+        "experience": "You notice some body signals clearly and miss others, especially when you're busy or absorbed.",
+        "tryThis": "A quick check-in at natural pauses, like 'Am I hungry, thirsty or tired?', can catch what you miss.",
+        "tellOthers": "When I'm absorbed I can forget to eat or rest."
+      },
+      "right": {
+        "experience": "You notice hunger, thirst and tiredness very clearly. A strong sense of your body's signals can be very useful, though some people find those signals loud and hard to ignore.",
+        "tryThis": "If body signals sometimes feel overwhelming, keep simple comforts within reach, like water, a snack or a warm layer.",
+        "tellOthers": "I notice my body's needs strongly. I work best when I can eat, drink and rest when I need to."
+      }
+    },
+    "com-style": {
+      "guide": "communicate",
+      "left": {
+        "experience": "You prefer people to say things directly and literally. Clear words remove guesswork, and hints can feel like a puzzle you didn't sign up for.",
+        "tryThis": "It's okay to ask, 'Do you mean that literally?' Most people are happy to say it plainly.",
+        "tellOthers": "Please say what you mean directly. I'll take your words at face value."
+      },
+      "middle": {
+        "experience": "You can work with directness or nuance, depending on who you're talking to and what's at stake.",
+        "tryThis": "For important conversations, let people know which style you'd prefer that day.",
+        "tellOthers": "For important things, I'd rather you were clear and direct."
+      },
+      "right": {
+        "experience": "You enjoy hints and nuance in conversation. Reading between the lines comes naturally, and very blunt words can feel harsh.",
+        "tryThis": "When you're talking with someone who prefers directness, saying the main point plainly first can save confusion.",
+        "tellOthers": "Kindness in how things are said matters to me, as well as what is said."
+      }
+    },
+    "com-channel": {
+      "guide": "communicate",
+      "left": {
+        "experience": "You express yourself best in writing. Writing gives you time to find the right words and say exactly what you mean.",
+        "tryThis": "For tricky conversations, it's okay to say, 'Can I write to you about this?'",
+        "tellOthers": "I explain myself best in writing. Messages and emails work better for me than phone calls."
+      },
+      "middle": {
+        "experience": "You express yourself well both in writing and out loud. The best channel may depend on the topic.",
+        "tryThis": "Notice which topics you'd rather write about and which you'd rather talk through.",
+        "tellOthers": "I'm happy to talk or write, but I prefer writing for complicated things."
+      },
+      "right": {
+        "experience": "You express yourself best out loud. Talking helps you think, and the back-and-forth of conversation brings out your ideas.",
+        "tryThis": "If you need to put something in writing, try saying it aloud first and recording it.",
+        "tellOthers": "I think best by talking. A quick chat works better for me than a long email."
+      }
+    },
+    "com-small": {
+      "guide": "communicate",
+      "left": {
+        "experience": "Small talk feels puzzling or tiring to you. Many people feel the same: they'd rather skip the weather and get to something real.",
+        "tryThis": "A couple of ready questions you genuinely care about, like 'What's keeping you busy lately?', can bridge you to the conversation you'd rather have.",
+        "tellOthers": "I'm not great at small talk, but I love a real conversation. Ask me about something that matters."
+      },
+      "middle": {
+        "experience": "Small talk is fine for you in small doses, especially with people you already know.",
+        "tryThis": "Notice when small talk feels easy and when it drains you. Often it's about energy that day.",
+        "tellOthers": "I can do small talk, but I enjoy deeper conversations more."
+      },
+      "right": {
+        "experience": "Small talk feels easy and natural to you. You can put people at ease and get a conversation going.",
+        "tryThis": "Your ease can be a gift to quieter people. A gentle question can help them join in.",
+        "tellOthers": "I enjoy a chat. If you'd rather skip small talk, just tell me."
+      }
+    },
+    "mem-past": {
+      "guide": "lights",
+      "left": {
+        "experience": "Your memories of past events are facts you know rather than scenes you relive. Some people call this SDAM (severely deficient autobiographical memory), and many simply describe it as remembering the story rather than replaying it.",
+        "tryThis": "Photos, journals and saved messages can hold the details your memory doesn't replay.",
+        "tellOthers": "I may not relive shared memories in detail. It doesn't mean they didn't matter to me."
+      },
+      "middle": {
+        "experience": "Some memories come back vividly and others as facts. Often the vivid ones are emotional or important moments.",
+        "tryThis": "Notice which memories replay. They can tell you what mattered most.",
+        "tellOthers": "Some memories stay vivid for me and others fade to facts."
+      },
+      "right": {
+        "experience": "You relive past events almost like a film. Vivid memory can make good times wonderfully rich, and hard times feel very close.",
+        "tryThis": "If a difficult memory replays, grounding yourself in the present, such as naming five things you can see, can help some people step back from it.",
+        "tellOthers": "I remember things vividly, so shared memories mean a lot to me."
+      }
+    },
+    "mem-detail": {
+      "guide": "focus",
+      "left": {
+        "experience": "You tend to remember the big picture: the overall shape of things rather than every detail.",
+        "tryThis": "For details that matter, like dates, names and numbers, a single trusted place to write them down saves effort.",
+        "tellOthers": "Give me the big picture first. I'll note down the details."
+      },
+      "middle": {
+        "experience": "You remember a mix of the big picture and particular details, depending on what interests you.",
+        "tryThis": "Notice that the details you remember are often the ones you care about.",
+        "tellOthers": "I remember details about things I care about."
+      },
+      "right": {
+        "experience": "You tend to remember tiny details that others may miss. A detail-focused memory can be a real strength, though it can also mean a lot to keep track of.",
+        "tryThis": "If details pile up, a quick summary of the main point can help you and others see the big picture.",
+        "tellOthers": "I notice and remember details. If something's changed, I'll probably spot it."
+      }
+    },
+    "mem-faces": {
+      "guide": "people",
+      "left": {
+        "experience": "Recognising faces is genuinely hard for you. When this is very strong, it's called prosopagnosia. Many people who find faces hard recognise others by voice, walk, hair or context instead.",
+        "tryThis": "It's okay to tell people early, 'I'm bad with faces, so please say your name when we meet.' Most are glad to help.",
+        "tellOthers": "I find faces hard to recognise. Please say your name when we meet. It isn't that I've forgotten you."
+      },
+      "middle": {
+        "experience": "Faces are sometimes easy and sometimes tricky, especially out of context or after a change of look.",
+        "tryThis": "Voices, names and context can back up your memory for faces.",
+        "tellOthers": "I might not recognise you out of context, so a quick hello helps."
+      },
+      "right": {
+        "experience": "Recognising faces is effortless for you. You may notice people you've met only once.",
+        "tryThis": "Your face memory can help others. A quick 'We met at...' can put someone who's bad with faces at ease.",
+        "tellOthers": "I remember faces easily, so I'll probably recognise you."
+      }
+    },
+    "sen-sound": {
+      "guide": "senses",
+      "left": {
+        "experience": "Background noise in a busy café fades away for you. You can tune out sound and focus on what matters.",
+        "tryThis": "Your ability to tune out noise can make shared spaces easier. Just check whether others are finding it hard.",
+        "tellOthers": "Noise doesn't bother me much, so let me know if a place is too loud for you."
+      },
+      "middle": {
+        "experience": "Background noise sometimes fades and sometimes gets to you, often depending on how tired you are.",
+        "tryThis": "Notice when noise starts to bother you. It can be an early sign you need a break.",
+        "tellOthers": "When I'm tired, noise gets to me more."
+      },
+      "right": {
+        "experience": "Background noise in a busy café fills your whole head. Many people describe this kind of sound sensitivity: every conversation and clatter arrives at once and it's hard to filter.",
+        "tryThis": "Many people find noise-cancelling headphones, earplugs or choosing quieter corners and times make a real difference.",
+        "tellOthers": "Busy, noisy places tire me out quickly. A quiet spot helps me stay present with you."
+      }
+    },
+    "sen-touch": {
+      "guide": "senses",
+      "left": {
+        "experience": "Clothing textures and labels barely register for you. Touch tends to stay in the background.",
+        "tryThis": "Nothing to change here. It may just help to know that for others these things can matter a lot.",
+        "tellOthers": "Textures don't bother me much."
+      },
+      "middle": {
+        "experience": "Some textures bother you and others don't, and it may depend on the day.",
+        "tryThis": "Notice which fabrics you reach for on harder days. Comfort clothing is a real thing.",
+        "tellOthers": "Some textures bother me on harder days."
+      },
+      "right": {
+        "experience": "Clothing textures and labels really matter to you. Many people with touch sensitivity find an itchy label or the wrong fabric can take over their attention.",
+        "tryThis": "Cutting out labels, choosing soft seamless fabrics and keeping a few trusted comfort items can help.",
+        "tellOthers": "Textures matter to me. I'm comfier and more focused in clothes that feel right."
+      }
+    },
+    "sen-seek": {
+      "guide": "senses",
+      "left": {
+        "experience": "You tend to avoid strong sensations like loud music or spicy food. Gentler sensations suit you better.",
+        "tryThis": "It's fine to choose the mild option or the quieter seat. Comfort isn't fussiness.",
+        "tellOthers": "I prefer gentle sensations. Please don't push me into loud or intense experiences."
+      },
+      "middle": {
+        "experience": "Sometimes you seek strong sensations and sometimes you avoid them, depending on your mood and energy.",
+        "tryThis": "Notice when you crave intensity and when you need calm. It can be a useful energy check.",
+        "tellOthers": "Some days I want excitement and some days I need calm."
+      },
+      "right": {
+        "experience": "You seek out strong sensations like loud music, spicy food and movement. Many people describe sensory seeking as a way to feel alert, focused or fully present.",
+        "tryThis": "Building in safe, satisfying sensations, such as music, movement breaks or something to fidget with, can help you focus.",
+        "tellOthers": "I focus better with some stimulation, like music, movement or something in my hands."
+      }
+    },
+    "att-depth": {
+      "guide": "focus",
+      "left": {
+        "experience": "Your attention tends to move across many things. You can keep several plates spinning and notice what's happening around you.",
+        "tryThis": "A short list of what matters most today can help your wide attention land where you want it.",
+        "tellOthers": "I'm good at juggling things. Remind me of the priority if it matters."
+      },
+      "middle": {
+        "experience": "Your attention moves between spreading wide and diving deep, depending on what you're doing.",
+        "tryThis": "Notice which tasks pull you into depth. Those may be good to protect time for.",
+        "tellOthers": "I can multitask or focus deeply, depending on the job."
+      },
+      "right": {
+        "experience": "Your attention pours into one thing at a time. Some people describe this as monotropism: attention that flows deeply into a few interests at once, bringing rich focus and making it hard to pull away.",
+        "tryThis": "Protecting blocks of uninterrupted time, and giving yourself a warning before you need to stop, can help.",
+        "tellOthers": "When I'm focused I go deep. Please give me a heads-up before you need my attention."
+      }
+    },
+    "att-switch": {
+      "guide": "focus",
+      "left": {
+        "experience": "Switching tasks suddenly feels easy for you. Changes of plan don't throw you much.",
+        "tryThis": "Your flexibility is a strength. Just be aware that changes can be harder for others.",
+        "tellOthers": "I'm fine with changes of plan."
+      },
+      "middle": {
+        "experience": "Switching tasks is sometimes easy and sometimes jarring, especially when you're deep in something.",
+        "tryThis": "A quick note of where you were before switching can make it easier to come back.",
+        "tellOthers": "Switching is easier for me with a bit of warning."
+      },
+      "right": {
+        "experience": "Switching tasks suddenly feels jarring to you. Many people describe this: leaving something halfway takes real effort, and an interruption can cost far more time than it seems.",
+        "tryThis": "Warnings, visible plans and a few minutes to 'land' a task before switching can make changes smoother.",
+        "tellOthers": "Sudden changes are hard for me. A bit of notice makes a big difference."
+      }
+    },
+    "att-time": {
+      "guide": "focus",
+      "left": {
+        "experience": "When you're absorbed, time passes normally for you. You keep a good sense of how long things take.",
+        "tryThis": "Your sense of time can help a group. You might be the one who keeps things on track.",
+        "tellOthers": "I usually keep good track of time."
+      },
+      "middle": {
+        "experience": "Time sometimes slips away when you're absorbed, and sometimes it doesn't.",
+        "tryThis": "For things that can't run over, a gentle alarm is a simple backup.",
+        "tellOthers": "If I'm absorbed I might lose track of time, so a reminder helps."
+      },
+      "right": {
+        "experience": "When you're absorbed, time disappears. This deep absorption is sometimes called flow or hyperfocus, and it can be both productive and disorientating.",
+        "tryThis": "Visual timers, alarms with labels, or a friend's nudge can help you surface when you need to.",
+        "tellOthers": "When I'm absorbed I lose track of time. It isn't that I don't care about being on time."
+      }
+    },
+    "cur-why": {
+      "guide": "lights",
+      "left": {
+        "experience": "When something interests you, you learn enough to be useful and move on. That's a practical and efficient kind of curiosity.",
+        "tryThis": "Notice which topics tempt you to go further. They might be worth more time.",
+        "tellOthers": "I like to know enough to get things done."
+      },
+      "middle": {
+        "experience": "Some interests you dip into, and some you want to know everything about.",
+        "tryThis": "Notice what makes the difference. It often points to what matters to you.",
+        "tellOthers": "When something really grabs me, I want to know all about it."
+      },
+      "right": {
+        "experience": "When something interests you, you need to know everything about it. Many people describe this kind of deep curiosity as one of their greatest joys.",
+        "tryThis": "Finding people who share your interests, or a place to keep what you learn, can make deep dives even more rewarding.",
+        "tellOthers": "When I'm interested in something I want to know everything. Ask me about it and I'll light up."
+      }
+    },
+    "cur-new": {
+      "guide": "lights",
+      "left": {
+        "experience": "New places and experiences feel best to you in familiar doses. Knowing what to expect lets you enjoy things more fully.",
+        "tryThis": "Looking at photos, maps or menus before something new can make it feel more familiar.",
+        "tellOthers": "I enjoy new things more when I know what to expect. Details in advance help."
+      },
+      "middle": {
+        "experience": "New experiences can be exciting or tiring, depending on how much else is going on.",
+        "tryThis": "Notice how much newness you can take in a week before you need something familiar.",
+        "tellOthers": "I like new things, mixed with plenty of the familiar."
+      },
+      "right": {
+        "experience": "New places and experiences feel exciting to you. You're drawn to discovery and variety.",
+        "tryThis": "Your love of the new can inspire others. Just check whether they need more warning than you do.",
+        "tellOthers": "I love new experiences. Invite me along."
+      }
+    },
+    "cur-question": {
+      "guide": "lights",
+      "left": {
+        "experience": "Big questions about life and the universe come and go for you. You can enjoy them without being consumed by them.",
+        "tryThis": "Nothing to change. A grounded mind is a strength.",
+        "tellOthers": "I enjoy big questions now and then, but I like to stay grounded."
+      },
+      "middle": {
+        "experience": "Big questions visit you fairly often, especially at quiet times.",
+        "tryThis": "A book, podcast or conversation partner for big questions can give them somewhere to go.",
+        "tellOthers": "I enjoy a deep conversation about big questions."
+      },
+      "right": {
+        "experience": "Big questions about life and the universe are always with you. Many people describe a mind that's endlessly drawn to meaning, consciousness and how things work.",
+        "tryThis": "Mindprint's Explore pages and discussion spaces are made for minds like this. You might find good company there.",
+        "tellOthers": "Big questions are always on my mind. I love talking about them."
+      }
+    },
+    "soc-energy": {
+      "guide": "people",
+      "left": {
+        "experience": "Time with people leaves you needing quiet to recover. Social time uses energy, even when you enjoy it.",
+        "tryThis": "Planning quiet time after social events, and leaving when you need to, can help you enjoy people without running on empty.",
+        "tellOthers": "I enjoy your company, and afterwards I need quiet to recharge. It isn't about you."
+      },
+      "middle": {
+        "experience": "Time with people sometimes energises you and sometimes drains you, depending on who it is and how long.",
+        "tryThis": "Notice which people and settings leave you energised. They're worth more of your time.",
+        "tellOthers": "Some social time energises me and some tires me. Short and small is usually best."
+      },
+      "right": {
+        "experience": "Time with people leaves you energised. Connection seems to fill you up.",
+        "tryThis": "Your energy can help others feel welcome. Just watch for quieter people who may need a break sooner.",
+        "tellOthers": "Being with people energises me. I love company."
+      }
+    },
+    "soc-size": {
+      "guide": "people",
+      "left": {
+        "experience": "Your ideal company is one or two people. Smaller groups give space for real conversation.",
+        "tryThis": "Suggesting a one-to-one catch-up instead of a big gathering is a perfectly good way to stay close to people.",
+        "tellOthers": "I'm at my best one-to-one or in small groups."
+      },
+      "middle": {
+        "experience": "You enjoy both small groups and livelier gatherings, depending on the occasion.",
+        "tryThis": "Notice which size of group suits which mood.",
+        "tellOthers": "I like a mix of small get-togethers and bigger occasions."
+      },
+      "right": {
+        "experience": "Your ideal company is a lively group. You enjoy the energy of many people together.",
+        "tryThis": "Big groups can be hard for some friends. Mixing in some smaller catch-ups can help everyone feel included.",
+        "tellOthers": "I love a lively group."
+      }
+    },
+    "soc-quiet": {
+      "guide": "people",
+      "left": {
+        "experience": "Being together in comfortable silence is your favourite. Many people describe this as one of the purest forms of closeness: being with someone without having to perform.",
+        "tryThis": "Parallel activities, like reading, walking or working side by side, can be a lovely way to spend time together.",
+        "tellOthers": "Quiet time together means a lot to me. I don't need to talk to feel close."
+      },
+      "middle": {
+        "experience": "Comfortable silence is fine with some people and harder with others.",
+        "tryThis": "Notice who you can be quiet with. That's often a sign of real trust.",
+        "tellOthers": "I'm comfortable with silence with people I know well."
+      },
+      "right": {
+        "experience": "Silence with others feels a bit awkward to you. You're more at ease when conversation flows.",
+        "tryThis": "Some people enjoy shared quiet. A gentle 'Shall we just be quiet for a bit?' can help you both relax.",
+        "tellOthers": "I like conversation. Silence can make me wonder if something's wrong, so just let me know if you need quiet."
+      }
+    },
+    "pro-pattern": {
+      "guide": "focus",
+      "left": {
+        "experience": "You understand things best by seeing patterns and systems. You look for the rules underneath and how the pieces connect.",
+        "tryThis": "Diagrams, mind maps and 'how it works' explanations can speed up your learning.",
+        "tellOthers": "Explain the system or the rule to me and I'll understand quickly."
+      },
+      "middle": {
+        "experience": "You understand things through both patterns and examples, depending on the subject.",
+        "tryThis": "When stuck, try switching approaches. Look for the pattern, or ask for an example.",
+        "tellOthers": "A mix of examples and the underlying idea helps me most."
+      },
+      "right": {
+        "experience": "You understand things best through stories and examples. A real situation makes an idea come alive.",
+        "tryThis": "Asking 'Can you give me an example?' is a quick way to make abstract ideas click.",
+        "tellOthers": "Give me an example or a story and I'll understand much faster."
+      }
+    },
+    "pro-steps": {
+      "guide": "focus",
+      "left": {
+        "experience": "When learning something new, you need the whole picture first. The steps make sense once you know where they lead.",
+        "tryThis": "Ask for the goal or overview before the instructions. It's a reasonable request.",
+        "tellOthers": "Tell me the overall goal first, then the steps."
+      },
+      "middle": {
+        "experience": "Sometimes you need the overview first and sometimes you're happy to go step by step.",
+        "tryThis": "Notice which kinds of tasks need the overview for you.",
+        "tellOthers": "An overview helps me, but I'm happy to go step by step."
+      },
+      "right": {
+        "experience": "When learning something new, you like to go step by step. Clear, ordered instructions let you build understanding as you go.",
+        "tryThis": "Numbered lists and checklists can make new tasks feel calm and manageable.",
+        "tellOthers": "Clear step-by-step instructions help me most."
+      }
+    },
+    "pro-speed": {
+      "guide": "communicate",
+      "left": {
+        "experience": "You process conversations later, on reflection. Your best response often arrives hours after the conversation ends.",
+        "tryThis": "It's okay to say, 'Can I get back to you on that?' Many people prefer a considered answer.",
+        "tellOthers": "I often need time to think before I answer. I'll come back to you, and the answer will be better for it."
+      },
+      "middle": {
+        "experience": "Some conversations you process in the moment and others you mull over later.",
+        "tryThis": "For big decisions, giving yourself time to reflect is always allowed.",
+        "tellOthers": "For important things I like time to think."
+      },
+      "right": {
+        "experience": "You process conversations in the moment. You think on your feet and respond quickly.",
+        "tryThis": "Your speed is a strength. Leaving a pause can give slower processors room to join in.",
+        "tellOthers": "I think quickly in conversation. Tell me if you need time and I'll give it."
+      }
+    },
+    "emo-name": {
+      "guide": "people",
+      "left": {
+        "experience": "Naming what you're feeling is hard to put into words. When this is strong it's sometimes described as alexithymia. Many people notice feelings first as body sensations or as a general sense of 'good' or 'off'.",
+        "tryThis": "A simple feelings list, or checking in with your body first, can help find the words. It's also fine to say, 'I'm not sure what I feel yet.'",
+        "tellOthers": "I don't always know what I'm feeling straight away. Please don't push. I'll tell you when I know."
+      },
+      "middle": {
+        "experience": "Some feelings are easy to name and others are harder, especially mixed or strong ones.",
+        "tryThis": "Writing or talking things through can help untangle mixed feelings.",
+        "tellOthers": "Sometimes I need time to work out how I feel."
+      },
+      "right": {
+        "experience": "Naming what you're feeling comes easily to you. You can usually say what's going on inside.",
+        "tryThis": "Your emotional vocabulary can help others. Gently offering words, like 'Are you feeling frustrated?', can help someone who finds it harder.",
+        "tellOthers": "I can usually tell you how I feel, so just ask."
+      }
+    },
+    "emo-depth": {
+      "guide": "people",
+      "left": {
+        "experience": "Your feelings tend to be steady and gentle. You can stay calm when others are swept up.",
+        "tryThis": "Your steadiness can be grounding for people around you.",
+        "tellOthers": "I'm usually steady, but that doesn't mean I don't care."
+      },
+      "middle": {
+        "experience": "Your feelings are sometimes gentle and sometimes intense, depending on what's happening.",
+        "tryThis": "Notice what tends to turn the volume up. Tiredness and stress often do.",
+        "tellOthers": "My feelings can get bigger when I'm tired or stressed."
+      },
+      "right": {
+        "experience": "Your feelings tend to be big and intense. Many people describe feeling everything at full volume: joy, frustration, love and hurt.",
+        "tryThis": "Having a few calming tools ready, such as a walk, music, a quiet space or a trusted person, can help when feelings run high.",
+        "tellOthers": "I feel things deeply. When I'm upset, give me a little time and space and I'll come back calmer."
+      }
+    },
+    "emo-others": {
+      "guide": "people",
+      "left": {
+        "experience": "Other people's moods can be hard for you to read. Many people find faces and tone don't always signal clearly, and they'd much rather be told.",
+        "tryThis": "It's okay to ask, 'How are you feeling about this?' People often appreciate being asked.",
+        "tellOthers": "I may not pick up on your mood, so please tell me directly if something's wrong."
+      },
+      "middle": {
+        "experience": "You pick up on some people's moods easily and find others harder to read.",
+        "tryThis": "With people who are hard to read, asking is often simpler than guessing.",
+        "tellOthers": "If I can't tell how you're feeling, I'll ask."
+      },
+      "right": {
+        "experience": "Other people's moods soak into you. You pick up on atmosphere and emotion quickly, which can make you caring and also tired.",
+        "tryThis": "Time alone after emotionally full situations can help you separate your feelings from other people's.",
+        "tellOthers": "I pick up on moods strongly. If the atmosphere is tense, I'll feel it."
+      }
+    },
+    "cre-make": {
+      "guide": "lights",
+      "left": {
+        "experience": "You like to create by solving and building, whether that's fixing, designing, coding or making things work.",
+        "tryThis": "Projects with a clear problem to solve may bring you the most satisfaction.",
+        "tellOthers": "I'm creative through building and solving problems."
+      },
+      "middle": {
+        "experience": "You create both by building and by expressing yourself, depending on the project.",
+        "tryThis": "Try combining the two, such as a practical project with an artistic twist.",
+        "tellOthers": "I enjoy both making useful things and expressing myself."
+      },
+      "right": {
+        "experience": "You like to create by expressing and imagining, through art, words, music, ideas or play.",
+        "tryThis": "Regular, low-pressure time to create, without needing a result, can keep your creativity flowing.",
+        "tellOthers": "Creating and expressing myself is important to me."
+      }
+    },
+    "cre-ideas": {
+      "guide": "lights",
+      "left": {
+        "experience": "Your ideas arrive slowly and carefully. They're well formed by the time you share them.",
+        "tryThis": "Give yourself time before brainstorms, or send your ideas afterwards.",
+        "tellOthers": "My best ideas come with time. I may share them after the meeting."
+      },
+      "middle": {
+        "experience": "Your ideas sometimes arrive in bursts and sometimes build slowly.",
+        "tryThis": "Capture bursts when they come and give slow ideas room to grow.",
+        "tellOthers": "Some ideas arrive fast and others take time."
+      },
+      "right": {
+        "experience": "Your ideas arrive in sudden bursts. Many people describe a mind that sparks with ideas, sometimes faster than they can capture them.",
+        "tryThis": "A quick-capture habit, such as voice notes or a notes app, can save ideas before they slip away.",
+        "tellOthers": "Ideas come to me in bursts. If I suddenly get excited, that's what's happening."
+      }
+    },
+    "cre-rules": {
+      "guide": "focus",
+      "left": {
+        "experience": "Rules and structure feel comforting to you. Knowing the framework lets you relax and do your best work.",
+        "tryThis": "It's fine to ask for clear expectations. Structure helps many people thrive.",
+        "tellOthers": "Clear structure and expectations help me relax and do my best."
+      },
+      "middle": {
+        "experience": "Some structure helps you, and too much can feel limiting.",
+        "tryThis": "Notice where you want firm rules and where you want freedom.",
+        "tellOthers": "I like some structure with room to do things my way."
+      },
+      "right": {
+        "experience": "Rules and structure feel made to be bent. You like to find your own way and question how things are done.",
+        "tryThis": "Explaining why you'd like to do something differently can help others trust your approach.",
+        "tellOthers": "I work best when I have freedom to find my own way."
+      }
+    },
+    "int-depth": {
+      "guide": "lights",
+      "left": {
+        "experience": "Your interests are a few deep passions. Many people describe these as a source of joy, comfort and expertise.",
+        "tryThis": "Mindprint's Wavelengths are a place to find others who love what you love.",
+        "tellOthers": "I have a few deep passions. Ask me about them."
+      },
+      "middle": {
+        "experience": "You have a few deep interests and a scattering of lighter ones.",
+        "tryThis": "Notice which interests last. They often say a lot about who you are.",
+        "tellOthers": "I have some lasting passions and lots of passing curiosities."
+      },
+      "right": {
+        "experience": "Your interests are many and light. You enjoy sampling widely and connecting ideas across areas.",
+        "tryThis": "Your breadth helps you connect ideas across topics. Keep a record of what you've explored.",
+        "tellOthers": "I'm interested in lots of things. I love learning a little about everything."
+      }
+    },
+    "int-share": {
+      "guide": "people",
+      "left": {
+        "experience": "Talking about your passions with someone who gets it feels nice, but you don't need it to enjoy them.",
+        "tryThis": "Enjoy your interests in whatever way suits you, shared or solo.",
+        "tellOthers": "I enjoy my interests on my own as much as with others."
+      },
+      "middle": {
+        "experience": "Sharing your passions with someone who gets it feels good, especially with the right person.",
+        "tryThis": "A Mind Twin or a Wavelength could connect you with people who share what you love.",
+        "tellOthers": "I love sharing my interests with the right people."
+      },
+      "right": {
+        "experience": "Talking about your passions with someone who gets it feels like coming home. Many people describe this shared enthusiasm as one of the deepest forms of connection.",
+        "tryThis": "Mindprint's Wavelengths and Mind Twin are made for exactly this.",
+        "tellOthers": "Sharing my passions with someone who gets it means the world to me."
+      }
+    },
+    "int-change": {
+      "guide": "lights",
+      "left": {
+        "experience": "Your interests last for years. They grow deeper over time.",
+        "tryThis": "Long-held interests can become real expertise. Consider sharing what you know.",
+        "tellOthers": "My interests last. They're a big part of who I am."
+      },
+      "middle": {
+        "experience": "Some of your interests last and others come and go.",
+        "tryThis": "Looking back at what's lasted can show you what matters to you.",
+        "tellOthers": "Some of my interests are lifelong and some come and go."
+      },
+      "right": {
+        "experience": "Your interests change often. You throw yourself into something, then move on to the next.",
+        "tryThis": "Changing interests aren't a failure to stick with things. Each one adds to what you know and can do.",
+        "tellOthers": "My interests change often, and I bring lots of energy to each one."
+      }
+    }
+  }
+}
