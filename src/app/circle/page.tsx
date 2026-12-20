@@ -45,8 +45,11 @@ export default function CirclePage() {
       <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-3 rounded-3xl bg-feature p-7 text-feature-ink">
         <h2 className="text-lg font-semibold">Need to talk to someone now?</h2>
         <p className="leading-relaxed text-[#c3c5d0]">
-          Free call or text <strong className="text-white">1737</strong> any time to reach a trained counsellor. In an
-          emergency, call 111.
+          Find a free, confidential helpline in your country at{" "}
+          <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="text-white underline">
+            findahelpline.com
+          </a>
+          . If you’re in danger right now, call your local emergency number.
         </p>
       </aside>
     </main>

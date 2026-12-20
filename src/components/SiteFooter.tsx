@@ -6,7 +6,11 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-6 px-6 pb-14 pt-10 text-sm text-ink-faint sm:px-8">
         <span>Mindprint is for adults 18 and over. It does not diagnose or treat any condition.</span>
         <span>
-          Need to talk? Free call or text <strong className="text-ink">1737</strong>, any time.
+          Need to talk now?{" "}
+          <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">
+            Find free support where you live
+          </a>
+          .
         </span>
         <span className="flex gap-5">
           <Link href="/privacy">Privacy</Link>
