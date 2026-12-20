@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   },
   description:
     "Explore how people think, sense and imagine differently, and make a Mindprint that is entirely yours. No diagnosis needed.",
+  applicationName: "Mindprint",
+  appleWebApp: { capable: true, title: "Mindprint", statusBarStyle: "black-translucent" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
