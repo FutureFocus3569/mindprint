@@ -93,8 +93,8 @@ export function MindprintResult({ art, traits, hiddenOnCard, headline, onToggleC
               className="wash mt-2 flex items-center justify-between gap-4 rounded-2xl px-5 py-4 text-ink no-underline"
             >
               <span className="flex flex-col">
-                <span className="font-semibold">Find people whose minds work like yours</span>
-                <span className="text-sm text-ink-quiet">Join free for pen pals and introductions. Takes 20 seconds.</span>
+                <span className="font-semibold">Find your Mind Twin</span>
+                <span className="text-sm text-ink-quiet">Someone whose mind works like yours. Free, and takes 20 seconds.</span>
               </span>
               <span aria-hidden="true" className="text-xl text-lavender">↓</span>
             </a>
@@ -173,7 +173,7 @@ export function MindprintResult({ art, traits, hiddenOnCard, headline, onToggleC
 
           <section id="find-people" aria-labelledby="find-people-heading" className="wash flex scroll-mt-24 flex-col gap-4 rounded-[20px] p-6">
             <div className="flex flex-col gap-2">
-              <h2 id="find-people-heading" className="font-display text-3xl font-light">Find my people</h2>
+              <h2 id="find-people-heading" className="font-display text-3xl font-light">Find your Mind Twin</h2>
               <p className="text-[16px] leading-relaxed text-ink-quiet">
                 Want a friend whose mind works like yours? Mindprint can introduce you to people who share your quirks
                 and interests, by pseudonym only. Nobody can contact you unless you both say yes. Always free.

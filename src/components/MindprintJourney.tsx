@@ -224,7 +224,7 @@ export function MindprintJourney() {
         {step.kind === "words" && (
           <>
             <div className="flex flex-col gap-3">
-              <h1 ref={heading} tabIndex={-1} className="font-display text-4xl font-light outline-none sm:text-5xl">In your own words</h1>
+              <h1 ref={heading} tabIndex={-1} className="font-display text-4xl font-light outline-none sm:text-5xl">Last step: in your own words</h1>
               <p className="max-w-[600px] text-lg text-ink-quiet">
                 Finish the sentence however you like. It becomes the title of your Mindprint. You can leave it blank.
               </p>
@@ -242,7 +242,7 @@ export function MindprintJourney() {
             </label>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <button type="button" onClick={() => go({ kind: "traits" })} className="min-h-12 rounded-full border border-line-strong px-6 text-ink">Back</button>
-              <button type="button" onClick={finish} className="min-h-12 rounded-full bg-accent-fill px-7 font-medium text-accent-ink">Reveal my Mindprint</button>
+              <button type="button" onClick={finish} className="min-h-14 rounded-full bg-accent-fill px-9 text-lg font-semibold text-accent-ink">Reveal my Mindprint ✨</button>
             </div>
           </>
         )}

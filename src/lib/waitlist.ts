@@ -7,5 +7,5 @@ export const CONSENT_TEXT: Record<WaitlistList, string> = {
   report: "Email me when the Mindprint report is ready. I can unsubscribe any time.",
   circle: "Email me an invitation when the founding circle opens. I can unsubscribe any time.",
   find_my_people:
-    "Keep my email and the traits and interests I ticked so Mindprint can introduce me to people like me when matching opens. Nothing is shown to anyone until I say yes to a match. I can withdraw any time.",
+    "Keep my email and the traits and interests I ticked so Mindprint can introduce me to my Mind Twins when matching opens. Nothing is shown to anyone until I say yes to a match. I can withdraw any time.",
 };

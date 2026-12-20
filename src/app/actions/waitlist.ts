@@ -22,7 +22,7 @@ export async function joinWaitlist(_prev: WaitlistState, form: FormData): Promis
 
   if (list === "find_my_people") {
     const style = String(form.get("connection_style") ?? "") as ConnectionStyle;
-    if (!STYLES.includes(style)) return { status: "error", message: "Please choose pen pal, chat or either." };
+    if (!STYLES.includes(style)) return { status: "error", message: "Please choose slow letters, chat or either." };
     row.connection_style = style;
     row.shared_traits = form
       .getAll("traits")

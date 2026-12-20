@@ -13,7 +13,7 @@ type Props = {
 };
 
 const STYLES = [
-  { value: "pen_pal", label: "A pen pal", hint: "Slow letters, no rush to reply, no “seen” or typing dots." },
+  { value: "pen_pal", label: "Slow letters", hint: "Write when you feel like it. No rush to reply, no “seen” or typing dots." },
   { value: "chat", label: "Chat", hint: "Quicker back-and-forth messages." },
   { value: "either", label: "Either is fine", hint: "" },
 ];
@@ -42,7 +42,7 @@ export function WaitlistForm({ list, button, traits = [] }: Props) {
       {list === "find_my_people" && (
         <>
           <fieldset className="flex flex-col gap-2">
-            <legend className="mb-2 font-semibold">How would you like to connect?</legend>
+            <legend className="mb-2 font-semibold">How would you like to talk with your Mind Twin?</legend>
             {STYLES.map((s, i) => (
               <label key={s.value} className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line p-4">
                 <input type="radio" name="connection_style" value={s.value} defaultChecked={i === 0} className="mt-1 size-5 accent-[#b3a6ff]" />
