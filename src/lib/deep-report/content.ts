@@ -46,3 +46,22 @@ export const SIDE_LABEL: Record<Side, string> = {
   middle: "Answers in the middle (2)",
   right: "Answers towards the right (3–4)",
 };
+
+/** The wording with the team's edits applied. */
+export function withEdits(edits: Map<string, Record<string, unknown> | null>) {
+  const passages: Record<string, PassageSet> = {};
+  for (const [qid, set] of Object.entries(PASSAGES)) {
+    passages[qid] = {
+      guide: set.guide,
+      left: { ...set.left, ...((edits.get(`${qid}.left`) as Partial<Passage>) ?? {}) },
+      middle: { ...set.middle, ...((edits.get(`${qid}.middle`) as Partial<Passage>) ?? {}) },
+      right: { ...set.right, ...((edits.get(`${qid}.right`) as Partial<Passage>) ?? {}) },
+    };
+  }
+  const areas: Record<string, Area> = {};
+  for (const [id, a] of Object.entries(AREAS)) {
+    const e = (edits.get(`area.${id}`) ?? {}) as Partial<Area>;
+    areas[id] = { ...a, ...e, glance: { ...a.glance, ...(e.glance ?? {}) }, familiar: { ...(a.familiar ?? {}), ...(e.familiar ?? {}) } };
+  }
+  return { passages, areas };
+}

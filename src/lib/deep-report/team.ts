@@ -19,3 +19,15 @@ export async function passageReviews(): Promise<Map<string, Review>> {
   const { data } = await team.supabase.from("passage_reviews").select("key, content, approved");
   return new Map(((data ?? []) as Review[]).map((r) => [r.key, r]));
 }
+
+type Team = NonNullable<Awaited<ReturnType<typeof teamMember>>>;
+
+/** The team's edits to the wording, and how many pieces are approved. */
+export async function editsMap(team: Team) {
+  const { data } = await team.supabase.from("passage_reviews").select("key, content, approved");
+  const rows = (data ?? []) as Review[];
+  return {
+    edits: new Map(rows.map((r) => [r.key, r.content])),
+    approvedCount: rows.filter((r) => r.approved).length,
+  };
+}

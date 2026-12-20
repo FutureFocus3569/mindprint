@@ -4,6 +4,8 @@ import Link from "next/link";
 import { currentMember } from "@/lib/supabase/session";
 import { AccountSync } from "./AccountSync";
 import { signOut } from "@/app/actions/account";
+import { myOrders } from "@/lib/deep-report/orders";
+import { teamMember } from "@/lib/deep-report/team";
 
 /* Small pieces that depend on who is signed in. Each streams in on its own. */
 
@@ -27,13 +29,23 @@ export function TodaySync() {
 
 async function Account() {
   const member = await currentMember();
-  return member ? (
+  if (!member) return <Link href="/" className="self-center text-sm">Leave the preview</Link>;
+  const [orders, team] = await Promise.all([myOrders(), teamMember()]);
+  const link = "rounded-full border border-line-strong px-5 py-2.5 text-ink no-underline";
+  return (
+    <div className="flex flex-col items-center gap-4">
+      {(orders.length > 0 || team) && (
+        <div className="flex flex-wrap justify-center gap-2">
+          {orders[0] && <Link href={`/report/order/${orders[0].id}`} className={link}>My Deep Report</Link>}
+          {team && <Link href="/team/reports" className={link}>Team: reports</Link>}
+          {team && <Link href="/team/passages" className={link}>Team: wording</Link>}
+        </div>
+      )}
     <form action={signOut} className="flex flex-col items-center gap-2">
       <p className="text-sm text-ink-faint">Signed in as {member.email}. Only you see this.</p>
       <button type="submit" className="text-sm text-iris underline">Sign out</button>
     </form>
-  ) : (
-    <Link href="/" className="self-center text-sm">Leave the preview</Link>
+    </div>
   );
 }
 export function MeAccount() {
