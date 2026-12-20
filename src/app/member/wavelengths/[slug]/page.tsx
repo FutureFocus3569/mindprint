@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PersonPrint } from "@/components/member/PersonPrint";
@@ -32,7 +33,9 @@ export default async function WavelengthPage({ params }: PageProps<"/member/wave
           <button type="button" className="mt-2 self-start min-h-11 rounded-full border border-line-strong px-5 text-ink">Join this Wavelength</button>
         )}
       </div>
-      <PostComposer wavelength={w.name} />
+      <Suspense>
+        <PostComposer wavelength={w.name} />
+      </Suspense>
       {w.posts.map((p) => (
         <article key={p.id} className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-5 md:p-6">
           <span className="flex items-center justify-between gap-3">

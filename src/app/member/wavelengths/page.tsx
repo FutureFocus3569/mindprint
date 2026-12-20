@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WAVELENGTHS, type Wavelength } from "@/lib/member/sample";
+import { ACTIVITY_LABEL, WAVELENGTHS, type Wavelength } from "@/lib/member/sample";
 
 export const metadata: Metadata = { title: "Wavelengths" };
 
@@ -12,6 +12,7 @@ function Row({ w }: { w: Wavelength }) {
         {w.newCount > 0 && <span className="rounded-full bg-lavender-soft px-2.5 py-0.5 text-xs text-iris">{w.newCount} new</span>}
       </span>
       <span className="text-ink-quiet">{w.about}</span>
+      <span className="text-sm text-ink-faint">{ACTIVITY_LABEL[w.activity]}</span>
     </Link>
   );
 }
@@ -33,9 +34,9 @@ export default function WavelengthsPage() {
         <h2 id="more" className="text-xs font-medium uppercase tracking-[0.08em] text-lavender">You might like</h2>
         {more.map((w) => <Row key={w.slug} w={w} />)}
       </section>
-      <p className="rounded-3xl border border-dashed border-line-strong p-5 text-center text-ink-quiet">
-        Want a Wavelength that doesn’t exist yet? Members will be able to suggest one, and the Mindprint team approves it.
-      </p>
+      <Link href="/member/wavelengths/new" className="flex min-h-13 items-center justify-center rounded-full border border-dashed border-line-strong text-ink-quiet no-underline">
+        + Start a Wavelength
+      </Link>
     </div>
   );
 }

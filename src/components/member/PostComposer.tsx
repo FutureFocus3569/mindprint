@@ -1,10 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
+import { DRAFT_KEY } from "@/lib/member/match";
 import { REPLY_WISHES, type ReplyWish } from "@/lib/member/sample";
 
+const noop = () => () => {};
+
 export function PostComposer({ wavelength }: { wavelength: string }) {
-  const [open, setOpen] = useState(false);
+  // Arriving from "Ask there instead" opens the composer with the words they already wrote.
+  const fromStart = useSearchParams().get("share") === "1";
+  const draft = useSyncExternalStore(
+    noop,
+    () => {
+      try {
+        return sessionStorage.getItem(DRAFT_KEY) ?? "";
+      } catch {
+        return "";
+      }
+    },
+    () => "",
+  );
+  const [closed, setClosed] = useState(false);
+  const [opened, setOpenState] = useState(false);
+  const open = opened || (fromStart && !closed);
+  const setOpen = (v: boolean) => {
+    setOpenState(v);
+    if (!v) setClosed(true);
+  };
   const [wish, setWish] = useState<ReplyWish>("anything");
   const [posted, setPosted] = useState<string | null>(null);
 
@@ -32,7 +55,7 @@ export function PostComposer({ wavelength }: { wavelength: string }) {
       }}
     >
       <label htmlFor="post-text" className="font-medium">What’s on your mind?</label>
-      <textarea id="post-text" name="text" required rows={4} className="rounded-2xl border border-line-strong bg-transparent p-3 text-ink" />
+      <textarea id="post-text" name="text" required rows={4} defaultValue={fromStart ? draft : undefined} autoFocus={fromStart} className="rounded-2xl border border-line-strong bg-transparent p-3 text-ink" />
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-medium">How would you like people to reply?</legend>
         <div className="flex flex-wrap gap-2">

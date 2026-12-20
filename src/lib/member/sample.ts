@@ -28,8 +28,18 @@ export const REPLY_WISHES: { value: ReplyWish; label: string }[] = [
 
 export type Post = { id: string; who: string; when: string; wish: ReplyWish; text: string; replies: { who: string; text: string }[] };
 
+/** How busy a Wavelength is, in words rather than numbers, so nobody is ranked. */
+export type Activity = "busy" | "growing" | "small";
+export const ACTIVITY_LABEL: Record<Activity, string> = {
+  busy: "Busy · new posts most days",
+  growing: "Growing · a few posts a week",
+  small: "Small and quiet",
+};
+
 export type Wavelength = {
   slug: string;
+  activity: Activity;
+  keywords: string;
   name: string;
   about: string;
   host: string;
@@ -50,6 +60,8 @@ export const ME = {
 export const WAVELENGTHS: Wavelength[] = [
   {
     slug: "aphantasia-and-art",
+    activity: "busy",
+    keywords: "aphantasia drawing painting art faces imagery picture visualise create",
     name: "Aphantasia & art",
     about: "Making things when your mind's eye is dark.",
     host: "Hosted by the Mindprint team",
@@ -82,6 +94,8 @@ export const WAVELENGTHS: Wavelength[] = [
   },
   {
     slug: "adhd-and-cooking",
+    activity: "growing",
+    keywords: "adhd food cooking recipes meals kitchen forgetting hyperfocus",
     name: "ADHD and cooking",
     about: "Recipes that survive hyperfocus and forgetting.",
     host: "Hosted by the Mindprint team",
@@ -101,6 +115,8 @@ export const WAVELENGTHS: Wavelength[] = [
   },
   {
     slug: "quiet-corner",
+    activity: "small",
+    keywords: "quiet calm rest company presence lonely tired",
     name: "Quiet corner",
     about: "Just being here. No posting needed.",
     host: "Hosted by the Mindprint team",
@@ -120,6 +136,8 @@ export const WAVELENGTHS: Wavelength[] = [
   },
   {
     slug: "monotropism",
+    activity: "growing",
+    keywords: "monotropism special interests deep focus info dumping tunnels autism",
     name: "Monotropism",
     about: "Deep interests and attention tunnels.",
     host: "Hosted by the Mindprint team",
@@ -136,6 +154,30 @@ export const WAVELENGTHS: Wavelength[] = [
         replies: [],
       },
     ],
+  },
+  {
+    slug: "late-diagnosed",
+    activity: "busy",
+    keywords: "late diagnosis diagnosed adult autism adhd identity finding out 30s 40s self-identified",
+    name: "Found out later",
+    about: "Discovering you're neurodivergent as an adult, diagnosed or self-identified.",
+    host: "Hosted by the Mindprint team",
+    rule: "Every path to finding out is valid.",
+    joined: false,
+    newCount: 0,
+    posts: [{ id: "p6", who: "Atlas", when: "Friday", wish: "anything", text: "Six months since I worked it out. Rewatching my whole life with subtitles on.", replies: [] }],
+  },
+  {
+    slug: "sensory-friendly-living",
+    activity: "busy",
+    keywords: "sensory noise sound light clothes textures overload home misophonia sensitivity",
+    name: "Sensory-friendly living",
+    about: "Homes, clothes, gear and routines that go easy on your senses.",
+    host: "Hosted by the Mindprint team",
+    rule: "Share what works for you, without telling others what they should use.",
+    joined: false,
+    newCount: 0,
+    posts: [{ id: "p7", who: "Wren", when: "Today", wish: "ideas", text: "Looking for a bedside lamp that dims really low without flickering.", replies: [] }],
   },
 ];
 
