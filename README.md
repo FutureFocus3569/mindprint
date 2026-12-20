@@ -23,3 +23,7 @@ Then open http://localhost:3000.
 ## Not built yet
 
 Accounts and saving (Supabase), waitlists, the founding circle, the editorial dashboard and content pipeline, payments.
+
+## Private preview
+
+Set the `PREVIEW_PASSWORD` environment variable (for example in Vercel → Settings → Environment Variables) and every page asks for that password. Remove it to open the site.
