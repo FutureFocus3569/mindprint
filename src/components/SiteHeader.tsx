@@ -19,6 +19,9 @@ export function SiteHeader() {
           </Link>
         ))}
         <ComfortButton />
+        <Link href="/signin" className="text-ink no-underline hover:text-lavender">
+          Sign in
+        </Link>
         <Link
           href="/mindprint"
           className="hidden min-h-11 items-center rounded-full bg-accent-fill px-5 font-medium text-accent-ink no-underline md:inline-flex"

@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { WAVELENGTHS, type Wavelength } from "@/lib/member/sample";
+
+export const metadata: Metadata = { title: "Wavelengths" };
+
+function Row({ w }: { w: Wavelength }) {
+  return (
+    <Link href={`/member/wavelengths/${w.slug}`} className="flex flex-col gap-1 rounded-3xl border border-line bg-surface p-5 text-ink no-underline hover:border-line-strong">
+      <span className="flex items-center justify-between gap-3">
+        <span className="text-lg font-medium">{w.name}</span>
+        {w.newCount > 0 && <span className="rounded-full bg-lavender-soft px-2.5 py-0.5 text-xs text-iris">{w.newCount} new</span>}
+      </span>
+      <span className="text-ink-quiet">{w.about}</span>
+    </Link>
+  );
+}
+
+export default function WavelengthsPage() {
+  const mine = WAVELENGTHS.filter((w) => w.joined);
+  const more = WAVELENGTHS.filter((w) => !w.joined);
+  return (
+    <div className="flex max-w-[760px] flex-col gap-6 py-6 md:py-10">
+      <div className="flex flex-col gap-2">
+        <h1 className="font-display text-4xl font-light">Wavelengths</h1>
+        <p className="text-ink-faint">Small, kind spaces to talk about one thing. No likes, no counts, no strangers messaging you.</p>
+      </div>
+      <section aria-labelledby="mine" className="flex flex-col gap-3">
+        <h2 id="mine" className="text-xs font-medium uppercase tracking-[0.08em] text-lavender">Yours</h2>
+        {mine.map((w) => <Row key={w.slug} w={w} />)}
+      </section>
+      <section aria-labelledby="more" className="flex flex-col gap-3">
+        <h2 id="more" className="text-xs font-medium uppercase tracking-[0.08em] text-lavender">You might like</h2>
+        {more.map((w) => <Row key={w.slug} w={w} />)}
+      </section>
+      <p className="rounded-3xl border border-dashed border-line-strong p-5 text-center text-ink-quiet">
+        Want a Wavelength that doesn’t exist yet? Members will be able to suggest one, and the Mindprint team approves it.
+      </p>
+    </div>
+  );
+}
