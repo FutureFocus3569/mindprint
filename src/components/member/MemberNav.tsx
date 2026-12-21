@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { ComfortButton } from "@/components/ComfortPanel";
+import { COMMUNITY } from "@/lib/community/config";
 
 const TABS = [
   { href: "/member", label: "Today", icon: <path d="M3 11l9-7 9 7v9H3z" /> },
-  { href: "/member/wavelengths", label: "Wavelengths", icon: <path d="M2 12c2.5-4 5-4 7.5 0s5 4 7.5 0 3.5-3 5-1" /> },
+  { href: COMMUNITY.home, label: COMMUNITY.tab, icon: <path d="M2 12c2.5-4 5-4 7.5 0s5 4 7.5 0 3.5-3 5-1" /> },
   {
     href: "/member/twins",
     label: "Mind Twins",
@@ -17,6 +18,7 @@ const TABS = [
 ];
 
 function isOn(path: string, href: string) {
+  if (href === COMMUNITY.home && path.startsWith("/member/wavelengths")) return true;
   return href === "/member" ? path === "/member" : path.startsWith(href);
 }
 
