@@ -49,3 +49,30 @@ export const GUIDELINES = [
 /** Shown before posting when the words sound like someone may be at risk. The team is also told. */
 export const CARE_PATTERN =
   /\b(suicid\w*|kill (my|him|her)self|end (it all|my life)|self[- ]?harm\w*|cutting myself|don'?t want to (live|be here)|want to die)\b/i;
+
+/** Post tags, like Reddit flair on posts. Optional. */
+export const TAGS = [
+  { value: "question", label: "Question" },
+  { value: "win", label: "Small win" },
+  { value: "tip", label: "Tip" },
+  { value: "story", label: "Story" },
+  { value: "funny", label: "Funny" },
+  { value: "vent", label: "Vent" },
+] as const;
+export const tagLabel = (t: string | null) => TAGS.find((x) => x.value === t)?.label ?? null;
+
+/**
+ * Badges recognise what someone gives, never how popular they are.
+ * "given" badges are awarded by the team by hand.
+ */
+export const BADGES: Record<string, { name: string; about: string; given?: boolean; hue: string }> = {
+  founding: { name: "Founding member", about: "Joined while The Overlap was brand new.", hue: "#8c7cff" },
+  "first-post": { name: "First post", about: "Shared something for the first time.", hue: "#7cf5d2" },
+  "space-starter": { name: "Space starter", about: "Started a space for others.", hue: "#ffc46b" },
+  "good-listener": { name: "Good listener", about: "Sent care to 10 people.", hue: "#ff8fb1" },
+  "helped-someone": { name: "Helped someone", about: "A reply of theirs helped someone.", hue: "#7cc8ff" },
+  helper: { name: "Helper", about: "Ten replies that helped someone.", hue: "#5be0a0" },
+  "one-year": { name: "One year here", about: "Part of The Overlap for a year.", given: true, hue: "#c9b8ff" },
+  kindness: { name: "Kindness award", about: "Recognised by the team for kindness.", given: true, hue: "#ff9f7a" },
+  host: { name: "Host", about: "Helps look after a space.", given: true, hue: "#ffe27a" },
+};

@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useId, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import {
   createPost,
@@ -8,10 +8,16 @@ import {
   createSpace,
   editPost,
   joinCommunity,
+  markChatRead,
   report,
+  reportChatMessage,
+  requestChat,
+  sendChatMessage,
+  updateProfile,
   type FormState,
 } from "@/app/actions/community";
-import { CARE_PATTERN, CONTENT_NOTES, GUIDELINES, REPORT_REASONS, WISHES } from "@/lib/community/config";
+import { CARE_PATTERN, CONTENT_NOTES, GUIDELINES, REPORT_REASONS, TAGS, WISHES } from "@/lib/community/config";
+import { CHARACTERISTICS } from "@/lib/characteristics";
 
 const input = "w-full rounded-2xl border border-line-strong bg-transparent p-3 text-ink";
 const primary = "inline-flex min-h-11 items-center justify-center rounded-full bg-accent-fill px-6 font-medium text-accent-ink disabled:opacity-60";
@@ -61,6 +67,23 @@ function CareNote({ text }: { text: string }) {
   );
 }
 
+function TagChooser({ initial = "" }: { initial?: string | null }) {
+  const [tag, setTag] = useState(initial ?? "");
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="mb-2 text-sm font-medium">Tag <span className="font-normal text-ink-faint">(optional, helps people find it)</span></legend>
+      <div className="flex flex-wrap gap-2">
+        {[{ value: "", label: "No tag" }, ...TAGS].map((t) => (
+          <label key={t.value} className={`flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm has-[:focus-visible]:outline-2 ${tag === t.value ? "border-lavender bg-lavender-soft font-medium" : "border-line-strong"}`}>
+            <input type="radio" name="tag" value={t.value} checked={tag === t.value} onChange={() => setTag(t.value)} className="sr-only" />
+            {t.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 export function JoinForm({ suggestion, back }: { suggestion: string; back?: string }) {
   const [state, action, pending] = useActionState(joinCommunity, {});
   const id = useId();
@@ -69,7 +92,7 @@ export function JoinForm({ suggestion, back }: { suggestion: string; back?: stri
       {back && <input type="hidden" name="back" value={back} />}
       <div className="flex flex-col gap-2">
         <label htmlFor={`${id}-h`} className="font-medium">Choose a name for the community</label>
-        <p id={`${id}-hint`} className="text-sm text-ink-faint">Not your real name. 3 to 24 letters or numbers. You can change it later.</p>
+        <p id={`${id}-hint`} className="text-sm text-ink-faint">Not your real name. 3 to 24 letters or numbers. This name is all anyone sees: never your email, real name or photo.</p>
         <input id={`${id}-h`} name="handle" required minLength={3} maxLength={24} pattern="[A-Za-z0-9][A-Za-z0-9_\-]{1,22}[A-Za-z0-9]" defaultValue={suggestion} aria-describedby={`${id}-hint`} autoComplete="off" className={input} />
       </div>
       <fieldset className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-5">
@@ -118,6 +141,7 @@ export function PostComposer({ spaceId, spaceName, startOpen = false }: { spaceI
         <textarea id={`${id}-b`} name="body" rows={5} maxLength={6000} onChange={(e) => setText(e.target.value)} className={input} />
       </div>
       <CareNote text={text} />
+      <TagChooser />
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-medium">How would you like people to reply?</legend>
         <div className="flex flex-wrap gap-2">
@@ -146,7 +170,7 @@ export function PostComposer({ spaceId, spaceName, startOpen = false }: { spaceI
   );
 }
 
-export function EditPostForm({ post }: { post: { id: string; title: string; body: string; content_note: string | null } }) {
+export function EditPostForm({ post }: { post: { id: string; title: string; body: string; content_note: string | null; tag: string | null } }) {
   const [state, action, pending] = useActionState(editPost, {});
   const id = useId();
   return (
@@ -156,6 +180,7 @@ export function EditPostForm({ post }: { post: { id: string; title: string; body
       <input id={`${id}-t`} name="title" required minLength={3} maxLength={140} defaultValue={post.title} className={input} />
       <label htmlFor={`${id}-b`} className="font-medium">Post</label>
       <textarea id={`${id}-b`} name="body" rows={6} maxLength={6000} defaultValue={post.body} className={input} />
+      <TagChooser initial={post.tag} />
       <label htmlFor={`${id}-n`} className="text-sm font-medium">Content note</label>
       <select id={`${id}-n`} name="note" defaultValue={post.content_note ?? ""} className={`${input} min-h-11`}>
         <option value="">None needed</option>
@@ -254,4 +279,118 @@ export function NewSpaceForm() {
       <Submit busy={pending}>Start this space</Submit>
     </form>
   );
+}
+
+export function ProfileForm({ bio, flair, usesPrint, hasPrint, chat }: { bio: string; flair: string[]; usesPrint: boolean; hasPrint: boolean; chat: string }) {
+  const [state, action, pending] = useActionState(updateProfile, {});
+  const [picked, setPicked] = useState<string[]>(flair);
+  const id = useId();
+  const toggle = (slug: string) => setPicked((p) => (p.includes(slug) ? p.filter((x) => x !== slug) : p.length >= 3 ? p : [...p, slug]));
+  return (
+    <form onSubmit={keep(action)} className="flex flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-b`} className="font-medium">A line about you <span className="font-normal text-ink-faint">(optional)</span></label>
+        <input id={`${id}-b`} name="bio" maxLength={200} defaultValue={bio} placeholder="Birds, maps and old radios." className={input} />
+      </div>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-1 font-medium">Flair: up to three traits beside your name <span className="font-normal text-ink-faint">({picked.length} of 3)</span></legend>
+        <p className="text-sm text-ink-faint">Only choose what you’re happy for other members to see.</p>
+        <div className="flex flex-wrap gap-2">
+          {CHARACTERISTICS.map((c) => {
+            const on = picked.includes(c.slug);
+            return (
+              <label key={c.slug} className={`flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm has-[:focus-visible]:outline-2 ${on ? "border-lavender bg-lavender-soft font-medium" : "border-line-strong"} ${!on && picked.length >= 3 ? "opacity-50" : ""}`}>
+                <input type="checkbox" name="flair" value={c.slug} checked={on} onChange={() => toggle(c.slug)} className="sr-only" />
+                {c.name}
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+      <label className="flex min-h-11 cursor-pointer items-center gap-3">
+        <input type="checkbox" name="print" value="yes" defaultChecked={usesPrint} disabled={!hasPrint} className="size-5 accent-[var(--lavender)]" />
+        <span>Use my Mindprint artwork as my picture {!hasPrint && <span className="text-ink-faint">(save your Mindprint to your account first)</span>}</span>
+      </label>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-1 font-medium">Chat requests</legend>
+        <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="radio" name="chat" value="members" defaultChecked={chat !== "nobody"} className="accent-[var(--lavender)]" />Members can send me a request</label>
+        <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="radio" name="chat" value="nobody" defaultChecked={chat === "nobody"} className="accent-[var(--lavender)]" />Nobody, for now</label>
+      </fieldset>
+      <Message state={state} />
+      <Submit busy={pending}>Save profile</Submit>
+    </form>
+  );
+}
+
+export function ChatRequestForm({ handle }: { handle: string }) {
+  const [state, action, pending] = useActionState(requestChat, {});
+  const id = useId();
+  return (
+    <form onSubmit={keep(action)} className="flex flex-col gap-3">
+      <input type="hidden" name="handle" value={handle} />
+      <label htmlFor={`${id}-h`} className="font-medium">Say hello to {handle}</label>
+      <p className="text-sm text-ink-faint">They’ll see only this message until they accept. If they decline, you can’t send another.</p>
+      <textarea id={`${id}-h`} name="hello" required minLength={2} maxLength={300} rows={3} className={input} placeholder="Hi! Your post about the supermarket lights was so me." />
+      <Message state={state} />
+      <Submit busy={pending}>Send chat request</Submit>
+    </form>
+  );
+}
+
+export function ChatComposer({ chatId }: { chatId: string }) {
+  const ref = useRef<HTMLFormElement>(null);
+  const [text, setText] = useState("");
+  const [state, action, pending] = useActionState(async (prev: FormState, form: FormData) => {
+    const r = await sendChatMessage(prev, form);
+    if (r.ok) {
+      ref.current?.reset();
+      setText("");
+    }
+    return r;
+  }, {});
+  const id = useId();
+  return (
+    <form ref={ref} onSubmit={keep(action)} className="sticky bottom-20 flex flex-col gap-2 rounded-3xl border border-line-strong bg-surface-solid p-3 md:bottom-4">
+      <input type="hidden" name="chat" value={chatId} />
+      <label htmlFor={`${id}-m`} className="sr-only">Message</label>
+      <div className="flex items-end gap-2">
+        <textarea id={`${id}-m`} name="body" required rows={2} maxLength={2000} onChange={(e) => setText(e.target.value)} className={`${input} min-h-12 flex-1 resize-none`} placeholder="Write a message" />
+        <Submit busy={pending} className={`${primary} shrink-0`}>Send</Submit>
+      </div>
+      <CareNote text={text} />
+      {state.error && <Message state={state} />}
+    </form>
+  );
+}
+
+export function ChatReportForm({ messageId }: { messageId: string }) {
+  const [state, action, pending] = useActionState(reportChatMessage, {});
+  if (state.ok) return <p role="status" className="p-3 text-sm">{state.ok}</p>;
+  return (
+    <form onSubmit={keep(action)} className="flex flex-col gap-2 p-3">
+      <input type="hidden" name="message" value={messageId} />
+      <fieldset className="flex flex-col gap-1">
+        <legend className="mb-1 text-sm font-medium">What’s wrong with this message?</legend>
+        {REPORT_REASONS.map((r) => (
+          <label key={r.value} className="flex min-h-10 cursor-pointer items-center gap-2 text-sm">
+            <input type="radio" name="reason" value={r.value} required className="accent-[var(--lavender)]" />
+            {r.label}
+          </label>
+        ))}
+      </fieldset>
+      <p className="text-xs text-ink-faint">Only this message goes to the team. They can’t read the rest of your chat.</p>
+      <Message state={state} />
+      <Submit busy={pending} className={`${primary} self-start px-5 text-sm`}>Send to the team</Submit>
+    </form>
+  );
+}
+
+/** Marks a chat as read once it's on screen. */
+export function MarkChatRead({ chatId }: { chatId: string }) {
+  useEffect(() => {
+    const form = new FormData();
+    form.set("chat", chatId);
+    startTransition(() => markChatRead(form));
+  }, [chatId]);
+  return null;
 }

@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { serverSupabase } from "@/lib/supabase/session";
-import { COMMUNITY, CONTENT_NOTES, WISHES } from "@/lib/community/config";
+import { COMMUNITY, CONTENT_NOTES, TAGS, WISHES } from "@/lib/community/config";
+import { CHARACTERISTICS } from "@/lib/characteristics";
 
 export type FormState = { error?: string; ok?: string };
 
@@ -66,7 +67,9 @@ export async function createPost(_: FormState, form: FormData): Promise<FormStat
   const wish = str(form, "wish", 20);
   const note = str(form, "note", 60);
   if (title.length < 3) return { error: "Please add a short title." };
+  const tag = str(form, "tag", 20);
   const { data, error } = await (await db()).rpc("create_post", {
+    p_tag: TAGS.some((t) => t.value === tag) ? tag : null,
     p_space: str(form, "space", 40),
     p_title: title,
     p_body: body,
@@ -88,6 +91,8 @@ export async function editPost(_: FormState, form: FormData): Promise<FormState>
     p_content_note: CONTENT_NOTES.includes(note) ? note : null,
   });
   if (error) return { error: friendly(error.message) };
+  const tag = str(form, "tag", 20);
+  await (await db()).rpc("set_post_tag", { p_post: id, p_tag: TAGS.some((t) => t.value === tag) ? tag : "" });
   revalidatePath(`${COMMUNITY.home}/post/${id}`);
   redirect(`${COMMUNITY.home}/post/${id}`);
 }
@@ -187,5 +192,99 @@ export async function modSetSpace(form: FormData) {
 export async function modSetOpen(form: FormData) {
   must(await (await db()).rpc("mod_set_open", { p_open: form.get("open") === "yes" }));
   revalidatePath("/team/community");
+  revalidatePath(COMMUNITY.home, "layout");
+}
+
+/* ---- Profiles, saving, helped, pins ---- */
+
+export async function updateProfile(_: FormState, form: FormData): Promise<FormState> {
+  const { error } = await (await db()).rpc("update_profile", {
+    p_bio: str(form, "bio", 200),
+    p_flair: form.getAll("flair").map(String).filter((f) => CHARACTERISTICS.some((c) => c.slug === f)).slice(0, 3),
+    p_use_print: form.get("print") === "yes",
+    p_chat_requests: form.get("chat") === "nobody" ? "nobody" : "members",
+  });
+  if (error) return { error: friendly(error.message) };
+  revalidatePath(COMMUNITY.home, "layout");
+  return { ok: "Saved." };
+}
+
+export async function toggleSaved(form: FormData) {
+  must(await (await db()).rpc("toggle_saved", { p_post: str(form, "post", 40) }));
+  revalidatePath(COMMUNITY.home, "layout");
+}
+
+export async function toggleHelped(form: FormData) {
+  must(await (await db()).rpc("toggle_helped", { p_reply: str(form, "reply", 40) }));
+  revalidatePath(`${COMMUNITY.home}/post/${str(form, "post", 40)}`);
+}
+
+export async function setPinned(form: FormData) {
+  must(await (await db()).rpc("set_pinned", { p_post: str(form, "post", 40), p_pinned: form.get("pinned") === "yes" }));
+  revalidatePath(COMMUNITY.home, "layout");
+}
+
+export async function markNotificationsRead() {
+  must(await (await db()).rpc("mark_notifications_read"));
+  revalidatePath(COMMUNITY.home, "layout");
+}
+
+/* ---- Chat ---- */
+
+export async function requestChat(_: FormState, form: FormData): Promise<FormState> {
+  const { data, error } = await (await db()).rpc("request_chat", { p_handle: str(form, "handle", 24), p_hello: str(form, "hello", 300) });
+  if (error) return { error: friendly(error.message) };
+  revalidatePath(`${COMMUNITY.home}/chats`, "layout");
+  redirect(`${COMMUNITY.home}/chats/${data as string}`);
+}
+
+export async function answerChat(form: FormData) {
+  const id = str(form, "chat", 40);
+  const accept = form.get("accept") === "yes";
+  must(await (await db()).rpc("answer_chat", { p_chat: id, p_accept: accept }));
+  revalidatePath(`${COMMUNITY.home}/chats`, "layout");
+  redirect(accept ? `${COMMUNITY.home}/chats/${id}` : `${COMMUNITY.home}/chats`);
+}
+
+export async function closeChat(form: FormData) {
+  must(await (await db()).rpc("close_chat", { p_chat: str(form, "chat", 40) }));
+  revalidatePath(`${COMMUNITY.home}/chats`, "layout");
+  redirect(`${COMMUNITY.home}/chats`);
+}
+
+export async function sendChatMessage(_: FormState, form: FormData): Promise<FormState> {
+  const id = str(form, "chat", 40);
+  const body = str(form, "body", 2000);
+  if (!body) return { error: "Write something first." };
+  const { error } = await (await db()).rpc("send_chat_message", { p_chat: id, p_body: body });
+  if (error) return { error: friendly(error.message) };
+  revalidatePath(`${COMMUNITY.home}/chats/${id}`);
+  return { ok: "Sent." };
+}
+
+export async function reportChatMessage(_: FormState, form: FormData): Promise<FormState> {
+  const { error } = await (await db()).rpc("report_chat_message", {
+    p_message: str(form, "message", 40),
+    p_reason: str(form, "reason", 20),
+    p_note: str(form, "note", 1000),
+  });
+  if (error) return { error: friendly(error.message) };
+  return { ok: "Thank you. The team can now read this one message, and nothing else in your chat." };
+}
+
+/* ---- Team: badges and chat reports ---- */
+
+export async function modAward(form: FormData) {
+  must(await (await db()).rpc("mod_award", { p_member: str(form, "member", 40), p_badge: str(form, "badge", 20), p_give: form.get("give") === "yes" }));
+  revalidatePath(COMMUNITY.home, "layout");
+}
+
+export async function modSetChatMessage(form: FormData) {
+  must(await (await db()).rpc("mod_set_chat_message", { p_message: str(form, "message", 40), p_status: str(form, "status", 10) }));
+  revalidatePath("/team/community");
+}
+
+export async function markChatRead(form: FormData) {
+  await (await db()).rpc("mark_chat_read", { p_chat: str(form, "chat", 40) });
   revalidatePath(COMMUNITY.home, "layout");
 }

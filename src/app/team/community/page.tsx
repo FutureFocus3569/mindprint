@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { teamMember } from "@/lib/deep-report/team";
-import { modDismiss, modSetOpen, modSetSpace, modSetStatus, modSuspend } from "@/app/actions/community";
+import { modDismiss, modSetChatMessage, modSetOpen, modSetSpace, modSetStatus, modSuspend } from "@/app/actions/community";
 import { COMMUNITY, REPORT_REASONS } from "@/lib/community/config";
 import { when } from "@/lib/community/data";
 
@@ -15,8 +15,9 @@ type Report = {
   created_at: string;
   post_id: string | null;
   comment_id: string | null;
+  chat_message_id: string | null;
 };
-type Item = { id: string; post_id?: string; title?: string; body: string; status: string; author_id: string; hold_reason: string | null; content_note?: string | null };
+type Item = { id: string; kind: "post" | "reply" | "chat"; post_id?: string; title?: string; body: string; status: string; author_id: string };
 
 const REASON: Record<string, string> = {
   ...Object.fromEntries(REPORT_REASONS.map((r) => [r.value, r.label])),
@@ -38,7 +39,7 @@ async function Moderation() {
   const db = team.supabase;
   const [settings, reports, spaces, log] = await Promise.all([
     db.from("community_settings").select("open").maybeSingle(),
-    db.from("community_reports").select("id, reason, note, created_at, post_id, comment_id").eq("status", "open").order("created_at").limit(100),
+    db.from("community_reports").select("id, reason, note, created_at, post_id, comment_id, chat_message_id").eq("status", "open").order("created_at").limit(100),
     db.from("spaces").select("id, slug, name, status, hosted_by_team, created_at").order("created_at", { ascending: false }),
     db.from("mod_actions").select("id, action, note, created_at").order("created_at", { ascending: false }).limit(15),
   ]);
@@ -46,11 +47,17 @@ async function Moderation() {
   const rs = (reports.data ?? []) as Report[];
   const postIds = [...new Set(rs.map((r) => r.post_id).filter(Boolean))] as string[];
   const commentIds = [...new Set(rs.map((r) => r.comment_id).filter(Boolean))] as string[];
-  const [posts, comments] = await Promise.all([
-    postIds.length ? db.from("posts").select("id, title, body, status, author_id, hold_reason, content_note").in("id", postIds) : { data: [] },
-    commentIds.length ? db.from("comments").select("id, post_id, body, status, author_id, hold_reason").in("id", commentIds) : { data: [] },
+  const chatIds = [...new Set(rs.map((r) => r.chat_message_id).filter(Boolean))] as string[];
+  const [posts, comments, chats] = await Promise.all([
+    postIds.length ? db.from("posts").select("id, title, body, status, author_id").in("id", postIds) : { data: [] },
+    commentIds.length ? db.from("comments").select("id, post_id, body, status, author_id").in("id", commentIds) : { data: [] },
+    chatIds.length ? db.from("chat_messages").select("id, body, status, author_id:sender_id").in("id", chatIds) : { data: [] },
   ]);
-  const items = new Map<string, Item>([...((posts.data ?? []) as Item[]), ...((comments.data ?? []) as Item[])].map((i) => [i.id, i]));
+  const items = new Map<string, Item>([
+    ...((posts.data ?? []) as Omit<Item, "kind">[]).map((i) => ({ ...i, kind: "post" as const })),
+    ...((comments.data ?? []) as Omit<Item, "kind">[]).map((i) => ({ ...i, kind: "reply" as const })),
+    ...((chats.data ?? []) as Omit<Item, "kind">[]).map((i) => ({ ...i, kind: "chat" as const })),
+  ].map((i) => [i.id, i]));
   const authorIds = [...new Set([...items.values()].map((i) => i.author_id))];
   const { data: authors } = authorIds.length
     ? await db.from("community_members").select("user_id, handle, status").in("user_id", authorIds)
@@ -60,7 +67,7 @@ async function Moderation() {
   // One card per post or reply, with every report about it.
   const groups = new Map<string, Report[]>();
   for (const r of rs) {
-    const k = (r.post_id ?? r.comment_id)!;
+    const k = (r.post_id ?? r.comment_id ?? r.chat_message_id)!;
     groups.set(k, [...(groups.get(k) ?? []), r]);
   }
   const btn = "inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm text-ink";
@@ -91,17 +98,18 @@ async function Moderation() {
           {[...groups.entries()].map(([id, list]) => {
             const item = items.get(id);
             if (!item) return null;
-            const isReply = !("title" in item) || item.title === undefined;
+            const isReply = item.kind === "reply";
+            const isChat = item.kind === "chat";
             const author = who.get(item.author_id);
             const care = list.some((r) => r.reason === "auto-care" || r.reason === "worried");
-            const link = `${COMMUNITY.home}/post/${isReply ? item.post_id : item.id}`;
+            const link = isChat ? null : `${COMMUNITY.home}/post/${isReply ? item.post_id : item.id}`;
             return (
               <li key={id} className={`flex flex-col gap-3 rounded-3xl border bg-surface p-5 ${care ? "border-lavender" : "border-line-strong"}`}>
                 <div className="flex flex-wrap justify-between gap-2 text-sm text-ink-faint">
-                  <span>{isReply ? "Reply" : "Post"} by <span className="font-medium text-ink">{author?.handle ?? "unknown"}</span>{author?.status === "suspended" ? " (paused)" : ""} · now {item.status}</span>
-                  <Link href={link}>Open in context</Link>
+                  <span>{isChat ? "Private chat message" : isReply ? "Reply" : "Post"} by <span className="font-medium text-ink">{author?.handle ?? "unknown"}</span>{author?.status === "suspended" ? " (paused)" : ""} · now {item.status}</span>
+                  {link ? <Link href={link}>Open in context</Link> : <span>Only this reported message is visible to the team</span>}
                 </div>
-                {!isReply && <p className="font-medium">{item.title}</p>}
+                {item.kind === "post" && <p className="font-medium">{item.title}</p>}
                 <p className="whitespace-pre-line text-ink-quiet">{item.body || "(no text)"}</p>
                 <ul className="flex flex-col gap-1 text-sm">
                   {list.map((r) => (
@@ -112,13 +120,13 @@ async function Moderation() {
                 </ul>
                 {care && <p className="rounded-2xl bg-lavender-soft p-3 text-sm">Someone may need support. Consider replying kindly with helpline information (findahelpline.com). Leave the post up unless it breaks a guideline.</p>}
                 <div className="flex flex-wrap gap-2">
-                  <form action={modSetStatus}>
-                    <input type="hidden" name={isReply ? "reply" : "post"} value={id} />
+                  <form action={isChat ? modSetChatMessage : modSetStatus}>
+                    <input type="hidden" name={isChat ? "message" : isReply ? "reply" : "post"} value={id} />
                     <input type="hidden" name="status" value="visible" />
                     <button className={btn}>{item.status === "held" ? "Approve and show" : "Keep it up"}</button>
                   </form>
-                  <form action={modSetStatus}>
-                    <input type="hidden" name={isReply ? "reply" : "post"} value={id} />
+                  <form action={isChat ? modSetChatMessage : modSetStatus}>
+                    <input type="hidden" name={isChat ? "message" : isReply ? "reply" : "post"} value={id} />
                     <input type="hidden" name="status" value="removed" />
                     <button className={btn}>Remove</button>
                   </form>

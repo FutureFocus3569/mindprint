@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { viewer, type Viewer } from "@/lib/community/data";
-import { Gate } from "./Parts";
+import { unread, viewer, type Viewer } from "@/lib/community/data";
+import { CommunityBar, Gate } from "./Parts";
 import { JoinForm } from "./Forms";
 import { COMMUNITY } from "@/lib/community/config";
 
@@ -10,7 +10,7 @@ type DB = NonNullable<Awaited<ReturnType<typeof viewer>>["db"]>;
 /** Loads who's looking, shows the right gate, and renders the page only for members. */
 export function CommunityShell({ children }: { children: (m: Member, db: DB) => Promise<React.ReactNode> }) {
   return (
-    <Suspense fallback={<p className="py-10 text-ink-quiet">Loading…</p>}>
+    <Suspense fallback={<Skeleton />}>
       <Inner>{children}</Inner>
     </Suspense>
   );
@@ -28,15 +28,36 @@ async function Inner({ children }: { children: (m: Member, db: DB) => Promise<Re
         <JoinForm suggestion="" />
       </div>
     );
-  if (v.state !== "member" || !db) return <Gate v={v as Exclude<Viewer, { state: "member" }>} />;
+  if (v.state !== "member" || !db) return <Gate v={v as Exclude<Viewer, { state: "member" | "needs-handle" }>} />;
+  const [news, page] = await Promise.all([unread(db, v.id), children(v, db)]);
   return (
     <>
+      <CommunityBar handle={v.handle} print={v.print} unread={news} />
       {v.team && !v.open && (
         <p className="mt-4 rounded-2xl border border-lavender bg-lavender-soft px-4 py-2 text-center text-sm">
           Only the team can see {COMMUNITY.name} right now. Open it to members from <a href="/team/community">Team: community</a>.
         </p>
       )}
-      {await children(v, db)}
+      {page}
     </>
+  );
+}
+
+/** Calm placeholder shapes while a page loads, instead of a "Loading…" line. */
+function Skeleton() {
+  const bar = "animate-pulse rounded-full bg-[var(--line)] motion-reduce:animate-none";
+  return (
+    <div aria-busy="true" aria-label="Loading" className="flex max-w-[760px] flex-col gap-4 py-8">
+      <div className={`${bar} h-9 w-56`} />
+      <div className={`${bar} h-4 w-80 max-w-full`} />
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-6">
+          <div className="flex items-center gap-2"><div className={`${bar} size-7`} /><div className={`${bar} h-3 w-32`} /></div>
+          <div className={`${bar} h-5 w-3/4`} />
+          <div className={`${bar} h-3 w-full`} />
+          <div className={`${bar} h-3 w-2/3`} />
+        </div>
+      ))}
+    </div>
   );
 }

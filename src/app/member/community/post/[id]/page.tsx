@@ -30,7 +30,7 @@ export default function PostPage({ params }: PageProps<"/member/community/post/[
         return (
           <div className="flex max-w-[760px] flex-col gap-5 py-6 md:py-10">
             <Link href={`${COMMUNITY.home}/s/${post.space_slug}`} className="text-sm text-ink-faint">‹ {post.space_name}</Link>
-            <PostFull p={post} me={me.id} />
+            <PostFull p={post} me={me.id} team={me.team} />
             <section aria-labelledby="replies-heading" className="flex flex-col gap-4">
               <h2 id="replies-heading" className="font-medium">
                 {post.reply_count === 0 ? "No replies yet" : `${post.reply_count} ${post.reply_count === 1 ? "reply" : "replies"}`}

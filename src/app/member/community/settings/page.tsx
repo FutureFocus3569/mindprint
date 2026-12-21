@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
-import { JoinForm, Submit } from "@/components/community/Forms";
+import { JoinForm, ProfileForm, Submit } from "@/components/community/Forms";
 import { myBlocks } from "@/lib/community/data";
 import { setBlock } from "@/app/actions/community";
+import { InstallApp } from "@/components/community/InstallApp";
 import { COMMUNITY } from "@/lib/community/config";
 
 export const metadata: Metadata = { title: `${COMMUNITY.name} settings` };
@@ -12,11 +13,22 @@ export default function SettingsPage() {
   return (
     <CommunityShell>
       {async (me, db) => {
-        const blocked = await myBlocks(db, me.id);
+        const [blocked, profile, print] = await Promise.all([
+          myBlocks(db, me.id),
+          db.from("community_members").select("bio, flair, avatar_answers, chat_requests").eq("user_id", me.id).single(),
+          db.from("mindprints").select("user_id").eq("user_id", me.id).maybeSingle(),
+        ]);
+        const pr = profile.data as { bio: string; flair: string[]; avatar_answers: unknown; chat_requests: string };
         return (
           <div className="flex max-w-[640px] flex-col gap-8 py-6 md:py-10">
             <Link href={COMMUNITY.home} className="text-sm text-ink-faint">‹ {COMMUNITY.name}</Link>
-            <h1 className="font-display text-4xl font-light">Your name, blocks and guidelines</h1>
+            <h1 className="font-display text-4xl font-light">Your profile and settings</h1>
+            <section aria-labelledby="profile-heading" className="flex flex-col gap-3">
+              <h2 id="profile-heading" className="text-xl font-medium">Profile</h2>
+              <p className="text-sm text-ink-faint">Other members see your name, this profile, your badges and your posts. Never your email or real name.</p>
+              <ProfileForm bio={pr.bio} flair={pr.flair} usesPrint={Boolean(pr.avatar_answers)} hasPrint={Boolean(print.data)} chat={pr.chat_requests} />
+            </section>
+            <InstallApp />
             <section aria-labelledby="blocked-heading" className="flex flex-col gap-3">
               <h2 id="blocked-heading" className="text-xl font-medium">People you’ve blocked</h2>
               {blocked.length === 0 ? (
