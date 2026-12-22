@@ -337,7 +337,7 @@ export function ChatRequestForm({ handle }: { handle: string }) {
       <input type="hidden" name="handle" value={handle} />
       <label htmlFor={`${id}-h`} className="font-medium">Say hello to {handle}</label>
       <p className="text-sm text-ink-faint">They’ll see only this message until they accept. If they decline, you can’t send another.</p>
-      <textarea id={`${id}-h`} name="hello" required minLength={2} maxLength={300} rows={3} className={input} placeholder="Hi! Your post about the supermarket lights was so me." />
+      <textarea id={`${id}-h`} name="hello" required minLength={2} maxLength={300} rows={3} className={input} placeholder="Hi, I saw your post about…" />
       <Message state={state} />
       <Submit busy={pending}>Send chat request</Submit>
     </form>

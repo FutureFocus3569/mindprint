@@ -61,7 +61,7 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
               <Link href={`?sort=active`} aria-current={sort === "active" ? "true" : undefined} className={tab(sort === "active")}>Latest replies</Link>
             </nav>
             {posts.length === 0 ? (
-              <p className="rounded-3xl border border-line bg-surface p-6 text-ink-quiet">Nothing here yet. Your post could be the one that makes someone feel less alone.</p>
+              <p className="rounded-3xl border border-line bg-surface p-6 text-ink-quiet">No posts yet.</p>
             ) : (
               <ul className="flex flex-col gap-4">
                 {posts.map((p) => <li key={p.id}><PostListItem p={p} showSpace={false} /></li>)}

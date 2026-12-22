@@ -203,20 +203,29 @@ body {
   --ink: #16181d;
   --ink-quiet: #3a404c;
   --ink-faint: #5b6270;
-  --line: #f0e2d6;
+  --line: #eadccf;
   --line-strong: #9c8d80;
-  --lavender: #5a3fd1;
-  --lavender-soft: #efeaff;
-  --iris: #5a3fd1;
-  --accent-fill: #5a3fd1;
+  /* One warm accent (rust) instead of the usual app purple. */
+  --lavender: #b8401a;
+  --lavender-soft: #fbe8de;
+  --iris: #b8401a;
+  --accent-fill: #b8401a;
   --accent-ink: #ffffff;
-  --brand-sans: "Inter Variable", system-ui, sans-serif;
-  --brand-display: "Inter Variable", system-ui, sans-serif;
+  /* The phone's own typeface, like a native app. */
+  --brand-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --brand-display: var(--brand-sans);
+  /* Tighter corners: cards and buttons read as made, not generated. */
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.625rem;
   color: var(--ink);
   font-family: var(--brand-sans);
 }
-.overlap-app .font-display { font-weight: 700; letter-spacing: -0.015em; }
+.overlap-app .font-display { font-weight: 700; letter-spacing: -0.01em; }
 .overlap-app .font-display.font-light { font-weight: 700; }
+/* Buttons, chips and tabs get small square-ish corners. Dots, avatars and
+   round icon buttons (sized with size-*) stay round. */
+.overlap-app .rounded-full:not([class*="size-"]):not(.halo) { border-radius: 0.375rem; }
 
 /* The community's cream page reaches the edges, including on scroll and overscroll. */
 html:has(.overlap-app),

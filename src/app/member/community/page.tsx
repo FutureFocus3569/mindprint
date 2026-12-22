@@ -56,7 +56,7 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
           return `${H}?${q}`;
         };
         const tab = (on: boolean) =>
-          `inline-flex min-h-11 items-center rounded-full px-4 text-sm no-underline ${on ? "bg-ink font-semibold text-white" : "text-ink-quiet hover:bg-white"}`;
+          `inline-flex min-h-11 items-center border-b-2 text-[15px] no-underline ${on ? "border-ink font-bold text-ink" : "border-transparent text-ink-quiet hover:text-ink"}`;
         const chip = (on: boolean) =>
           `inline-flex min-h-9 shrink-0 items-center rounded-full border px-3 text-sm no-underline ${on ? "border-lavender bg-lavender-soft font-medium text-ink" : "border-line bg-white text-ink-quiet"}`;
         const members = (n: number) => `${n} ${n === 1 ? "member" : "members"}`;
@@ -68,7 +68,7 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
               <CreatePostBar spaces={open.map((s) => ({ slug: s.slug, name: s.name }))} home={H} />
 
               <nav aria-label="Which posts and in what order" className="flex flex-wrap items-center justify-between gap-2">
-                <span className="flex gap-1 rounded-full bg-[#f3ece4] p-1">
+                <span className="flex gap-4">
                   <Link href={href({ view: "mine" })} aria-current={view === "mine" ? "page" : undefined} className={tab(view === "mine")}>Your spaces</Link>
                   <Link href={href({ view: "all" })} aria-current={view === "all" ? "page" : undefined} className={tab(view === "all")}>Everything</Link>
                 </span>
@@ -100,14 +100,14 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
                         ? "Nothing yet this week. Try New."
                         : view === "mine" && joined.length === 0
                           ? `Join a ${COMMUNITY.space} or two and their posts will show up here.`
-                          : "It’s quiet here so far. Be the first to share something."}
+                          : "No posts yet."}
                   </p>
                   <Link href={`${H}/spaces`} className="inline-flex min-h-11 items-center rounded-full bg-accent-fill px-5 font-medium text-accent-ink no-underline">
                     Browse {COMMUNITY.spaces}
                   </Link>
                 </div>
               ) : (
-                <ul className="flex flex-col gap-3">
+                <ul className="flex flex-col gap-2">
                   {list.map((p) => (
                     <li key={p.id}><PostListItem p={p} showSpace /></li>
                   ))}
@@ -152,7 +152,7 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
                 </section>
               )}
 
-              <Link href={`${H}/suggest`} className="flex min-h-12 items-center justify-center rounded-2xl border border-dashed border-line-strong text-sm font-semibold text-iris no-underline">
+              <Link href={`${H}/suggest`} className="text-sm font-semibold text-iris">
                 Suggest a daily question
               </Link>
               <InstallApp />

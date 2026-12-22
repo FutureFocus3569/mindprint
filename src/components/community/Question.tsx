@@ -54,7 +54,7 @@ export function QuestionCard({ q, results, heading = "h2", onPost = false, label
             })}
           </ul>
           <p className="text-sm text-ink-quiet">
-            {total} {total === 1 ? "person has" : "people have"} answered so far.{total < 50 ? " Every count is real, even while it’s small." : ""}
+            {total} answered
           </p>
           {compact ? (
             <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">

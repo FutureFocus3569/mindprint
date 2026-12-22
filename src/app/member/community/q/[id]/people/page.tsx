@@ -43,7 +43,7 @@ export default function PeoplePage({ params, searchParams }: PageProps<"/member/
             <p className="text-ink-quiet">
               {same
                 ? `${people.length === 30 ? "Lots of" : people.length} ${people.length === 1 ? "person" : "people"} said “${mine}” like you. The ones you overlap with most are first.`
-                : "People who answered differently. Often the best conversations start here."}
+                : "They answered differently to you."}
             </p>
             {people.length === 0 ? (
               <p className="rounded-3xl border border-line bg-white p-6 text-ink-quiet">

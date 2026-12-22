@@ -120,9 +120,8 @@ function Author({ name, print, size = 26 }: { name: string; print: Record<string
 }
 
 export function ReactionButton({ postId, replyId, kind, on, count }: { postId: string; replyId?: string; kind: "same" | "care"; on: boolean; count: number }) {
-  const label = kind === "same" ? "Same" : "Sending care";
-  const done = kind === "same" ? "You said same" : "Care sent";
-  const words = count === 0 ? "" : kind === "same" ? `${count} said same` : `${count} sent care`;
+  const label = kind === "same" ? "Same" : "Care";
+  const sr = kind === "same" ? `${count} said same${on ? ", including you" : ""}` : `${count} sent care${on ? ", including you" : ""}`;
   return (
     <form action={toggleReaction}>
       <input type="hidden" name="post" value={postId} />
@@ -130,8 +129,9 @@ export function ReactionButton({ postId, replyId, kind, on, count }: { postId: s
       <input type="hidden" name="kind" value={kind} />
       <button type="submit" aria-pressed={on} className={`${pill} ${on ? "border-lavender bg-lavender-soft font-medium" : "border-line-strong"}`}>
         <Icon name={kind} size={18} className={on ? "text-[var(--lavender)]" : ""} />
-        {on ? done : label}
-        {words && <span className="text-ink-faint">· {words}</span>}
+        {label}
+        {count > 0 && <span aria-hidden="true" className="font-semibold tabular-nums">{count}</span>}
+        <span className="sr-only">. {sr}</span>
       </button>
     </form>
   );

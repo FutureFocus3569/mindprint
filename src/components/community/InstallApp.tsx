@@ -32,7 +32,7 @@ export function InstallApp() {
     };
   }, []);
 
-  if (installed) return <p className="text-sm text-ink-faint">You’re using the Mindprint app. Nice.</p>;
+  if (installed) return <p className="text-sm text-ink-faint">You’re using the app.</p>;
   return (
     <div className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-5">
       <p className="font-medium">Get Mindprint on your phone</p>
