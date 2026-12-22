@@ -288,3 +288,39 @@ export async function markChatRead(form: FormData) {
   await (await db()).rpc("mark_chat_read", { p_chat: str(form, "chat", 40) });
   revalidatePath(COMMUNITY.home, "layout");
 }
+
+/* ---- Space moderators ---- */
+
+export async function spaceModSetStatus(form: FormData) {
+  const reply = str(form, "reply", 40);
+  must(
+    await (await db()).rpc("space_mod_set_status", {
+      p_post: reply ? null : str(form, "post", 40),
+      p_reply: reply || null,
+      p_status: form.get("status") === "visible" ? "visible" : "removed",
+      p_note: str(form, "note", 300),
+    }),
+  );
+  revalidatePath(COMMUNITY.home, "layout");
+}
+
+export async function setSpaceModerator(_: FormState, form: FormData): Promise<FormState> {
+  const handle = str(form, "handle", 24);
+  const on = form.get("on") !== "no";
+  if (!handle) return { error: "Please type their name." };
+  const { error } = await (await db()).rpc("set_space_moderator", { p_space: str(form, "space", 40), p_handle: handle, p_on: on });
+  if (error) return { error: friendly(error.message) };
+  revalidatePath(COMMUNITY.home, "layout");
+  return { ok: on ? `${handle} can now help look after this space.` : `${handle} is no longer a moderator.` };
+}
+
+/* ---- Delete my account ---- */
+
+export async function deleteMyAccount(_: FormState, form: FormData): Promise<FormState> {
+  if (str(form, "confirm", 10) !== "DELETE") return { error: "Please type DELETE in capitals to confirm." };
+  const supabase = await db();
+  const { error } = await supabase.rpc("delete_my_account", { p_confirm: "DELETE" });
+  if (error) return { error: friendly(error.message) };
+  await supabase.auth.signOut();
+  redirect("/?deleted=1");
+}

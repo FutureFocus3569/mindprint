@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommunityShell } from "@/components/community/Shell";
 import { JoinButton, PostListItem } from "@/components/community/Parts";
-import { PostComposer } from "@/components/community/Forms";
+import { ModeratorForm, PostComposer } from "@/components/community/Forms";
 import { feed, spaceBySlug, type Sort } from "@/lib/community/data";
 import { COMMUNITY } from "@/lib/community/config";
 
@@ -20,10 +20,13 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
         const space = await spaceBySlug(db, slug);
         if (!space) notFound();
         const sort: Sort = sp.sort === "active" ? "active" : "new";
-        const [posts, membership] = await Promise.all([
+        const [posts, membership, mods] = await Promise.all([
           feed(db, { spaceIds: [space.id], sort, limit: 50, before: typeof sp.before === "string" ? sp.before : undefined }),
           db.from("space_members").select("space_id").eq("space_id", space.id).eq("user_id", me.id).maybeSingle(),
+          db.from("space_moderators").select("member:community_members!space_moderators_user_id_fkey(handle)").eq("space_id", space.id),
         ]);
+        const modNames = ((mods.data ?? []) as unknown as { member: { handle: string } | null }[]).flatMap((m) => (m.member ? [m.member.handle] : []));
+        const isHost = space.created_by === me.id || me.team;
         const joined = Boolean(membership.data);
         const last = posts.at(-1);
         const tab = (on: boolean) => `inline-flex min-h-11 items-center rounded-full px-4 text-sm no-underline ${on ? "bg-lavender-soft font-medium text-ink" : "text-ink-quiet"}`;
@@ -38,6 +41,19 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
               <p className="text-ink-quiet">{space.about}</p>
               {space.rule && <p className="text-sm"><span className="font-medium">House rule:</span> {space.rule}</p>}
               <div className="mt-1"><JoinButton spaceId={space.id} joined={joined} /></div>
+              {(modNames.length > 0 || isHost) && (
+                <details className="mt-2 rounded-2xl border border-line p-4">
+                  <summary className="min-h-11 cursor-pointer content-center text-sm">
+                    Looked after by {space.hosted_by_team ? "the team" : "its host"}
+                    {modNames.length > 0 ? ` and ${modNames.length} ${modNames.length === 1 ? "moderator" : "moderators"}` : ""}
+                  </summary>
+                  <div className="flex flex-col gap-4 pt-3">
+                    {modNames.length > 0 && <p className="text-sm">Moderators: {modNames.join(", ")}</p>}
+                    <p className="text-xs text-ink-faint">Moderators can remove posts and replies that break the guidelines, and pin posts. The team sees everything they do.</p>
+                    {isHost && <ModeratorForm spaceId={space.id} />}
+                  </div>
+                </details>
+              )}
             </div>
             {space.status === "open" && <PostComposer spaceId={space.id} spaceName={space.name} />}
             <nav aria-label="Order" className="flex gap-1">

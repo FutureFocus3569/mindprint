@@ -16,7 +16,7 @@ export default function SignInPage() {
       </div>
       <RedirectIfSignedIn />
       <h1 className="font-display text-4xl font-light leading-tight">Welcome to Mindprint</h1>
-      <p className="text-ink-quiet">No passwords. We’ll email you a code.</p>
+      <p className="text-ink-quiet">No passwords. We’ll send you a code.</p>
       {AUTH_ENABLED ? (
         <EmailCodeSignIn />
       ) : (

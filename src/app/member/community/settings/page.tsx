@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
-import { JoinForm, ProfileForm, Submit } from "@/components/community/Forms";
+import { DeleteAccountForm, JoinForm, ProfileForm, Submit } from "@/components/community/Forms";
 import { myBlocks } from "@/lib/community/data";
 import { setBlock } from "@/app/actions/community";
 import { InstallApp } from "@/components/community/InstallApp";
@@ -52,6 +52,10 @@ export default function SettingsPage() {
             <section aria-labelledby="name-heading" className="flex flex-col gap-3">
               <h2 id="name-heading" className="text-xl font-medium">Change your name, or read the guidelines again</h2>
               <JoinForm suggestion={me.handle} back={`${COMMUNITY.home}/settings`} />
+            </section>
+            <section aria-labelledby="delete-heading" className="flex flex-col gap-3 border-t border-line pt-6">
+              <h2 id="delete-heading" className="text-xl font-medium">Delete your account</h2>
+              <DeleteAccountForm />
             </section>
           </div>
         );

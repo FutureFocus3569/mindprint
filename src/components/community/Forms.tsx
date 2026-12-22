@@ -6,6 +6,7 @@ import {
   createPost,
   createReply,
   createSpace,
+  deleteMyAccount,
   editPost,
   joinCommunity,
   markChatRead,
@@ -13,6 +14,7 @@ import {
   reportChatMessage,
   requestChat,
   sendChatMessage,
+  setSpaceModerator,
   updateProfile,
   type FormState,
 } from "@/app/actions/community";
@@ -40,7 +42,8 @@ export function Submit({ children, className = primary, busy }: { children: Reac
 function keep(action: (form: FormData) => void) {
   return (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
+    // Keep the pressed button's name and value, for forms with two buttons.
+    const form = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter);
     startTransition(() => action(form));
   };
 }
@@ -393,4 +396,39 @@ export function MarkChatRead({ chatId }: { chatId: string }) {
     startTransition(() => markChatRead(form));
   }, [chatId]);
   return null;
+}
+
+/** The space's host adds or removes moderators by name. */
+export function ModeratorForm({ spaceId }: { spaceId: string }) {
+  const [state, action, pending] = useActionState(setSpaceModerator, {});
+  const id = useId();
+  return (
+    <form onSubmit={keep(action)} className="flex flex-col gap-2">
+      <input type="hidden" name="space" value={spaceId} />
+      <label htmlFor={`${id}-h`} className="text-sm font-medium">Add or remove a moderator</label>
+      <p className="text-xs text-ink-faint">They need to be a member of this space. Up to five.</p>
+      <input id={`${id}-h`} name="handle" maxLength={24} autoComplete="off" className={input} />
+      <div className="flex flex-wrap gap-2">
+        <button type="submit" name="on" value="yes" disabled={pending} className={`${primary} text-sm`}>Make moderator</button>
+        <button type="submit" name="on" value="no" disabled={pending} className={`${quiet} text-sm`}>Remove</button>
+      </div>
+      <Message state={state} />
+    </form>
+  );
+}
+
+/** Deleting an account is permanent, so it asks for DELETE typed out. */
+export function DeleteAccountForm() {
+  const [state, action, pending] = useActionState(deleteMyAccount, {});
+  const id = useId();
+  return (
+    <form onSubmit={keep(action)} className="flex flex-col gap-2">
+      <label htmlFor={`${id}-c`} className="text-sm">
+        This permanently deletes your account and everything you’ve written: posts, replies, chats and badges. It can’t be undone. Type <strong>DELETE</strong> to confirm.
+      </label>
+      <input id={`${id}-c`} name="confirm" autoComplete="off" className={input} />
+      <Message state={state} />
+      <Submit className={`${quiet} self-start text-sm`} busy={pending}>Delete my account</Submit>
+    </form>
+  );
 }

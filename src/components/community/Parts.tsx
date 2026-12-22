@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PersonPrint } from "@/components/member/PersonPrint";
 import {
   deletePost,
+  spaceModSetStatus,
   deleteReply,
   setBlock,
   setPinned,
@@ -160,7 +161,8 @@ export function MoreMenu({
   back,
   canPin,
   pinned,
-}: { postId: string; replyId?: string; author: string; mine: boolean; back: string; canPin?: boolean; pinned?: boolean }) {
+  canModerate,
+}: { postId: string; replyId?: string; author: string; mine: boolean; back: string; canPin?: boolean; pinned?: boolean; canModerate?: boolean }) {
   const row = "flex w-full min-h-11 items-center rounded-xl px-3 text-left text-ink no-underline hover:bg-lavender-soft";
   return (
     <details className="relative">
@@ -174,6 +176,14 @@ export function MoreMenu({
             <input type="hidden" name="post" value={postId} />
             <input type="hidden" name="pinned" value={pinned ? "no" : "yes"} />
             <Submit className={row}>{pinned ? "Unpin from the space" : "Pin to the top of the space"}</Submit>
+          </form>
+        )}
+        {canModerate && !mine && (
+          <form action={spaceModSetStatus} className="border-b border-line">
+            <input type="hidden" name="post" value={postId} />
+            {replyId && <input type="hidden" name="reply" value={replyId} />}
+            <input type="hidden" name="status" value="removed" />
+            <Submit className={row}>Remove from this space (moderator)</Submit>
           </form>
         )}
         {mine ? (
@@ -205,7 +215,7 @@ export function MoreMenu({
 function StatusNote({ status }: { status: PostCard["status"] }) {
   if (status === "held")
     return <p className="rounded-2xl bg-lavender-soft px-3 py-2 text-sm">Only you and the team can see this for now. The team reads posts like this before they go up, usually within a day.</p>;
-  if (status === "removed") return <p className="text-sm text-ink-faint">The team removed this because it didn’t follow the guidelines.</p>;
+  if (status === "removed") return <p className="text-sm text-ink-faint">A moderator removed this because it didn’t follow the guidelines.</p>;
   return null;
 }
 
@@ -242,7 +252,7 @@ export function PostListItem({ p, showSpace }: { p: PostCard; showSpace: boolean
 }
 
 /** The full post at the top of its conversation. */
-export function PostFull({ p, me, team }: { p: PostCard; me: string; team: boolean }) {
+export function PostFull({ p, me, team, mod = false }: { p: PostCard; me: string; team: boolean; mod?: boolean }) {
   const mine = p.author_id === me;
   const body = <p className="whitespace-pre-line text-[17px] leading-relaxed">{p.body}</p>;
   return (
@@ -259,7 +269,7 @@ export function PostFull({ p, me, team }: { p: PostCard; me: string; team: boole
           {p.pinned && <span className="mr-1 inline-flex items-center gap-1 text-xs text-ink-quiet"><Icon name="pin" size={14} />Pinned</span>}
           {p.status === "visible" && <SaveButton postId={p.id} saved={p.i_saved} />}
           {p.status !== "deleted" && (
-            <MoreMenu postId={p.id} author={p.author} mine={mine} back={`${COMMUNITY.home}/s/${p.space_slug}`} canPin={team || p.space_host === me} pinned={p.pinned} />
+            <MoreMenu postId={p.id} author={p.author} mine={mine} back={`${COMMUNITY.home}/s/${p.space_slug}`} canPin={team || mod || p.space_host === me} pinned={p.pinned} canModerate={mod && !team} />
           )}
         </span>
       </div>
@@ -269,6 +279,13 @@ export function PostFull({ p, me, team }: { p: PostCard; me: string; team: boole
       </div>
       <h1 id="post-title" className="font-display text-3xl font-light leading-tight md:text-4xl">{p.title}</h1>
       <StatusNote status={p.status} />
+      {mod && !team && p.status === "removed" && (
+        <form action={spaceModSetStatus}>
+          <input type="hidden" name="post" value={p.id} />
+          <input type="hidden" name="status" value="visible" />
+          <Submit className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-5 text-sm text-ink">Restore this post (moderator)</Submit>
+        </form>
+      )}
       {p.body &&
         (p.content_note ? (
           <details className="rounded-2xl border border-line p-4">
@@ -290,7 +307,7 @@ export function PostFull({ p, me, team }: { p: PostCard; me: string; team: boole
 
 type Node = Reply & { children: Node[] };
 
-export function ReplyTree({ replies, post, me }: { replies: Reply[]; post: PostCard; me: string }) {
+export function ReplyTree({ replies, post, me, mod = false }: { replies: Reply[]; post: PostCard; me: string; mod?: boolean }) {
   const byId = new Map<string, Node>(replies.map((r) => [r.id, { ...r, children: [] }]));
   const roots: Node[] = [];
   for (const n of byId.values()) {
@@ -318,17 +335,17 @@ export function ReplyTree({ replies, post, me }: { replies: Reply[]; post: PostC
                   </span>
                 )}
               </span>
-              {n.status === "visible" && <MoreMenu postId={post.id} replyId={n.id} author={n.author} mine={n.author_id === me} back={`${COMMUNITY.home}/post/${post.id}`} />}
+              {n.status === "visible" && <MoreMenu postId={post.id} replyId={n.id} author={n.author} mine={n.author_id === me} back={`${COMMUNITY.home}/post/${post.id}`} canModerate={mod} />}
             </span>
             {n.status === "deleted" ? (
               <p className="text-sm text-ink-faint">This reply was deleted.</p>
             ) : n.status === "removed" && n.author_id !== me ? (
-              <p className="text-sm text-ink-faint">The team removed this reply.</p>
+              <p className="text-sm text-ink-faint">A moderator removed this reply.</p>
             ) : (
               <>
                 <p className="whitespace-pre-line leading-relaxed">{n.body}</p>
                 {n.status === "held" && <p className="text-sm text-ink-faint">Only you and the team can see this for now. The team reads replies like this before they go up.</p>}
-                {n.status === "removed" && <p className="text-sm text-ink-faint">The team removed this reply. Only you can still see it.</p>}
+                {n.status === "removed" && <p className="text-sm text-ink-faint">A moderator removed this reply. Only you can still see it.</p>}
               </>
             )}
             {n.status === "visible" && (

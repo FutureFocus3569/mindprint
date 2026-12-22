@@ -61,6 +61,7 @@ export type Space = {
   rule: string;
   about_a_label: boolean;
   hosted_by_team: boolean;
+  created_by: string | null;
   status: "open" | "hidden";
   created_at: string;
 };

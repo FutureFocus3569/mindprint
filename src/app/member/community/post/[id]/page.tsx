@@ -25,12 +25,13 @@ export default function PostPage({ params }: PageProps<"/member/community/post/[
               <Link href={COMMUNITY.home}>Back to {COMMUNITY.name}</Link>
             </div>
           );
+        const { data: mod } = await db.rpc("can_moderate_space", { p_space: post.space_id });
         const listenOnly = post.wish === "just-listen" && post.author_id !== me.id;
         const replyWord = WISHES.find((w) => w.value === post.wish)?.reply || "Reply";
         return (
           <div className="flex max-w-[760px] flex-col gap-5 py-6 md:py-10">
             <Link href={`${COMMUNITY.home}/s/${post.space_slug}`} className="text-sm text-ink-faint">‹ {post.space_name}</Link>
-            <PostFull p={post} me={me.id} team={me.team} />
+            <PostFull p={post} me={me.id} team={me.team} mod={Boolean(mod)} />
             <section aria-labelledby="replies-heading" className="flex flex-col gap-4">
               <h2 id="replies-heading" className="font-medium">
                 {post.reply_count === 0 ? "No replies yet" : `${post.reply_count} ${post.reply_count === 1 ? "reply" : "replies"}`}
@@ -41,7 +42,7 @@ export default function PostPage({ params }: PageProps<"/member/community/post/[
                 ) : (
                   <ReplyForm postId={post.id} label={`${replyWord} to ${post.author}`} />
                 ))}
-              <ReplyTree replies={replies} post={post} me={me.id} />
+              <ReplyTree replies={replies} post={post} me={me.id} mod={Boolean(mod) && !me.team} />
             </section>
           </div>
         );
