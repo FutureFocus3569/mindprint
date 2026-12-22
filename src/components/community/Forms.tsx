@@ -8,6 +8,8 @@ import {
   createSpace,
   deleteMyAccount,
   editPost,
+  scheduleQuestion,
+  suggestQuestion,
   joinCommunity,
   markChatRead,
   report,
@@ -94,7 +96,7 @@ export function JoinForm({ suggestion, back }: { suggestion: string; back?: stri
     <form onSubmit={keep(action)} className="flex flex-col gap-5">
       {back && <input type="hidden" name="back" value={back} />}
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-h`} className="font-medium">Choose a name for the community</label>
+        <label htmlFor={`${id}-h`} className="font-medium">Choose your username</label>
         <p id={`${id}-hint`} className="text-sm text-ink-faint">Not your real name. 3 to 24 letters or numbers. This name is all anyone sees: never your email, real name or photo.</p>
         <input id={`${id}-h`} name="handle" required minLength={3} maxLength={24} pattern="[A-Za-z0-9][A-Za-z0-9_\-]{1,22}[A-Za-z0-9]" defaultValue={suggestion} aria-describedby={`${id}-hint`} autoComplete="off" className={input} />
       </div>
@@ -145,6 +147,7 @@ export function PostComposer({ spaceId, spaceName, startOpen = false }: { spaceI
       </div>
       <CareNote text={text} />
       <TagChooser />
+      <PollFields />
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-medium">How would you like people to reply?</legend>
         <div className="flex flex-wrap gap-2">
@@ -429,6 +432,99 @@ export function DeleteAccountForm() {
       <input id={`${id}-c`} name="confirm" autoComplete="off" className={input} />
       <Message state={state} />
       <Submit className={`${quiet} self-start text-sm`} busy={pending}>Delete my account</Submit>
+    </form>
+  );
+}
+
+/** Two to five answer boxes, with a button for more. */
+function OptionFields({ start = 2, labels }: { start?: number; labels?: string[] }) {
+  const [count, setCount] = useState(Math.max(start, labels?.length ?? 0));
+  const id = useId();
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="mb-1 text-sm font-medium">Answers people can pick</legend>
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} className="flex flex-col gap-1">
+          <label htmlFor={`${id}-${i}`} className="sr-only">Answer {i + 1}</label>
+          <input id={`${id}-${i}`} name="option" maxLength={80} required={i < 2} defaultValue={labels?.[i] ?? ""} placeholder={`Answer ${i + 1}`} className={input} />
+        </div>
+      ))}
+      {count < 5 && (
+        <button type="button" onClick={() => setCount(count + 1)} className="self-start text-sm text-iris underline">Add another answer</button>
+      )}
+    </fieldset>
+  );
+}
+
+/** Optional poll on a new post. */
+function PollFields() {
+  const [on, setOn] = useState(false);
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl border border-line p-4">
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium">
+        <input type="checkbox" name="poll" value="yes" checked={on} onChange={(e) => setOn(e.target.checked)} className="size-5 accent-[var(--lavender)]" />
+        Add a poll
+      </label>
+      {on && (
+        <>
+          <p className="text-xs text-ink-faint">Your title is the question. People see the results once they’ve answered.</p>
+          <OptionFields />
+        </>
+      )}
+    </div>
+  );
+}
+
+export function SuggestQuestionForm({ spaces }: { spaces: { id: string; name: string }[] }) {
+  const [state, action, pending] = useActionState(suggestQuestion, {});
+  const id = useId();
+  if (state.ok) return <p role="status" className="rounded-3xl bg-lavender-soft p-5">{state.ok}</p>;
+  return (
+    <form onSubmit={keep(action)} className="flex flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-q`} className="font-medium">Your question</label>
+        <input id={`${id}-q`} name="question" required minLength={8} maxLength={160} placeholder="Do you…?" className={input} />
+      </div>
+      <OptionFields start={3} />
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-s`} className="text-sm font-medium">Which {spaces.length ? "space" : ""} fits best?</label>
+        <select id={`${id}-s`} name="space" defaultValue="" className={`${input} min-h-11`}>
+          <option value="">Not sure</option>
+          {spaces.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+        </select>
+      </div>
+      <Message state={state} />
+      <Submit busy={pending}>Send suggestion</Submit>
+    </form>
+  );
+}
+
+/** Team: schedule a daily question, from scratch or from a member's suggestion. */
+export function ScheduleQuestionForm({ spaces, preset, nextDay }: { spaces: { id: string; name: string }[]; preset?: { id: string; question: string; options: string[]; space_id: string | null }; nextDay: string }) {
+  const [state, action, pending] = useActionState(scheduleQuestion, {});
+  const id = useId();
+  return (
+    <form onSubmit={keep(action)} className="flex flex-col gap-4">
+      {preset && <input type="hidden" name="suggestion" value={preset.id} />}
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-q`} className="font-medium">Question</label>
+        <input id={`${id}-q`} name="question" required minLength={8} maxLength={160} defaultValue={preset?.question} className={input} />
+      </div>
+      <OptionFields start={3} labels={preset?.options} />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <label htmlFor={`${id}-s`} className="text-sm font-medium">Space</label>
+          <select id={`${id}-s`} name="space" required defaultValue={preset?.space_id ?? spaces[0]?.id} className={`${input} min-h-11`}>
+            {spaces.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          </select>
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor={`${id}-d`} className="text-sm font-medium">Day (goes up at 6am NZ time)</label>
+          <input id={`${id}-d`} type="date" name="day" required defaultValue={nextDay} className={`${input} min-h-11`} />
+        </div>
+      </div>
+      <Message state={state} />
+      <Submit busy={pending}>Schedule</Submit>
     </form>
   );
 }

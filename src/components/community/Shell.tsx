@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { unread, viewer, type Viewer } from "@/lib/community/data";
 import { CommunityBar, Gate } from "./Parts";
+import { CommunityNav } from "./Nav";
 import { JoinForm } from "./Forms";
 import { COMMUNITY } from "@/lib/community/config";
 
@@ -31,15 +32,18 @@ async function Inner({ children }: { children: (m: Member, db: DB) => Promise<Re
   if (v.state !== "member" || !db) return <Gate v={v as Exclude<Viewer, { state: "member" | "needs-handle" }>} />;
   const [news, page] = await Promise.all([unread(db, v.id), children(v, db)]);
   return (
-    <>
-      <CommunityBar handle={v.handle} print={v.print} unread={news} />
-      {v.team && !v.open && (
-        <p className="mt-4 rounded-2xl border border-lavender bg-lavender-soft px-4 py-2 text-center text-sm">
-          Only the team can see {COMMUNITY.name} right now. Open it to members from <a href="/team/community">Team: community</a>.
-        </p>
-      )}
-      {page}
-    </>
+    <div className="flex gap-10 md:pt-6">
+      <CommunityNav chatsDot={news.chats} />
+      <div className="min-w-0 flex-1 pb-20 md:pb-0">
+        <CommunityBar unread={news} />
+        {v.team && !v.open && (
+          <p className="mt-4 rounded-2xl border border-lavender bg-lavender-soft px-4 py-2 text-center text-sm">
+            Only the team can see {COMMUNITY.name} right now. Open it to members from <a href="/team/community">Team: community</a>.
+          </p>
+        )}
+        {page}
+      </div>
+    </div>
   );
 }
 

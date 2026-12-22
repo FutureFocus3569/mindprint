@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
 import { PostListItem } from "@/components/community/Parts";
-import { allSpaces, feed, type Sort } from "@/lib/community/data";
+import { allSpaces, dailyQuestions, feed, questionResults, type Sort } from "@/lib/community/data";
+import { QuestionCard, QuestionRow } from "@/components/community/Question";
 import { COMMUNITY, TAGS } from "@/lib/community/config";
 import { InstallApp } from "@/components/community/InstallApp";
 
@@ -16,20 +17,41 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
         const sort: Sort = sp.sort === "active" ? "active" : "new";
         const view = sp.view === "all" ? "all" : "mine";
         const tag = TAGS.find((t) => t.value === sp.tag)?.value;
-        const spaces = await allSpaces(db, me.id);
+        const [spaces, questions] = await Promise.all([allSpaces(db, me.id), dailyQuestions(db)]);
         const joined = spaces.filter((s) => s.joined);
-        const posts = await feed(db, { sort, tag, spaceIds: view === "mine" ? joined.map((s) => s.id) : undefined });
+        const [posts, results] = await Promise.all([
+          feed(db, { sort, tag, spaceIds: view === "mine" ? joined.map((s) => s.id) : undefined }),
+          questions[0] && questions[0].my_choice !== null ? questionResults(db, questions[0].id) : Promise.resolve(null),
+        ]);
+        const today = questions[0];
+        const nzDay = (iso: string) => new Date(iso).toLocaleDateString("en-NZ", { timeZone: "Pacific/Auckland" });
+        const isToday = today && nzDay(today.created_at) === nzDay(new Date().toISOString());
         const tab = (on: boolean) =>
           `inline-flex min-h-11 items-center rounded-full px-4 text-sm no-underline ${on ? "bg-lavender-soft font-medium text-ink" : "text-ink-quiet"}`;
         const href = (s: string, v: string, t: string | undefined = tag) => `${COMMUNITY.home}?view=${v}&sort=${s}${t ? `&tag=${t}` : ""}`;
         const chip = (on: boolean) => `inline-flex min-h-9 items-center rounded-full border px-3 text-sm no-underline ${on ? "border-lavender bg-lavender-soft font-medium text-ink" : "border-line text-ink-quiet"}`;
         return (
-          <div className="flex flex-col gap-8 py-6 md:flex-row md:gap-12 md:py-10">
-            <section aria-labelledby="feed-heading" className="flex min-w-0 flex-1 flex-col gap-4">
-              <div className="flex flex-col gap-1 pt-2">
-                <h1 id="feed-heading" className="font-display text-4xl font-light">Hi, {me.handle}</h1>
-                <p className="text-ink-quiet">{COMMUNITY.tagline}</p>
-              </div>
+          <div className="flex flex-col gap-8 py-6 lg:flex-row lg:gap-10">
+            <div className="flex min-w-0 flex-1 flex-col gap-8">
+            <h1 className="sr-only">Today in {COMMUNITY.name}</h1>
+            {today ? (
+              <QuestionCard q={today} results={results} label={isToday ? "Today’s question" : "Latest question"} />
+            ) : (
+              <p className="rounded-3xl bg-lavender-soft p-6">The first daily question is on its way. Have a good one? <Link href={`${COMMUNITY.home}/suggest`}>Suggest it</Link>.</p>
+            )}
+            {questions.length > 1 && (
+              <section aria-labelledby="earlier-heading" className="flex flex-col gap-3">
+                <h2 id="earlier-heading" className="font-semibold">Earlier questions</h2>
+                <ul className="grid gap-2 sm:grid-cols-2">
+                  {questions.slice(1, 7).map((q) => <li key={q.id}><QuestionRow q={q} /></li>)}
+                </ul>
+              </section>
+            )}
+            <Link href={`${COMMUNITY.home}/suggest`} className="flex min-h-12 items-center justify-center rounded-2xl border border-dashed border-line-strong font-semibold text-iris no-underline">
+              Suggest tomorrow’s question
+            </Link>
+            <section aria-labelledby="feed-heading" className="flex min-w-0 flex-col gap-4">
+              <h2 id="feed-heading" className="text-xl font-bold tracking-tight">From your {COMMUNITY.spaces}</h2>
 
               <nav aria-label="Which posts" className="flex flex-wrap items-center justify-between gap-2">
                 <span className="flex gap-1">
@@ -64,8 +86,9 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
               )}
               {posts.length >= 30 && <p className="text-center text-sm text-ink-faint">That’s the latest 30. Open a {COMMUNITY.space} to see more.</p>}
             </section>
+            </div>
 
-            <aside className="flex flex-col gap-5 md:w-[320px] md:shrink-0">
+            <aside className="flex flex-col gap-5 lg:w-[300px] lg:shrink-0">
               <section aria-labelledby="mine-heading" className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-5">
                 <h2 id="mine-heading" className="font-medium">Your {COMMUNITY.spaces}</h2>
                 {joined.length === 0 ? (

@@ -68,7 +68,10 @@ export async function createPost(_: FormState, form: FormData): Promise<FormStat
   const note = str(form, "note", 60);
   if (title.length < 3) return { error: "Please add a short title." };
   const tag = str(form, "tag", 20);
-  const { data, error } = await (await db()).rpc("create_post", {
+  const poll = form.get("poll") === "yes" ? form.getAll("option").map((o) => String(o).trim().slice(0, 80)).filter(Boolean) : [];
+  if (form.get("poll") === "yes" && (poll.length < 2 || poll.length > 5)) return { error: "A poll needs 2 to 5 answers." };
+  const supabase = await db();
+  const { data, error } = await supabase.rpc("create_post", {
     p_tag: TAGS.some((t) => t.value === tag) ? tag : null,
     p_space: str(form, "space", 40),
     p_title: title,
@@ -77,6 +80,10 @@ export async function createPost(_: FormState, form: FormData): Promise<FormStat
     p_content_note: CONTENT_NOTES.includes(note) ? note : null,
   });
   if (error) return { error: friendly(error.message) };
+  if (poll.length) {
+    const added = await supabase.rpc("add_poll", { p_post: data as string, p_options: poll });
+    if (added.error) console.error("Poll not added", added.error.message);
+  }
   revalidatePath(COMMUNITY.home, "layout");
   redirect(`${COMMUNITY.home}/post/${data as string}`);
 }
@@ -323,4 +330,43 @@ export async function deleteMyAccount(_: FormState, form: FormData): Promise<For
   if (error) return { error: friendly(error.message) };
   await supabase.auth.signOut();
   redirect("/?deleted=1");
+}
+
+/* ---- Questions ---- */
+
+export async function answerQuestion(form: FormData) {
+  must(await (await db()).rpc("answer_question", { p_question: str(form, "question", 40), p_choice: Number(form.get("choice")) }));
+  revalidatePath(COMMUNITY.home, "layout");
+}
+
+const options = (form: FormData) => form.getAll("option").map((o) => String(o).trim().slice(0, 80)).filter(Boolean);
+
+export async function suggestQuestion(_: FormState, form: FormData): Promise<FormState> {
+  const { error } = await (await db()).rpc("suggest_question", {
+    p_space: str(form, "space", 40) || null,
+    p_question: str(form, "question", 160),
+    p_options: options(form),
+  });
+  if (error) return { error: friendly(error.message) };
+  return { ok: "Thank you! The team reads every suggestion. If yours is picked, it’ll be a daily question." };
+}
+
+export async function scheduleQuestion(_: FormState, form: FormData): Promise<FormState> {
+  const day = str(form, "day", 10);
+  const { error } = await (await db()).rpc("schedule_daily_question", {
+    p_space: str(form, "space", 40),
+    p_question: str(form, "question", 160),
+    p_options: options(form),
+    p_day: day,
+    p_suggestion: str(form, "suggestion", 40) || null,
+  });
+  if (error) return { error: friendly(error.message) };
+  revalidatePath("/team/community");
+  revalidatePath(COMMUNITY.home, "layout");
+  return { ok: `Scheduled for ${day}. It goes up at 6am New Zealand time.` };
+}
+
+export async function declineSuggestion(form: FormData) {
+  must(await (await db()).rpc("mod_decline_suggestion", { p_suggestion: str(form, "suggestion", 40) }));
+  revalidatePath("/team/community");
 }

@@ -51,6 +51,7 @@ export type Reply = {
   created_at: string;
   same_count: number;
   i_said_same: boolean;
+  author_answer: string | null;
 };
 
 export type Space = {
@@ -283,4 +284,53 @@ export async function chatById(db: DB, id: string, me: string) {
 export async function savedPostIds(db: DB, me: string) {
   const { data } = await db.from("saved_posts").select("post_id").eq("user_id", me).order("saved_at", { ascending: false }).limit(100);
   return ((data ?? []) as { post_id: string }[]).map((r) => r.post_id);
+}
+
+/* ---- Questions: answer first, then meet your people ---- */
+
+export type Question = {
+  id: string;
+  post_id: string;
+  kind: "daily" | "poll";
+  options: string[];
+  question: string;
+  space_id: string;
+  space_slug: string;
+  space_name: string;
+  created_at: string;
+  status: string;
+  answer_count: number;
+  reply_count: number;
+  my_choice: number | null;
+};
+export type Result = { choice: number; label: string; people: number; mine: boolean };
+export type Person = { handle: string; avatar_answers: Record<string, number> | null; flair: string[]; chat_requests: string; their_answer: string; matched: number; compared: number };
+
+const Q_COLUMNS = "id, post_id, kind, options, question, space_id, space_slug, space_name, created_at, status, answer_count, reply_count, my_choice";
+
+/** The latest daily questions, newest first. The first is today's. */
+export async function dailyQuestions(db: DB, limit = 8) {
+  const { data } = await db.from("question_feed").select(Q_COLUMNS).eq("kind", "daily").eq("status", "visible").order("created_at", { ascending: false }).limit(limit);
+  return (data ?? []) as Question[];
+}
+
+export async function questionById(db: DB, id: string) {
+  const { data } = await db.from("question_feed").select(Q_COLUMNS).eq("id", id).maybeSingle();
+  return data as Question | null;
+}
+
+export async function questionForPost(db: DB, postId: string) {
+  const { data } = await db.from("question_feed").select(Q_COLUMNS).eq("post_id", postId).maybeSingle();
+  return data as Question | null;
+}
+
+/** Counts per answer, or null if you haven't answered yet. */
+export async function questionResults(db: DB, id: string) {
+  const { data, error } = await db.rpc("question_results", { p_question: id });
+  return error ? null : ((data ?? []) as Result[]);
+}
+
+export async function peopleFor(db: DB, id: string, same: boolean) {
+  const { data, error } = await db.rpc("people_for_question", { p_question: id, p_same: same });
+  return error ? null : ((data ?? []) as Person[]);
 }

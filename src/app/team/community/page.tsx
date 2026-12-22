@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { teamMember } from "@/lib/deep-report/team";
-import { modDismiss, modSetChatMessage, modSetOpen, modSetSpace, modSetStatus, modSuspend } from "@/app/actions/community";
+import { declineSuggestion, modDismiss, modSetChatMessage, modSetOpen, modSetSpace, modSetStatus, modSuspend } from "@/app/actions/community";
+import { ScheduleQuestionForm } from "@/components/community/Forms";
 import { COMMUNITY, REPORT_REASONS } from "@/lib/community/config";
 import { when } from "@/lib/community/data";
 
@@ -33,6 +34,19 @@ export default function CommunityModeration() {
   );
 }
 
+const nz = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "Pacific/Auckland" });
+/** An ISO time `hours` ago (24 by default). */
+function since(hours = 24) {
+  return new Date(Date.now() - 36e5 * hours).toISOString();
+}
+/** The first NZ day from tomorrow with no daily question yet. */
+function firstFreeDay(times: string[]) {
+  const taken = new Set(times.map((t) => nz(new Date(t))));
+  let next = new Date(Date.now() + 864e5);
+  while (taken.has(nz(next))) next = new Date(next.getTime() + 864e5);
+  return nz(next);
+}
+
 async function Moderation() {
   const team = await teamMember();
   if (!team) return <p className="py-16 text-center text-ink-quiet">This page is for the Mindprint team. <Link href="/signin">Sign in</Link></p>;
@@ -43,6 +57,19 @@ async function Moderation() {
     db.from("spaces").select("id, slug, name, status, hosted_by_team, created_at").order("created_at", { ascending: false }),
     db.from("mod_actions").select("id, action, note, created_at").order("created_at", { ascending: false }).limit(15),
   ]);
+  const [upcoming, suggestions] = await Promise.all([
+    db.from("question_feed").select("id, question, space_name, created_at, answer_count").eq("kind", "daily").gte("created_at", since()).order("created_at"),
+    db.from("question_suggestions").select("id, question, options, space_id, created_at, author:community_members(handle)").eq("status", "new").order("created_at").limit(30),
+  ]);
+  const ups = (upcoming.data ?? []) as { id: string; question: string; space_name: string; created_at: string; answer_count: number }[];
+  const nextDay = firstFreeDay(ups.map((u) => u.created_at));
+  const now = new Date(since(0));
+  // The team's own spaces first, so a new question defaults to one of them.
+  const openSpaces = ((spaces.data ?? []) as { id: string; name: string; status: string; hosted_by_team: boolean }[])
+    .filter((sp) => sp.status === "open")
+    .sort((a, b) => Number(b.hosted_by_team) - Number(a.hosted_by_team))
+    .map((sp) => ({ id: sp.id, name: sp.name }));
+  const sugs = (suggestions.data ?? []) as unknown as { id: string; question: string; options: string[]; space_id: string | null; created_at: string; author: { handle: string } | null }[];
   const open = Boolean((settings.data as { open?: boolean } | null)?.open);
   const rs = (reports.data ?? []) as Report[];
   const postIds = [...new Set(rs.map((r) => r.post_id).filter(Boolean))] as string[];
@@ -157,6 +184,48 @@ async function Moderation() {
             );
           })}
         </ul>
+      </section>
+
+      <section aria-labelledby="questions-heading" className="flex flex-col gap-4">
+        <h2 id="questions-heading" className="text-xl font-medium">Daily questions</h2>
+        {ups.length === 0 ? (
+          <p className="text-ink-quiet">Nothing scheduled. Members see the last question until a new one goes up.</p>
+        ) : (
+          <ul className="flex flex-col divide-y divide-line rounded-3xl border border-line bg-surface">
+            {ups.map((u) => (
+              <li key={u.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
+                <span><span className="font-medium">{new Date(u.created_at).toLocaleDateString("en-NZ", { timeZone: "Pacific/Auckland", weekday: "short", day: "numeric", month: "short" })}</span> · {u.question}</span>
+                <span className="text-sm text-ink-faint">{u.space_name}{new Date(u.created_at) <= now ? ` · ${u.answer_count} answered` : " · scheduled"}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <details className="rounded-3xl border border-line bg-surface p-5">
+          <summary className="min-h-11 cursor-pointer content-center font-medium">Schedule a question</summary>
+          <div className="pt-4"><ScheduleQuestionForm spaces={openSpaces} nextDay={nextDay} /></div>
+        </details>
+        <h3 className="font-medium">Suggestions from members ({sugs.length})</h3>
+        {sugs.length === 0 ? (
+          <p className="text-sm text-ink-quiet">None waiting.</p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {sugs.map((g) => (
+              <li key={g.id} className="flex flex-col gap-2 rounded-3xl border border-line bg-surface p-5">
+                <span className="font-medium">{g.question}</span>
+                <span className="text-sm text-ink-quiet">{g.options.join(" · ")}</span>
+                <span className="text-xs text-ink-faint">From {g.author?.handle ?? "a member"} · {when(g.created_at)}</span>
+                <details>
+                  <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm text-iris underline">Use this one</summary>
+                  <div className="pt-3"><ScheduleQuestionForm spaces={openSpaces} nextDay={nextDay} preset={g} /></div>
+                </details>
+                <form action={declineSuggestion}>
+                  <input type="hidden" name="suggestion" value={g.id} />
+                  <button type="submit" className="min-h-11 text-sm text-ink-quiet underline">Decline</button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="flex flex-col gap-3">

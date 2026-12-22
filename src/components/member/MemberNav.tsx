@@ -22,8 +22,12 @@ function isOn(path: string, href: string) {
   return href === "/member" ? path === "/member" : path.startsWith(href);
 }
 
+/** The community is its own app with its own navigation. */
+export const inCommunity = (path: string) => path.startsWith(COMMUNITY.home);
+
 export function MemberHeader() {
   const path = usePathname();
+  if (inCommunity(path)) return null;
   return (
     <header className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4 px-6 py-5 sm:px-8">
       <Logo />
@@ -44,6 +48,7 @@ export function MemberHeader() {
 
 export function MemberTabBar() {
   const path = usePathname();
+  if (inCommunity(path)) return null;
   return (
     <nav aria-label="Member" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-surface-solid pb-[max(10px,env(safe-area-inset-bottom))] pt-2 md:hidden">
       {TABS.map((t) => {
@@ -62,4 +67,9 @@ export function MemberTabBar() {
       })}
     </nav>
   );
+}
+
+/** Hides the member area's banner inside the community app. */
+export function OutsideCommunity({ children }: { children: React.ReactNode }) {
+  return inCommunity(usePathname()) ? null : <>{children}</>;
 }
