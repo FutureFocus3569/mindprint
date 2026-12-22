@@ -2,6 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { useRouter } from "next/navigation";
 import {
   createPost,
   createReply,
@@ -525,6 +526,41 @@ export function ScheduleQuestionForm({ spaces, preset, nextDay }: { spaces: { id
       </div>
       <Message state={state} />
       <Submit busy={pending}>Schedule</Submit>
+    </form>
+  );
+}
+
+/** Reddit's "Create post" bar: pick where it goes, then write it there. */
+export function CreatePostBar({ spaces, home }: { spaces: { slug: string; name: string }[]; home: string }) {
+  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const id = useId();
+  if (!open)
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="flex min-h-13 w-full items-center gap-3 rounded-full border border-line-strong bg-white px-5 text-left text-ink-quiet hover:border-[var(--lavender)]">
+        <span aria-hidden="true" className="text-xl leading-none text-iris">+</span> Create a post
+      </button>
+    );
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const slug = new FormData(e.currentTarget).get("space");
+        if (slug) router.push(`${home}/s/${slug}?compose=1#write`);
+      }}
+      className="flex flex-col gap-3 rounded-3xl border border-line-strong bg-white p-4 sm:flex-row sm:items-end"
+    >
+      <div className="flex flex-1 flex-col gap-1.5">
+        <label htmlFor={`${id}-s`} className="text-sm font-medium">Which space is it for?</label>
+        <select id={`${id}-s`} name="space" required defaultValue="" autoFocus className={`${input} min-h-11`}>
+          <option value="" disabled>Choose a space</option>
+          {spaces.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
+        </select>
+      </div>
+      <div className="flex gap-2">
+        <button type="submit" className={`${primary} px-5`}>Write it</button>
+        <button type="button" onClick={() => setOpen(false)} className={quiet}>Cancel</button>
+      </div>
     </form>
   );
 }

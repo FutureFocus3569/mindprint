@@ -236,13 +236,17 @@ export function PostListItem({ p, showSpace }: { p: PostCard; showSpace: boolean
         p.body && <p className="line-clamp-3 whitespace-pre-line leading-relaxed text-ink-quiet">{p.body}</p>
       )}
       <StatusNote status={p.status} />
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-faint">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-faint">
         <span className="inline-flex items-center gap-1.5"><Icon name="reply" size={16} />{p.reply_count === 0 ? "No replies yet" : `${p.reply_count} ${p.reply_count === 1 ? "reply" : "replies"}`}</span>
-        {p.same_count > 0 && <span className="inline-flex items-center gap-1.5"><Icon name="same" size={16} />{p.same_count} said same</span>}
+        {p.status === "visible" ? (
+          <span className="relative z-10"><ReactionButton postId={p.id} kind="same" on={p.i_said_same} count={p.same_count} /></span>
+        ) : (
+          p.same_count > 0 && <span className="inline-flex items-center gap-1.5"><Icon name="same" size={16} />{p.same_count} said same</span>
+        )}
         {p.care_count > 0 && <span className="inline-flex items-center gap-1.5"><Icon name="care" size={16} />{p.care_count} sent care</span>}
         {p.i_saved && <span className="inline-flex items-center gap-1.5"><Icon name="bookmarkFilled" size={16} />Saved</span>}
         <span className="ml-auto rounded-full border border-lavender px-2.5 py-0.5 text-xs text-ink">{wishLabel(p.wish)}</span>
-      </p>
+      </div>
     </article>
   );
 }

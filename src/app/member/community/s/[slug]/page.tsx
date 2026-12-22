@@ -55,7 +55,7 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
                 </details>
               )}
             </div>
-            {space.status === "open" && <PostComposer spaceId={space.id} spaceName={space.name} />}
+            {space.status === "open" && <div id="write" className="scroll-mt-24"><PostComposer spaceId={space.id} spaceName={space.name} startOpen={sp.compose === "1"} /></div>}
             <nav aria-label="Order" className="flex gap-1">
               <Link href={`?sort=new`} aria-current={sort === "new" ? "true" : undefined} className={tab(sort === "new")}>Newest</Link>
               <Link href={`?sort=active`} aria-current={sort === "active" ? "true" : undefined} className={tab(sort === "active")}>Latest replies</Link>
