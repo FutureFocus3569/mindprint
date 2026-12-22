@@ -13,11 +13,11 @@ export const instant = false;
 
 export const metadata: Metadata = { title: COMMUNITY.name };
 
-export default function ProfilePage({ params }: PageProps<"/member/community/u/[handle]">) {
+export default function ProfilePage({ params, searchParams }: PageProps<"/member/community/u/[handle]">) {
   return (
     <CommunityShell>
       {async (me, db) => {
-        const { handle } = await params;
+        const [{ handle }, sp] = await Promise.all([params, searchParams]);
         const name = decodeURIComponent(handle);
         const p = /^[A-Za-z0-9_-]{3,24}$/.test(name) ? await profileByHandle(db, name) : null;
         if (!p)
@@ -75,8 +75,8 @@ export default function ProfilePage({ params }: PageProps<"/member/community/u/[
                 ) : p.chat_requests === "nobody" ? (
                   <p className="text-sm text-ink-faint">{p.handle} isn’t taking chat requests right now.</p>
                 ) : (
-                  <details>
-                    <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-accent-fill px-5 font-medium text-accent-ink">Send a chat request</summary>
+                  <details id="say-hi" open={sp.hi === "1"}>
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-accent-fill px-5 font-medium text-accent-ink">Say hi</summary>
                     <div className="pt-4"><ChatRequestForm handle={p.handle} /></div>
                   </details>
                 )}

@@ -11,6 +11,21 @@ export const COMMUNITY = {
   home: "/member/community",
 };
 
+/** Each space gets its own soft colour, so they're easy to tell apart. Ink passes 4.5:1 on its tint. */
+const TINTS = [
+  { bg: "#ffe6d5", ink: "#8a3a17" },
+  { bg: "#d9f2e6", ink: "#1f6b4a" },
+  { bg: "#e9e3ff", ink: "#4b33b8" },
+  { bg: "#dcecfb", ink: "#1f4f86" },
+  { bg: "#fff1c2", ink: "#6e5200" },
+  { bg: "#fde2ec", ink: "#8f2350" },
+];
+export function spaceTint(slug: string) {
+  let h = 0;
+  for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return TINTS[h % TINTS.length];
+}
+
 export const WISHES = [
   { value: "anything", label: "Happy to chat", reply: "Reply" },
   { value: "ideas", label: "Ideas welcome", reply: "Share an idea" },

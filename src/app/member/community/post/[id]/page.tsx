@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
 import { PostFull, ReplyTree } from "@/components/community/Parts";
+import { QuestionCard } from "@/components/community/Question";
 import { ReplyForm } from "@/components/community/Forms";
-import { postWithReplies } from "@/lib/community/data";
+import { postWithReplies, questionForPost, questionResults } from "@/lib/community/data";
 import { COMMUNITY, WISHES } from "@/lib/community/config";
 
 /** Signed-in pages: render per request rather than streaming a static shell. */
@@ -25,13 +26,15 @@ export default function PostPage({ params }: PageProps<"/member/community/post/[
               <Link href={COMMUNITY.home}>Back to {COMMUNITY.name}</Link>
             </div>
           );
-        const { data: mod } = await db.rpc("can_moderate_space", { p_space: post.space_id });
+        const [{ data: mod }, question] = await Promise.all([db.rpc("can_moderate_space", { p_space: post.space_id }), questionForPost(db, post.id)]);
+        const results = question && question.my_choice !== null ? await questionResults(db, question.id) : null;
         const listenOnly = post.wish === "just-listen" && post.author_id !== me.id;
         const replyWord = WISHES.find((w) => w.value === post.wish)?.reply || "Reply";
         return (
           <div className="flex max-w-[760px] flex-col gap-5 py-6 md:py-10">
             <Link href={`${COMMUNITY.home}/s/${post.space_slug}`} className="text-sm text-ink-faint">‹ {post.space_name}</Link>
             <PostFull p={post} me={me.id} team={me.team} mod={Boolean(mod)} />
+            {question && post.status === "visible" && <QuestionCard q={question} results={results} onPost label={question.kind === "daily" ? "Daily question" : "Poll"} />}
             <section aria-labelledby="replies-heading" className="flex flex-col gap-4">
               <h2 id="replies-heading" className="font-medium">
                 {post.reply_count === 0 ? "No replies yet" : `${post.reply_count} ${post.reply_count === 1 ? "reply" : "replies"}`}

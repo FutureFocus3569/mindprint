@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PersonPrint } from "@/components/member/PersonPrint";
+import { ComfortButton } from "@/components/ComfortPanel";
 import {
   deletePost,
   spaceModSetStatus,
@@ -60,28 +61,23 @@ export function Gate({ v }: { v: Exclude<Viewer, { state: "member" | "needs-hand
 }
 
 /** The app bar at the top of every community page: search, chats, notifications, your profile. */
-export function CommunityBar({ handle, print, unread }: { handle: string; print: Record<string, number> | null; unread: { notices: boolean; chats: boolean } }) {
-  const dot = <span className="absolute right-2 top-2 size-2.5 rounded-full bg-[var(--lavender)] ring-2 ring-[var(--page)]" />;
+export function CommunityBar({ unread }: { unread: { notices: boolean; chats: boolean } }) {
+  const dot = <span className="absolute right-2 top-2 size-2.5 rounded-full bg-[var(--lavender)] ring-2 ring-white" />;
   return (
-    <div className="sticky top-0 z-30 -mx-5 flex items-center gap-1 border-b border-line bg-[color-mix(in_srgb,var(--page)_88%,transparent)] px-5 py-2 backdrop-blur sm:-mx-8 sm:gap-2 sm:px-8">
-      <Link href={COMMUNITY.home} className="mr-auto font-display text-lg text-ink no-underline">{COMMUNITY.name}</Link>
+    <div className="sticky top-0 z-30 -mx-5 flex items-center gap-1 border-b border-line bg-[color-mix(in_srgb,var(--page)_92%,transparent)] px-5 py-2 backdrop-blur sm:-mx-8 sm:gap-2 sm:px-8 md:mx-0 md:rounded-b-2xl md:px-0">
+      <Link href={COMMUNITY.home} className="mr-auto text-lg font-bold tracking-tight text-ink no-underline md:invisible">{COMMUNITY.name}</Link>
       <form action={`${COMMUNITY.home}/search`} role="search" className="hidden sm:block">
         <label htmlFor="overlap-search" className="sr-only">Search {COMMUNITY.name}</label>
-        <span className="flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-3">
+        <span className="flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-white px-3">
           <Icon name="search" size={18} className="text-ink-faint" />
           <input id="overlap-search" name="q" type="search" placeholder="Search posts" className="w-44 bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint lg:w-64" />
         </span>
       </form>
       <Link href={`${COMMUNITY.home}/search`} className={`${iconBtn} sm:hidden`} aria-label="Search"><Icon name="search" /></Link>
-      <Link href={`${COMMUNITY.home}/chats`} className={`${iconBtn} relative`} aria-label={unread.chats ? "Chats, something new" : "Chats"}>
-        <Icon name="chat" />{unread.chats && dot}
-      </Link>
       <Link href={`${COMMUNITY.home}/notifications`} className={`${iconBtn} relative`} aria-label={unread.notices ? "Notifications, something new" : "Notifications"}>
         <Icon name="bell" />{unread.notices && dot}
       </Link>
-      <Link href={profileHref(handle)} className="inline-flex size-11 items-center justify-center rounded-full" aria-label="Your profile">
-        <PersonPrint name={handle} answers={print} size={34} />
-      </Link>
+      <ComfortButton />
     </div>
   );
 }
@@ -329,6 +325,7 @@ export function ReplyTree({ replies, post, me, mod = false }: { replies: Reply[]
                 {n.status === "deleted" ? <span className="font-medium text-ink">Deleted</span> : <Author name={n.author} print={n.author_print} size={24} />}
                 <span>· {when(n.created_at)}</span>
                 {n.author_id === post.author_id && n.status !== "deleted" && <span className="rounded-full bg-lavender-soft px-2 text-xs text-ink">Poster</span>}
+                {n.author_answer && n.status !== "deleted" && <span className="rounded-full bg-[#f3ece4] px-2 text-xs text-ink">said {n.author_answer}</span>}
                 {n.helped && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#5be0a0]/15 px-2 text-xs text-ink">
                     <Icon name="helped" size={14} className="text-[#5be0a0]" />Helped {post.author}
