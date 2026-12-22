@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CommunityShell } from "@/components/community/Shell";
+import { PostFull, ReplyTree } from "@/components/community/Parts";
+import { ReplyForm } from "@/components/community/Forms";
+import { postWithReplies } from "@/lib/community/data";
+import { COMMUNITY, WISHES } from "@/lib/community/config";
+
+/** Signed-in pages: render per request rather than streaming a static shell. */
+export const instant = false;
+
+export const metadata: Metadata = { title: COMMUNITY.name };
+
+export default function PostPage({ params }: PageProps<"/member/community/post/[id]">) {
+  return (
+    <CommunityShell>
+      {async (me, db) => {
+        const { id } = await params;
+        const { post, replies } = /^[0-9a-f-]{36}$/.test(id) ? await postWithReplies(db, id) : { post: null, replies: [] };
+        if (!post)
+          return (
+            <div className="flex flex-col items-center gap-3 py-16 text-center">
+              <h1 className="font-display text-3xl font-light">This post isn’t here</h1>
+              <p className="text-ink-quiet">It may have been deleted, or it’s from someone you’ve blocked.</p>
+              <Link href={COMMUNITY.home}>Back to {COMMUNITY.name}</Link>
+            </div>
+          );
+        const { data: mod } = await db.rpc("can_moderate_space", { p_space: post.space_id });
+        const listenOnly = post.wish === "just-listen" && post.author_id !== me.id;
+        const replyWord = WISHES.find((w) => w.value === post.wish)?.reply || "Reply";
+        return (
+          <div className="flex max-w-[760px] flex-col gap-5 py-6 md:py-10">
+            <Link href={`${COMMUNITY.home}/s/${post.space_slug}`} className="text-sm text-ink-faint">‹ {post.space_name}</Link>
+            <PostFull p={post} me={me.id} team={me.team} mod={Boolean(mod)} />
+            <section aria-labelledby="replies-heading" className="flex flex-col gap-4">
+              <h2 id="replies-heading" className="font-medium">
+                {post.reply_count === 0 ? "No replies yet" : `${post.reply_count} ${post.reply_count === 1 ? "reply" : "replies"}`}
+              </h2>
+              {post.status === "visible" &&
+                (listenOnly ? (
+                  <p className="rounded-2xl bg-lavender-soft p-4 text-sm">{post.author} asked people to just listen. You can send care above to let them know you’re here.</p>
+                ) : (
+                  <ReplyForm postId={post.id} label={`${replyWord} to ${post.author}`} />
+                ))}
+              <ReplyTree replies={replies} post={post} me={me.id} mod={Boolean(mod) && !me.team} />
+            </section>
+          </div>
+        );
+      }}
+    </CommunityShell>
+  );
+}

@@ -12,7 +12,7 @@ import { teamMember } from "@/lib/deep-report/team";
 async function BannerText() {
   const member = await currentMember();
   return member
-    ? "You’re signed in. Wavelengths and Mind Twins still show sample members while we build them, so posts and letters aren’t sent yet. "
+    ? "You’re signed in. Today and Mind Twins still show sample members while we build them, so letters aren’t sent yet. "
     : "Preview with sample members. You’re not signed in, so nothing here is sent or saved. ";
 }
 export function MemberBannerText() {
@@ -39,6 +39,7 @@ async function Account() {
           {orders[0] && <Link href={`/report/order/${orders[0].id}`} className={link}>My Deep Report</Link>}
           {team && <Link href="/team/reports" className={link}>Team: reports</Link>}
           {team && <Link href="/team/passages" className={link}>Team: wording</Link>}
+          {team && <Link href="/team/community" className={link}>Team: community</Link>}
         </div>
       )}
     <form action={signOut} className="flex flex-col items-center gap-2">

@@ -1,0 +1,78 @@
+/**
+ * The community's name and wording, in one place so it can be renamed in minutes.
+ * Courtney chose "The Overlap" on 21 Dec 2026.
+ */
+export const COMMUNITY = {
+  name: "The Overlap",
+  tab: "The Overlap",
+  tagline: "Where your experiences overlap with other people’s.",
+  space: "space",
+  spaces: "spaces",
+  home: "/member/community",
+};
+
+export const WISHES = [
+  { value: "anything", label: "Happy to chat", reply: "Reply" },
+  { value: "ideas", label: "Ideas welcome", reply: "Share an idea" },
+  { value: "reassurance", label: "Reassurance", reply: "Reassure them" },
+  { value: "just-listen", label: "Just listen", reply: "" },
+] as const;
+export type Wish = (typeof WISHES)[number]["value"];
+export const wishLabel = (w: string) => WISHES.find((x) => x.value === w)?.label ?? "Happy to chat";
+
+/** Optional notes that fold a post away until the reader chooses to open it. */
+export const CONTENT_NOTES = ["Suicide", "Self-harm", "Abuse or trauma", "Eating and food", "Medical", "Grief", "Swearing", "Other heavy topic"];
+
+export const REPORT_REASONS = [
+  { value: "unkind", label: "Unkind or mocking" },
+  { value: "harassment", label: "Harassing someone" },
+  { value: "hate", label: "Hate or slurs" },
+  { value: "sexual", label: "Sexual content" },
+  { value: "personal-info", label: "Shares someone’s private details" },
+  { value: "under-18", label: "Might be under 18" },
+  { value: "spam", label: "Spam or selling" },
+  { value: "worried", label: "I’m worried about this person" },
+  { value: "other", label: "Something else" },
+] as const;
+
+export const GUIDELINES = [
+  { t: "Share your own experience.", d: "Talk about what happens for you. Other people’s stories are theirs to tell." },
+  { t: "Kindness first.", d: "Laugh with people, never at them. No mocking, slurs or pile-ons." },
+  { t: "Respect how they asked to be answered.", d: "If someone asks you to just listen, send care instead of advice." },
+  { t: "No diagnosing each other.", d: "Nobody here tells anyone what they are. You can share what helped you." },
+  { t: "Keep private things private.", d: "No real names, addresses, workplaces or photos of other people. Never share anything that identifies a child." },
+  { t: "Adults only.", d: "Everyone here is 18 or over. Nothing sexual, and no moving people to other apps." },
+  { t: "No selling or medical claims.", d: "No ads, cures, supplements or treatment advice." },
+  { t: "If you’re in danger, get real help.", d: "This is a peer community, not a crisis service. Free, confidential helplines are listed at findahelpline.com." },
+];
+
+/** Shown before posting when the words sound like someone may be at risk. The team is also told. */
+export const CARE_PATTERN =
+  /\b(suicid\w*|kill (my|him|her)self|end (it all|my life)|self[- ]?harm\w*|cutting myself|don'?t want to (live|be here)|want to die)\b/i;
+
+/** Post tags, like Reddit flair on posts. Optional. */
+export const TAGS = [
+  { value: "question", label: "Question" },
+  { value: "win", label: "Small win" },
+  { value: "tip", label: "Tip" },
+  { value: "story", label: "Story" },
+  { value: "funny", label: "Funny" },
+  { value: "vent", label: "Vent" },
+] as const;
+export const tagLabel = (t: string | null) => TAGS.find((x) => x.value === t)?.label ?? null;
+
+/**
+ * Badges recognise what someone gives, never how popular they are.
+ * "given" badges are awarded by the team by hand.
+ */
+export const BADGES: Record<string, { name: string; about: string; given?: boolean; hue: string }> = {
+  founding: { name: "Founding member", about: "Joined while The Overlap was brand new.", hue: "#8c7cff" },
+  "first-post": { name: "First post", about: "Shared something for the first time.", hue: "#7cf5d2" },
+  "space-starter": { name: "Space starter", about: "Started a space for others.", hue: "#ffc46b" },
+  "good-listener": { name: "Good listener", about: "Sent care to 10 people.", hue: "#ff8fb1" },
+  "helped-someone": { name: "Helped someone", about: "A reply of theirs helped someone.", hue: "#7cc8ff" },
+  helper: { name: "Helper", about: "Ten replies that helped someone.", hue: "#5be0a0" },
+  "one-year": { name: "One year here", about: "Part of The Overlap for a year.", given: true, hue: "#c9b8ff" },
+  kindness: { name: "Kindness award", about: "Recognised by the team for kindness.", given: true, hue: "#ff9f7a" },
+  host: { name: "Host", about: "Helps look after a space.", given: true, hue: "#ffe27a" },
+};
