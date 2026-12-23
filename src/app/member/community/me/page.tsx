@@ -51,6 +51,8 @@ export default function MePage() {
               <Link href={`${COMMUNITY.home}/settings`} className={row}>Profile, privacy, blocks and guidelines <span aria-hidden="true">›</span></Link>
               {COMMUNITY.dailyQuestions && <Link href={`${COMMUNITY.home}/suggest`} className={row}>Suggest a question <span aria-hidden="true">›</span></Link>}
               {me.team && <Link href="/team/community" className={row}>Team: community <span aria-hidden="true">›</span></Link>}
+              {me.team && <Link href="/team/audience" className={row}>Team: audience <span aria-hidden="true">›</span></Link>}
+              {me.team && <Link href="/team/ads" className={row}>Team: ads <span aria-hidden="true">›</span></Link>}
             </nav>
             <InstallApp />
             <p className="text-sm text-ink-faint">

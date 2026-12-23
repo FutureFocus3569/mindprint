@@ -1,9 +1,11 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommunityShell } from "@/components/community/Shell";
 import { HealthNote, JoinButton, PostListItem } from "@/components/community/Parts";
 import { ModeratorForm, PostComposer } from "@/components/community/Forms";
+import { AdSlot } from "@/components/audience/AdSlot";
 import { feed, spaceBySlug, type Sort } from "@/lib/community/data";
 import { COMMUNITY, spaceTint } from "@/lib/community/config";
 
@@ -65,7 +67,13 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
               <p className="rounded-3xl border border-line bg-surface p-6 text-ink-quiet">No posts yet.</p>
             ) : (
               <ul className="flex flex-col gap-4">
-                {posts.map((p) => <li key={p.id}><PostListItem p={p} showSpace={false} /></li>)}
+                {posts.map((p, i) => (
+                  <Fragment key={p.id}>
+                    <li><PostListItem p={p} showSpace={false} /></li>
+                    {/* Only in spaces the team has allowed to carry ads. */}
+                    {i === 2 && <li className="empty:hidden"><AdSlot db={db} spaceId={space.id} /></li>}
+                  </Fragment>
+                ))}
               </ul>
             )}
             {posts.length === 50 && last && (
