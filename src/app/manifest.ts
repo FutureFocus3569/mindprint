@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE.mindprint ? "Discover the uniqueness of your mind. Find what connects you to others." : SITE.description,
     start_url: SITE.mindprint ? "/" : "/member/community",
     display: "standalone",
-    background_color: SITE.mindprint ? "#0e1024" : "#f5f6f7",
-    theme_color: SITE.mindprint ? "#0e1024" : "#f5f6f7",
+    background_color: SITE.mindprint ? "#0e1024" : "#f6f6f6",
+    theme_color: SITE.mindprint ? "#0e1024" : "#f6f6f6",
     shortcuts: [
       { name: SITE.name, short_name: SITE.name, url: "/member/community", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
       { name: "Chats", url: "/member/community/chats", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
