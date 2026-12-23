@@ -22,6 +22,7 @@ export function ParentShell({ children }: { children: React.ReactNode }) {
           <span>For parents and carers aged 18 and over. Peer support, not medical advice.</span>
           <span className="flex gap-5">
             <Link href="/privacy">Privacy</Link>
+            <Link href="/advertise">Advertise</Link>
             <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">Find a helpline</a>
           </span>
         </div>
@@ -99,8 +100,11 @@ export function ParentLanding() {
 const PRIVACY = [
   ["Only your username is shown", "Other members see the username you pick. Never your real name, email address or phone number."],
   ["Kids stay private", "Our rules don’t allow children’s full names, photos, schools or locations, and moderators remove them."],
-  ["No selling, no advertising", "We will never sell your information or use it for advertising."],
-  ["Delete any time", "You can delete your account from Settings. Your posts and replies go with it."],
+  ["Ads may help keep it free", "Joining is free, and ads may help pay for it. Every ad is marked “Ad” and says who paid. Ads are chosen by country and by the space you’re looking at. We don’t use your posts, chats, the spaces you’ve joined or your answers about yourself to choose them, and there are no advertising trackers or cookies."],
+  ["We never sell your information", "Advertisers don’t get your name, username, contact details, posts or chats. They see group totals only, such as how many members are in a country. Totals are rounded, and small groups are left out."],
+  ["Telling us about you is your choice", "You can share your age range, gender and interests in Settings, or leave them blank. We use them only for those group totals, and you can delete them there any time."],
+  ["Roughly where you are", "We estimate your country and region from your internet connection, to count how many people use the site and to show ads for the right country. We keep only the latest country and region, and the days of your first and last visit. These records never hold your city or IP address."],
+  ["Delete any time", "You can delete your account from Settings. Your posts, replies and everything above go with it. Totals already counted stay, because they don’t say who was in them."],
 ];
 
 /** Plain-language privacy for the parenting community. */

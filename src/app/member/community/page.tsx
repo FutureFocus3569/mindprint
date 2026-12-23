@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
@@ -6,6 +7,7 @@ import { CreatePostBar } from "@/components/community/Forms";
 import { allSpaces, dailyQuestions, feed, questionResults, spaceStats, type Sort } from "@/lib/community/data";
 import { QuestionCard } from "@/components/community/Question";
 import { COMMUNITY, TAGS, spaceTint } from "@/lib/community/config";
+import { AdSlot } from "@/components/audience/AdSlot";
 import { InstallApp } from "@/components/community/InstallApp";
 
 export const metadata: Metadata = { title: COMMUNITY.name };
@@ -35,9 +37,10 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
         // New members see everything until they join a space.
         const view = sp.view === "all" || (sp.view !== "mine" && joined.length === 0) ? "all" : "mine";
         const today = questions[0];
-        const [posts, results] = await Promise.all([
+        const [posts, results, aboutMe] = await Promise.all([
           feed(db, { sort, tag, spaceIds: view === "mine" ? joined.map((s) => s.id) : undefined }),
           today && today.my_choice !== null ? questionResults(db, today.id) : Promise.resolve(null),
+          db.from("member_audience").select("user_id").eq("user_id", me.id).maybeSingle(),
         ]);
         const nzDay = (iso: string) => new Date(iso).toLocaleDateString("en-NZ", { timeZone: "Pacific/Auckland" });
         const isToday = today && nzDay(today.created_at) === nzDay(new Date().toISOString());
@@ -108,8 +111,12 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
                 </div>
               ) : (
                 <ul className="flex flex-col gap-2">
-                  {list.map((p) => (
-                    <li key={p.id}><PostListItem p={p} showSpace /></li>
+                  {list.map((p, i) => (
+                    <Fragment key={p.id}>
+                      <li><PostListItem p={p} showSpace /></li>
+                      {/* One ad at most, after the third post. None on short or filtered feeds. */}
+                      {i === 2 && !tag && <li className="empty:hidden"><AdSlot db={db} /></li>}
+                    </Fragment>
                   ))}
                 </ul>
               )}
@@ -158,6 +165,11 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
                 </Link>
               )}
               <InstallApp />
+              {!aboutMe.data && !aboutMe.error && (
+                <p className="text-sm text-ink-quiet">
+                  Help keep this free: <Link href={`${H}/settings#about-you`}>tell us a little about you</Link>. It’s optional, and only ever counted in big groups.
+                </p>
+              )}
               <p className="text-sm text-ink-faint">
                 In a crisis? This is a peer community. Free, confidential helplines: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>
               </p>
