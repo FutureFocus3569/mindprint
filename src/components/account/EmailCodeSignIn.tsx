@@ -41,7 +41,7 @@ export function EmailCodeSignIn() {
   async function sendCode(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    if (!adult) return setError("Mindprint is for adults 18 and over for now.");
+    if (!adult) return setError("This is for adults 18 and over.");
     const options = { shouldCreateUser: true, data: { adult_confirmed: true } };
     if (method === "phone") {
       const number = normalisePhone(phone);

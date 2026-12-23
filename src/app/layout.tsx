@@ -8,17 +8,18 @@ import "@fontsource/atkinson-hyperlegible/400.css";
 import "@fontsource/atkinson-hyperlegible/700.css";
 import "./globals.css";
 import { COMFORT_BOOT_SCRIPT } from "@/lib/comfort";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Mindprint: discover the uniqueness of your mind",
-    template: "%s · Mindprint",
-  },
-  description:
-    "Explore how people think, sense and imagine differently, and make a Mindprint that is entirely yours. No diagnosis needed.",
-  applicationName: "Mindprint",
-  appleWebApp: { capable: true, title: "Mindprint", statusBarStyle: "black-translucent" },
-  icons: { apple: "/icons/apple-touch-icon.png" },
+  title: SITE.mindprint
+    ? { default: "Mindprint: discover the uniqueness of your mind", template: "%s · Mindprint" }
+    : { default: `${SITE.name}: support from parents who’ve been there`, template: `%s · ${SITE.name}` },
+  description: SITE.mindprint
+    ? "Explore how people think, sense and imagine differently, and make a Mindprint that is entirely yours. No diagnosis needed."
+    : SITE.description,
+  applicationName: SITE.mindprint ? "Mindprint" : SITE.name,
+  appleWebApp: { capable: true, title: SITE.mindprint ? "Mindprint" : SITE.name, statusBarStyle: "black-translucent" },
+  icons: { icon: `${SITE.icons}/favicon.ico`, apple: `${SITE.icons}/apple-touch-icon.png` },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

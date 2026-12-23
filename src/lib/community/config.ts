@@ -61,6 +61,18 @@ export const GUIDELINES = [
   { t: "If you’re in danger, get real help.", d: "This is a peer community, not a crisis service. Free, confidential helplines are listed at findahelpline.com." },
 ];
 
+/** The communities we open with (also created in the database by migration 0400). Shown on the public home page. */
+export const STARTER_SPACES = [
+  { slug: "colic-and-unsettled-babies", name: "Colic and unsettled babies", about: "Long evenings of crying, what helped, and getting through it." },
+  { slug: "baby-and-toddler-sleep", name: "Baby and toddler sleep", about: "Naps, night wakes, early mornings and every sleep approach." },
+  { slug: "feeding-and-solids", name: "Feeding and starting solids", about: "Breast, bottle, both, and the messy start of solid food." },
+  { slug: "pregnancy-and-newborn", name: "Pregnancy and newborn", about: "From bump to the first few months at home." },
+  { slug: "toddler-behaviour", name: "Toddler behaviour", about: "Tantrums, biting, “no!” and the funny bits too." },
+  { slug: "neurodivergent-kids", name: "Neurodivergent kids", about: "Parenting autistic, ADHD and other neurodivergent children, diagnosed or not." },
+  { slug: "solo-and-co-parenting", name: "Solo and co-parenting", about: "Doing it alone, sharing care and making it work across two homes." },
+  { slug: "parents-wellbeing", name: "Parents’ wellbeing", about: "How you’re doing: sleep, stress, relationships and finding yourself again." },
+];
+
 /** Shown on every space and post: this is peer support, and where to go when it's urgent. Works in any country. */
 export const HEALTH_NOTE = {
   short: "Parents sharing experience, not medical advice.",
