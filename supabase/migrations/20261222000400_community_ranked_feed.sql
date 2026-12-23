@@ -93,3 +93,22 @@ $$;
 
 revoke all on function public.space_stats() from public, anon;
 grant execute on function public.space_stats() to authenticated;
+
+-- The community is now for parents (23 Dec 2026). Open with parenting spaces;
+-- members can start their own as well. The team can rename or hide any of these.
+insert into public.spaces (slug, name, about, rule, about_a_label, hosted_by_team) values
+  ('colic-and-unsettled-babies', 'Colic and unsettled babies', 'Long evenings of crying, what helped, and getting through it.', 'Share what worked for you. If your baby seems unwell, see a doctor.', false, true),
+  ('baby-and-toddler-sleep', 'Baby and toddler sleep', 'Naps, night wakes, early mornings and every sleep approach.', 'Every family does sleep differently. No judging.', false, true),
+  ('feeding-and-solids', 'Feeding and starting solids', 'Breast, bottle, both, and the messy start of solid food.', 'Fed is the goal. No feeding-choice debates.', false, true),
+  ('pregnancy-and-newborn', 'Pregnancy and newborn', 'From bump to the first few months at home.', 'Experience, not medical advice. Check anything worrying with your midwife or doctor.', false, true),
+  ('toddler-behaviour', 'Toddler behaviour', 'Tantrums, biting, "no!" and the funny bits too.', 'Talk about your own child. Keep other kids anonymous.', false, true),
+  ('neurodivergent-kids', 'Neurodivergent kids', 'Parenting autistic, ADHD and other neurodivergent children, diagnosed or not.', 'No diagnosing other people’s children.', false, true),
+  ('solo-and-co-parenting', 'Solo and co-parenting', 'Doing it alone, sharing care and making it work across two homes.', 'Keep the other parent anonymous.', false, true),
+  ('parents-wellbeing', 'Parents’ wellbeing', 'How you’re doing: sleep, stress, relationships and finding yourself again.', 'If you’re struggling, you’re not alone. In a crisis, call your local emergency number.', false, true)
+on conflict (slug) do nothing;
+
+-- Hide the earlier general starter spaces if nobody has posted in them yet.
+update public.spaces s set status = 'hidden'
+where s.hosted_by_team
+  and s.slug in ('everyday-habits', 'social-quirks', 'how-your-mind-works')
+  and not exists (select 1 from public.posts p where p.space_id = s.id);

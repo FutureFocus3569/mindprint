@@ -12,7 +12,7 @@ import {
   toggleReaction,
   toggleSaved,
 } from "@/app/actions/community";
-import { BADGES, COMMUNITY, tagLabel, wishLabel } from "@/lib/community/config";
+import { BADGES, COMMUNITY, HEALTH_NOTE, tagLabel, wishLabel } from "@/lib/community/config";
 import { getCharacteristic } from "@/lib/characteristics";
 import { when, type PostCard, type Reply, type Viewer } from "@/lib/community/data";
 import { ReplyForm, ReportForm, Submit } from "./Forms";
@@ -380,5 +380,14 @@ export function JoinButton({ spaceId, joined }: { spaceId: string; joined: boole
       <input type="hidden" name="join" value={joined ? "no" : "yes"} />
       <Submit className={`${pill} ${joined ? "border-line-strong" : "border-lavender bg-lavender-soft font-medium"}`}>{joined ? "Leave" : "Join"}</Submit>
     </form>
+  );
+}
+
+/** Peer support, not medical advice, and where to go when it's urgent. */
+export function HealthNote() {
+  return (
+    <p className="rounded-lg border border-line bg-white px-4 py-3 text-sm text-ink-quiet">
+      <span className="font-semibold text-ink">{HEALTH_NOTE.short}</span> {HEALTH_NOTE.urgent}
+    </p>
   );
 }

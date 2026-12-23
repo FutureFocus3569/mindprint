@@ -19,8 +19,8 @@ const SORTS: { value: Sort; label: string }[] = [
 
 /**
  * The community's front page, like Reddit's: create a post, then one feed of posts
- * (your spaces, or every space) sorted Hot, New or Top. Today's question sits pinned
- * at the top of the feed, and the side shows the busiest spaces to join.
+ * (your spaces, or every space) sorted Hot, New or Top, and the side shows the
+ * busiest spaces to join.
  */
 export default function CommunityHome({ searchParams }: PageProps<"/member/community">) {
   return (
@@ -29,7 +29,7 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
         const sp = await searchParams;
         const sort: Sort = SORTS.find((s) => s.value === sp.sort)?.value ?? "hot";
         const tag = TAGS.find((t) => t.value === sp.tag)?.value;
-        const [spaces, questions, stats] = await Promise.all([allSpaces(db, me.id), dailyQuestions(db, 1), spaceStats(db)]);
+        const [spaces, questions, stats] = await Promise.all([allSpaces(db, me.id), COMMUNITY.dailyQuestions ? dailyQuestions(db, 1) : Promise.resolve([]), spaceStats(db)]);
         const open = spaces.filter((s) => s.status === "open");
         const joined = open.filter((s) => s.joined);
         // New members see everything until they join a space.
@@ -152,9 +152,11 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
                 </section>
               )}
 
-              <Link href={`${H}/suggest`} className="text-sm font-semibold text-iris">
-                Suggest a daily question
-              </Link>
+              {COMMUNITY.dailyQuestions && (
+                <Link href={`${H}/suggest`} className="text-sm font-semibold text-iris">
+                  Suggest a daily question
+                </Link>
+              )}
               <InstallApp />
               <p className="text-sm text-ink-faint">
                 In a crisis? This is a peer community. Free, confidential helplines: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommunityShell } from "@/components/community/Shell";
-import { JoinButton, PostListItem } from "@/components/community/Parts";
+import { HealthNote, JoinButton, PostListItem } from "@/components/community/Parts";
 import { ModeratorForm, PostComposer } from "@/components/community/Forms";
 import { feed, spaceBySlug, type Sort } from "@/lib/community/data";
 import { COMMUNITY, spaceTint } from "@/lib/community/config";
@@ -55,6 +55,7 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
                 </details>
               )}
             </div>
+            <HealthNote />
             {space.status === "open" && <div id="write" className="scroll-mt-24"><PostComposer spaceId={space.id} spaceName={space.name} startOpen={sp.compose === "1"} /></div>}
             <nav aria-label="Order" className="flex gap-1">
               <Link href={`?sort=new`} aria-current={sort === "new" ? "true" : undefined} className={tab(sort === "new")}>Newest</Link>

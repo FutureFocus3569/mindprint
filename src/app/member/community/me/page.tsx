@@ -14,10 +14,10 @@ export default function MePage() {
   return (
     <CommunityShell>
       {async (me, db) => {
-        const [profile, badges, answers] = await Promise.all([
+        const [profile, badges, spaces] = await Promise.all([
           db.from("member_profiles").select("handle, bio, flair, avatar_answers, created_at, helped_count, post_count").eq("user_id", me.id).maybeSingle(),
           db.from("member_badges").select("badge").eq("user_id", me.id).order("awarded_at"),
-          db.from("question_answers").select("question_id", { count: "exact", head: true }).eq("user_id", me.id),
+          db.from("space_members").select("space_id", { count: "exact", head: true }).eq("user_id", me.id),
         ]);
         const p = profile.data as { handle: string; bio: string; flair: string[]; avatar_answers: Record<string, number> | null; created_at: string; helped_count: number; post_count: number } | null;
         const row = "flex min-h-14 items-center justify-between border-b border-line px-4 text-ink no-underline last:border-b-0 hover:bg-[#fffaf5]";
@@ -34,7 +34,7 @@ export default function MePage() {
             </div>
             {p?.flair?.length ? <Flair slugs={p.flair} /> : null}
             <div className="grid grid-cols-3 gap-2">
-              <div className={stat}><span className="text-xl font-bold">{answers.count ?? 0}</span><span className="text-xs text-ink-faint">answers</span></div>
+              <div className={stat}><span className="text-xl font-bold">{spaces.count ?? 0}</span><span className="text-xs text-ink-faint">spaces</span></div>
               <div className={stat}><span className="text-xl font-bold">{p?.post_count ?? 0}</span><span className="text-xs text-ink-faint">posts</span></div>
               <div className={stat}><span className="text-xl font-bold">{p?.helped_count ?? 0}</span><span className="text-xs text-ink-faint">helped</span></div>
             </div>
@@ -49,7 +49,7 @@ export default function MePage() {
               <Link href={`${COMMUNITY.home}/saved`} className={row}>Saved posts <span aria-hidden="true">›</span></Link>
               <Link href={`${COMMUNITY.home}/notifications`} className={row}>Notifications <span aria-hidden="true">›</span></Link>
               <Link href={`${COMMUNITY.home}/settings`} className={row}>Profile, privacy, blocks and guidelines <span aria-hidden="true">›</span></Link>
-              <Link href={`${COMMUNITY.home}/suggest`} className={row}>Suggest a question <span aria-hidden="true">›</span></Link>
+              {COMMUNITY.dailyQuestions && <Link href={`${COMMUNITY.home}/suggest`} className={row}>Suggest a question <span aria-hidden="true">›</span></Link>}
               {me.team && <Link href="/team/community" className={row}>Team: community <span aria-hidden="true">›</span></Link>}
             </nav>
             <InstallApp />

@@ -24,7 +24,7 @@ async function Inner({ children }: { children: (m: Member, db: DB) => Promise<Re
       <div className="mx-auto flex max-w-[640px] flex-col gap-6 py-8 md:py-12">
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-4xl font-light">Join {COMMUNITY.name}</h1>
-          <p className="text-ink-quiet">{COMMUNITY.tagline} Talk about the quirks and experiences you share, and find out you’re not the only one.</p>
+          <p className="text-ink-quiet">{COMMUNITY.tagline} Ask questions, share what’s working and find parents going through the same stage as you.</p>
         </div>
         <JoinForm suggestion="" />
       </div>

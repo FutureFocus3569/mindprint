@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
-import { PostFull, ReplyTree } from "@/components/community/Parts";
+import { HealthNote, PostFull, ReplyTree } from "@/components/community/Parts";
 import { QuestionCard } from "@/components/community/Question";
 import { ReplyForm } from "@/components/community/Forms";
 import { postWithReplies, questionForPost, questionResults } from "@/lib/community/data";
@@ -34,6 +34,7 @@ export default function PostPage({ params }: PageProps<"/member/community/post/[
           <div className="flex max-w-[760px] flex-col gap-5 py-6 md:py-10">
             <Link href={`${COMMUNITY.home}/s/${post.space_slug}`} className="text-sm text-ink-faint">‹ {post.space_name}</Link>
             <PostFull p={post} me={me.id} team={me.team} mod={Boolean(mod)} />
+            <HealthNote />
             {question && post.status === "visible" && <QuestionCard q={question} results={results} onPost label={question.kind === "daily" ? "Daily question" : "Poll"} />}
             <section aria-labelledby="replies-heading" className="flex flex-col gap-4">
               <h2 id="replies-heading" className="font-medium">

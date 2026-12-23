@@ -1,14 +1,16 @@
 /**
  * The community's name and wording, in one place so it can be renamed in minutes.
- * Courtney chose "The Overlap" on 21 Dec 2026.
+ * PLACEHOLDER NAME: "The Village" until Courtney picks one (23 Dec 2026).
  */
 export const COMMUNITY = {
-  name: "The Overlap",
-  tab: "The Overlap",
-  tagline: "Where your experiences overlap with other people’s.",
+  name: "The Village",
+  tab: "The Village",
+  tagline: "Support from parents who’ve been there.",
   space: "space",
   spaces: "spaces",
   home: "/member/community",
+  /** Daily questions are switched off (23 Dec 2026). The data and pages stay, so this can be turned back on. */
+  dailyQuestions: false,
 };
 
 /** Each space gets its own soft colour, so they're easy to tell apart. Ink passes 4.5:1 on its tint. */
@@ -52,14 +54,20 @@ export const REPORT_REASONS = [
 
 export const GUIDELINES = [
   { t: "Share your own experience.", d: "Talk about what happens for you. Other people’s stories are theirs to tell." },
-  { t: "Kindness first.", d: "Laugh with people, never at them. No mocking, slurs or pile-ons." },
+  { t: "Kindness first.", d: "Every family does it differently. No judging, mocking, slurs or pile-ons." },
   { t: "Respect how they asked to be answered.", d: "If someone asks you to just listen, send care instead of advice." },
-  { t: "No diagnosing each other.", d: "Nobody here tells anyone what they are. You can share what helped you." },
-  { t: "Keep private things private.", d: "No real names, addresses, workplaces or photos of other people. Never share anything that identifies a child." },
+  { t: "No diagnosing.", d: "Nobody here diagnoses anyone, child or adult. You can share what helped you." },
+  { t: "Keep kids private.", d: "No children’s full names, photos, schools or locations, yours or anyone else’s. No real names, addresses or workplaces of other adults either." },
   { t: "Adults only.", d: "Everyone here is 18 or over. Nothing sexual, and no moving people to other apps." },
-  { t: "No selling or medical claims.", d: "No ads, cures, supplements or treatment advice." },
+  { t: "Experience, not medical advice.", d: "Share what worked for your family, but don’t tell anyone to start or stop a treatment. No ads, cures or supplements. If you’re worried about a child’s health, talk to a doctor or nurse." },
   { t: "If you’re in danger, get real help.", d: "This is a peer community, not a crisis service. Free, confidential helplines are listed at findahelpline.com." },
 ];
+
+/** Shown on every space and post: this is peer support, and where to go when it's urgent. Works in any country. */
+export const HEALTH_NOTE = {
+  short: "Parents sharing experience, not medical advice.",
+  urgent: "If your child seems very unwell or you’re worried, contact your doctor or local health line. In an emergency, call your local emergency number.",
+};
 
 /** Shown before posting when the words sound like someone may be at risk. The team is also told. */
 export const CARE_PATTERN =
