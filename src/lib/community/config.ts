@@ -1,10 +1,11 @@
 /**
  * The community's name and wording, in one place so it can be renamed in minutes.
- * PLACEHOLDER NAME: "The Village" until Courtney picks one (23 Dec 2026).
+ * The name: Wevven ("we" + "woven", rhymes with seven), chosen 24 Dec 2026. Change it here only:
+ * trade mark and handle checks were still running when it was chosen.
  */
 export const COMMUNITY = {
-  name: "The Village",
-  tab: "The Village",
+  name: "Wevven",
+  tab: "Wevven",
   tagline: "Support from parents who’ve been there.",
   space: "space",
   spaces: "spaces",
