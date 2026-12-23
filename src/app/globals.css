@@ -38,7 +38,7 @@
   --lavender-soft: #ece9ff;
   --iris: #3b3fc4;
   --accent-fill: #12142b;
-  --accent-ink: #ffffff;
+  --accent-ink: #16181d;
   --feature: #0e1024;
   --feature-ink: #eef0ff;
   --halo: radial-gradient(circle, #e6fff7 0%, #ebe7ff 45%, var(--page) 72%);
@@ -58,7 +58,7 @@
   --lavender-soft: #efe9ff;
   --iris: #5a2bef;
   --accent-fill: #6b3cff;
-  --accent-ink: #ffffff;
+  --accent-ink: #16181d;
   --feature: #15121f;
   --feature-ink: #f5f2ff;
   --halo: radial-gradient(circle, #f3ffd6 0%, #efe9ff 45%, var(--page) 72%);
@@ -99,7 +99,7 @@
   --lavender-soft: #e8e6f7;
   --iris: #4a57b5;
   --accent-fill: #1a1d26;
-  --accent-ink: #ffffff;
+  --accent-ink: #16181d;
   --feature: #1a1d26;
   --feature-ink: #eceef3;
   --halo: radial-gradient(circle, #fdf6ff 0%, #e6f3ff 45%, var(--page) 72%);
@@ -197,20 +197,21 @@ body {
 
 /* The community app's own look: warm cream, one purple, lots of space. */
 .overlap-app {
-  --page: #f5f6f7;
+  --page: #f6f6f6;
   --surface: #ffffff;
   --surface-solid: #ffffff;
   --ink: #16181d;
-  --ink-quiet: #3a404c;
-  --ink-faint: #5b6270;
-  --line: #e1e4e8;
-  --line-strong: #8b929c;
-  /* Neutral greys with one deep teal accent: calm, and for every parent. */
-  --lavender: #164e63;
-  --lavender-soft: #e3edf1;
-  --iris: #164e63;
-  --accent-fill: #164e63;
-  --accent-ink: #ffffff;
+  --ink-quiet: #3d3d3d;
+  --ink-faint: #5e5e5e;
+  --line: #e4e4e4;
+  --line-strong: #8f8f8f;
+  /* True neutral greys with one golden yellow accent. Buttons carry dark text;
+     links and active states use the deeper gold so they stay readable. */
+  --lavender: #7a5a00;
+  --lavender-soft: #fdf4dc;
+  --iris: #7a5a00;
+  --accent-fill: #f4c95d;
+  --accent-ink: #16181d;
   /* The phone's own typeface, like a native app. */
   --brand-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --brand-display: var(--brand-sans);
@@ -230,5 +231,5 @@ body {
 /* The community's page colour reaches the edges, including on scroll and overscroll. */
 html:has(.overlap-app),
 html:has(.overlap-app) body {
-  background: #f5f6f7;
+  background: #f6f6f6;
 }
