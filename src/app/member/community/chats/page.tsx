@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
 import { Submit } from "@/components/community/Forms";
-import { PersonPrint } from "@/components/member/PersonPrint";
+import { Avatar } from "@/components/community/Avatar";
 import { chatList, when } from "@/lib/community/data";
 import { COMMUNITY } from "@/lib/community/config";
 import { answerChat } from "@/app/actions/community";
@@ -28,7 +28,7 @@ export default function ChatsPage() {
                   {requests.map((c) => (
                     <li key={c.id} className="flex flex-col gap-3 rounded-3xl border border-lavender bg-surface p-5">
                       <span className="flex items-center gap-3">
-                        <PersonPrint name={c.other} answers={c.other_print} size={40} />
+                        <Avatar name={c.other} answers={c.other_print} size={40} />
                         <span className="flex flex-col">
                           <Link href={`${COMMUNITY.home}/u/${c.other}`} className="font-medium text-ink">{c.other}</Link>
                           <span className="text-xs text-ink-faint">{when(c.last_message_at)}</span>
@@ -61,7 +61,7 @@ export default function ChatsPage() {
                   {rest.map((c) => (
                     <li key={c.id}>
                       <Link href={`${COMMUNITY.home}/chats/${c.id}`} className="flex items-center gap-3 px-5 py-4 text-ink no-underline hover:bg-lavender-soft">
-                        <PersonPrint name={c.other} answers={c.other_print} size={44} />
+                        <Avatar name={c.other} answers={c.other_print} size={44} />
                         <span className="flex min-w-0 flex-1 flex-col">
                           <span className="flex justify-between gap-2">
                             <span className={c.unread ? "font-semibold" : "font-medium"}>{c.other}</span>

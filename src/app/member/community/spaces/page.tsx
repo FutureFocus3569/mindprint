@@ -26,7 +26,7 @@ export default function SpacesPage({ searchParams }: PageProps<"/member/communit
             </div>
             <ul className="grid gap-3 sm:grid-cols-2">
               {spaces.map((s) => (
-                <li key={s.id} className="flex flex-col gap-2 rounded-3xl p-5" style={{ background: spaceTint(s.slug).bg }}>
+                <li key={s.id} className="flex flex-col gap-2 rounded-3xl border border-line p-5" style={{ background: spaceTint(s.slug).bg }}>
                   <h2 className="text-lg font-bold">
                     <Link href={`${COMMUNITY.home}/s/${s.slug}`} className="no-underline hover:underline" style={{ color: spaceTint(s.slug).ink }}>{s.name}</Link>
                   </h2>

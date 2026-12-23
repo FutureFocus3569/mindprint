@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
-import { PersonPrint } from "@/components/member/PersonPrint";
+import { Avatar } from "@/components/community/Avatar";
 import { Badge, Flair, profileHref } from "@/components/community/Parts";
 import { InstallApp } from "@/components/community/InstallApp";
 import { signOut } from "@/app/actions/account";
@@ -26,7 +26,7 @@ export default function MePage() {
           <div className="flex max-w-[640px] flex-col gap-6 py-6">
             <h1 className="sr-only">Me</h1>
             <div className="flex items-center gap-4">
-              <PersonPrint name={me.handle} answers={p?.avatar_answers ?? me.print} size={64} />
+              <Avatar name={me.handle} answers={p?.avatar_answers ?? me.print} size={64} />
               <div className="flex flex-col gap-1">
                 <span className="text-2xl font-bold tracking-tight">{me.handle}</span>
                 <span className="text-sm text-ink-faint">Only your username is ever shown to other members.</span>

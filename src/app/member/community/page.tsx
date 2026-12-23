@@ -125,7 +125,7 @@ export default function CommunityHome({ searchParams }: PageProps<"/member/commu
                     const tint = spaceTint(s.slug);
                     return (
                       <li key={s.id} className="flex items-center gap-3">
-                        <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-bold" style={{ background: tint.bg, color: tint.ink }}>{i + 1}</span>
+                        <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full border border-line text-sm font-bold" style={{ background: tint.bg, color: tint.ink }}>{i + 1}</span>
                         <span className="flex min-w-0 flex-1 flex-col">
                           <Link href={`${H}/s/${s.slug}`} className="truncate font-medium text-ink no-underline hover:underline">{s.name}</Link>
                           <span className="text-xs text-ink-faint">{members(st?.members ?? 0)}{st?.week ? ` · ${st.week} ${st.week === 1 ? "post" : "posts"} this week` : ""}</span>

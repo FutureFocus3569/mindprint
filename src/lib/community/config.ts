@@ -11,21 +11,18 @@ export const COMMUNITY = {
   home: "/member/community",
   /** Daily questions are switched off (23 Dec 2026). The data and pages stay, so this can be turned back on. */
   dailyQuestions: false,
+  /** Mindprint trait flair and Mindprint artwork pictures. Off while the community is for parents. */
+  mindprintBits: false,
 };
 
-/** Each space gets its own soft colour, so they're easy to tell apart. Ink passes 4.5:1 on its tint. */
-const TINTS = [
-  { bg: "#ffe6d5", ink: "#8a3a17" },
-  { bg: "#d9f2e6", ink: "#1f6b4a" },
-  { bg: "#e9e3ff", ink: "#4b33b8" },
-  { bg: "#dcecfb", ink: "#1f4f86" },
-  { bg: "#fff1c2", ink: "#6e5200" },
-  { bg: "#fde2ec", ink: "#8f2350" },
-];
+/**
+ * Spaces share one neutral look (23 Dec 2026: Courtney asked for fewer colours).
+ * Kept as a function so per-space colours could come back in one place.
+ */
+const NEUTRAL = { bg: "#ffffff", ink: "#16181d" };
 export function spaceTint(slug: string) {
-  let h = 0;
-  for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return TINTS[h % TINTS.length];
+  void slug;
+  return NEUTRAL;
 }
 
 export const WISHES = [
@@ -89,7 +86,7 @@ export const tagLabel = (t: string | null) => TAGS.find((x) => x.value === t)?.l
  * "given" badges are awarded by the team by hand.
  */
 export const BADGES: Record<string, { name: string; about: string; given?: boolean; hue: string }> = {
-  founding: { name: "Founding member", about: "Joined while The Overlap was brand new.", hue: "#8c7cff" },
+  founding: { name: "Founding member", about: "Joined in the very early days.", hue: "#8c7cff" },
   "first-post": { name: "First post", about: "Shared something for the first time.", hue: "#7cf5d2" },
   "space-starter": { name: "Space starter", about: "Started a space for others.", hue: "#ffc46b" },
   "good-listener": { name: "Good listener", about: "Sent care to 10 people.", hue: "#ff8fb1" },

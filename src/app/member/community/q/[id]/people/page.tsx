@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommunityShell } from "@/components/community/Shell";
-import { PersonPrint } from "@/components/member/PersonPrint";
+import { Avatar } from "@/components/community/Avatar";
 import { Flair, profileHref } from "@/components/community/Parts";
 import { peopleFor, questionById } from "@/lib/community/data";
 import { COMMUNITY } from "@/lib/community/config";
@@ -36,7 +36,7 @@ export default function PeoplePage({ params, searchParams }: PageProps<"/member/
           <div className="flex max-w-[680px] flex-col gap-5 py-6">
             <Link href={`${COMMUNITY.home}/post/${q.post_id}`} className="text-sm text-ink-faint">‹ {q.question}</Link>
             <h1 className="text-2xl font-bold tracking-tight">Find your people</h1>
-            <nav aria-label="Who to show" className="grid grid-cols-2 gap-1 rounded-2xl bg-[#f3ece4] p-1">
+            <nav aria-label="Who to show" className="grid grid-cols-2 gap-1 rounded-2xl bg-[#eef0f2] p-1">
               <Link href={base} aria-current={same ? "page" : undefined} className={tab(same)}>Answered like you</Link>
               <Link href={`${base}?side=other`} aria-current={!same ? "page" : undefined} className={tab(!same)}>The other side</Link>
             </nav>
@@ -53,7 +53,7 @@ export default function PeoplePage({ params, searchParams }: PageProps<"/member/
               <ul className="flex flex-col gap-3">
                 {people.map((p) => (
                   <li key={p.handle} className="flex items-start gap-3 rounded-2xl border border-line bg-white p-4">
-                    <PersonPrint name={p.handle} answers={p.avatar_answers} size={44} />
+                    <Avatar name={p.handle} answers={p.avatar_answers} size={44} />
                     <div className="flex min-w-0 flex-1 flex-col gap-1">
                       <Link href={profileHref(p.handle)} className="font-semibold text-ink no-underline hover:underline">{p.handle}</Link>
                       <span className="text-sm text-ink-faint">

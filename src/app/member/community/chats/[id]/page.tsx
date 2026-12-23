@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
 import { ChatComposer, ChatReportForm, MarkChatRead, Submit } from "@/components/community/Forms";
 import { Icon } from "@/components/community/Icons";
-import { PersonPrint } from "@/components/member/PersonPrint";
+import { Avatar } from "@/components/community/Avatar";
 import { chatById, when } from "@/lib/community/data";
 import { COMMUNITY } from "@/lib/community/config";
 import { answerChat, closeChat, setBlock } from "@/app/actions/community";
@@ -27,7 +27,7 @@ export default function ChatPage({ params }: PageProps<"/member/community/chats/
             <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
               <span className="flex items-center gap-3">
                 <Link href={`${COMMUNITY.home}/chats`} aria-label="All chats" className="inline-flex size-11 items-center justify-center rounded-full text-ink-quiet hover:bg-lavender-soft"><Icon name="back" /></Link>
-                <PersonPrint name={chat.other.handle} answers={chat.other.avatar_answers} size={40} />
+                <Avatar name={chat.other.handle} answers={chat.other.avatar_answers} size={40} />
                 <Link href={`${COMMUNITY.home}/u/${chat.other.handle}`} className="text-lg font-medium text-ink">{chat.other.handle}</Link>
               </span>
               <details className="relative">

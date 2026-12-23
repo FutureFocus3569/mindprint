@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { COMMUNITY } from "@/lib/community/config";
 
 type PromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
 /**
- * Add Mindprint to the home screen. Android and desktop Chrome get a real install
+ * Add the app to the home screen. Android and desktop Chrome get a real install
  * button; iPhone gets the two taps Safari needs. Hidden once installed.
  */
 export function InstallApp() {
@@ -35,7 +36,7 @@ export function InstallApp() {
   if (installed) return <p className="text-sm text-ink-faint">You’re using the app.</p>;
   return (
     <div className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-5">
-      <p className="font-medium">Get Mindprint on your phone</p>
+      <p className="font-medium">Get {COMMUNITY.name} on your phone</p>
       <p className="text-sm text-ink-quiet">It opens full screen like any other app, with The Overlap, chats and notifications one tap away.</p>
       {prompt ? (
         <button

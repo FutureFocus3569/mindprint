@@ -21,7 +21,7 @@ import {
   updateProfile,
   type FormState,
 } from "@/app/actions/community";
-import { CARE_PATTERN, CONTENT_NOTES, GUIDELINES, REPORT_REASONS, TAGS, WISHES } from "@/lib/community/config";
+import { CARE_PATTERN, COMMUNITY, CONTENT_NOTES, GUIDELINES, REPORT_REASONS, TAGS, WISHES } from "@/lib/community/config";
 import { CHARACTERISTICS } from "@/lib/characteristics";
 
 const input = "w-full rounded-2xl border border-line-strong bg-transparent p-3 text-ink";
@@ -299,6 +299,7 @@ export function ProfileForm({ bio, flair, usesPrint, hasPrint, chat }: { bio: st
         <label htmlFor={`${id}-b`} className="font-medium">A line about you <span className="font-normal text-ink-faint">(optional)</span></label>
         <input id={`${id}-b`} name="bio" maxLength={200} defaultValue={bio} placeholder="Birds, maps and old radios." className={input} />
       </div>
+      {COMMUNITY.mindprintBits && (<>
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 font-medium">Flair: up to three traits beside your name <span className="font-normal text-ink-faint">({picked.length} of 3)</span></legend>
         <p className="text-sm text-ink-faint">Only choose what you’re happy for other members to see.</p>
@@ -318,6 +319,7 @@ export function ProfileForm({ bio, flair, usesPrint, hasPrint, chat }: { bio: st
         <input type="checkbox" name="print" value="yes" defaultChecked={usesPrint} disabled={!hasPrint} className="size-5 accent-[var(--lavender)]" />
         <span>Use my Mindprint artwork as my picture {!hasPrint && <span className="text-ink-faint">(save your Mindprint to your account first)</span>}</span>
       </label>
+      </>)}
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 font-medium">Chat requests</legend>
         <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="radio" name="chat" value="members" defaultChecked={chat !== "nobody"} className="accent-[var(--lavender)]" />Members can send me a request</label>

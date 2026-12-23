@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PersonPrint } from "@/components/member/PersonPrint";
+import { Avatar } from "@/components/community/Avatar";
 import { ComfortButton } from "@/components/ComfortPanel";
 import {
   deletePost,
@@ -87,7 +87,7 @@ export function Badge({ id, size = "md" }: { id: string; size?: "sm" | "md" }) {
   if (!b) return null;
   return (
     <span title={b.about} className={`inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface ${size === "sm" ? "px-2 py-0.5 text-xs" : "px-3 py-1 text-sm"}`}>
-      <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: b.hue, boxShadow: `0 0 8px ${b.hue}` }} />
+      <span aria-hidden="true" className="size-2 rounded-full bg-[var(--lavender)]" />
       {b.name}
     </span>
   );
@@ -113,7 +113,7 @@ function Tag({ tag }: { tag: string | null }) {
 function Author({ name, print, size = 26 }: { name: string; print: Record<string, number> | null; size?: number }) {
   return (
     <Link href={profileHref(name)} className="relative z-10 flex items-center gap-2 text-ink no-underline hover:underline">
-      <PersonPrint name={name} answers={print} size={size} />
+      <Avatar name={name} answers={print} size={size} />
       <span className="font-medium">{name}</span>
     </Link>
   );
@@ -329,7 +329,7 @@ export function ReplyTree({ replies, post, me, mod = false }: { replies: Reply[]
                 {n.status === "deleted" ? <span className="font-medium text-ink">Deleted</span> : <Author name={n.author} print={n.author_print} size={24} />}
                 <span>· {when(n.created_at)}</span>
                 {n.author_id === post.author_id && n.status !== "deleted" && <span className="rounded-full bg-lavender-soft px-2 text-xs text-ink">Poster</span>}
-                {n.author_answer && n.status !== "deleted" && <span className="rounded-full bg-[#f3ece4] px-2 text-xs text-ink">said {n.author_answer}</span>}
+                {n.author_answer && n.status !== "deleted" && <span className="rounded-full bg-[#eef0f2] px-2 text-xs text-ink">said {n.author_answer}</span>}
                 {n.helped && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#5be0a0]/15 px-2 text-xs text-ink">
                     <Icon name="helped" size={14} className="text-[#5be0a0]" />Helped {post.author}

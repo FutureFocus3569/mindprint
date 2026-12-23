@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
 import { Badge, Flair, PostListItem } from "@/components/community/Parts";
 import { ChatRequestForm, Submit } from "@/components/community/Forms";
-import { PersonPrint } from "@/components/member/PersonPrint";
+import { Avatar } from "@/components/community/Avatar";
 import { feed, profileByHandle } from "@/lib/community/data";
 import { BADGES, COMMUNITY } from "@/lib/community/config";
 import { modAward, setBlock } from "@/app/actions/community";
@@ -38,9 +38,7 @@ export default function ProfilePage({ params, searchParams }: PageProps<"/member
         return (
           <div className="flex max-w-[860px] flex-col gap-8 py-6 md:py-10">
             <section className="flex flex-col items-center gap-3 text-center md:flex-row md:items-center md:gap-6 md:text-left">
-              <div className="halo flex size-36 items-center justify-center rounded-full">
-                <PersonPrint name={p.handle} answers={p.avatar_answers} size={120} />
-              </div>
+              <Avatar name={p.handle} size={96} />
               <div className="flex flex-col gap-2">
                 <h1 className="font-display text-4xl font-light">{p.handle}</h1>
                 {p.bio && <p className="text-ink-quiet">{p.bio}</p>}

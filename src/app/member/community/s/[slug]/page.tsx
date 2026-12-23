@@ -32,7 +32,7 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
         const tab = (on: boolean) => `inline-flex min-h-11 items-center rounded-full px-4 text-sm no-underline ${on ? "bg-lavender-soft font-medium text-ink" : "text-ink-quiet"}`;
         return (
           <div className="flex max-w-[760px] flex-col gap-5 py-6 md:py-10">
-            <div className="flex flex-col gap-2 rounded-3xl p-5 md:p-6" style={{ background: spaceTint(space.slug).bg }}>
+            <div className="flex flex-col gap-2 rounded-3xl border border-line p-5 md:p-6" style={{ background: spaceTint(space.slug).bg }}>
               <span className="flex justify-between gap-3 text-sm text-ink-quiet">
                 <Link href={`${COMMUNITY.home}/spaces`} className="text-ink-quiet">‹ All {COMMUNITY.spaces}</Link>
                 <span>{space.hosted_by_team ? "Hosted by the team" : "Started by a member"}</span>
