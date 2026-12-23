@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Brand } from "@/components/community/Brand";
 import { usePathname } from "next/navigation";
 import { COMMUNITY } from "@/lib/community/config";
 import { Icon } from "./Icons";
@@ -20,7 +21,7 @@ export function CommunityNav({ chatsDot }: { chatsDot: boolean }) {
   return (
     <>
       <nav aria-label={COMMUNITY.name} className="sticky top-6 hidden w-[220px] shrink-0 flex-col gap-1 self-start md:flex">
-        <Link href={H} className="mb-4 px-3 text-xl font-bold tracking-tight text-ink no-underline">{COMMUNITY.name}</Link>
+        <Link href={H} className="mb-4 px-3 text-xl font-bold tracking-tight text-ink no-underline"><Brand size={30} /></Link>
         {TABS.map((t) => {
           const on = t.match(path);
           return (

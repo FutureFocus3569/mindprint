@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Avatar } from "@/components/community/Avatar";
+import { Brand } from "@/components/community/Brand";
 import { ComfortButton } from "@/components/ComfortPanel";
 import {
   deletePost,
@@ -65,7 +66,7 @@ export function CommunityBar({ unread }: { unread: { notices: boolean; chats: bo
   const dot = <span className="absolute right-2 top-2 size-2.5 rounded-full bg-[var(--lavender)] ring-2 ring-white" />;
   return (
     <div className="sticky top-0 z-30 -mx-5 flex items-center gap-1 border-b border-line bg-[color-mix(in_srgb,var(--page)_92%,transparent)] px-5 py-2 backdrop-blur sm:-mx-8 sm:gap-2 sm:px-8 md:mx-0 md:rounded-b-2xl md:px-0">
-      <Link href={COMMUNITY.home} className="mr-auto text-lg font-bold tracking-tight text-ink no-underline md:invisible">{COMMUNITY.name}</Link>
+      <Link href={COMMUNITY.home} className="mr-auto text-lg font-bold tracking-tight text-ink no-underline md:invisible"><Brand /></Link>
       <form action={`${COMMUNITY.home}/search`} role="search" className="hidden sm:block">
         <label htmlFor="overlap-search" className="sr-only">Search {COMMUNITY.name}</label>
         <span className="flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-white px-3">
