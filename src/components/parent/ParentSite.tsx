@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { Brand } from "@/components/community/Brand";
 import { GUIDELINES, HEALTH_NOTE, STARTER_SPACES, spaceTint } from "@/lib/community/config";
 
 const button = "inline-flex min-h-12 items-center justify-center rounded-md px-6 font-semibold no-underline";
@@ -9,7 +10,7 @@ export function ParentShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="overlap-app flex min-h-full flex-1 flex-col">
       <header className="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <Link href="/" className="text-xl font-bold text-ink no-underline">{SITE.name}</Link>
+        <Link href="/" className="text-xl font-bold text-ink no-underline"><Brand size={30} /></Link>
         <nav aria-label="Main" className="flex items-center gap-3 text-[15px]">
           <Link href="/signin" className="px-2 text-ink no-underline hover:underline">Sign in</Link>
           <Link href="/signin" className={`${button} min-h-11 bg-accent-fill px-4 text-accent-ink`}>Join free</Link>

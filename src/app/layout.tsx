@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     : SITE.description,
   applicationName: SITE.mindprint ? "Mindprint" : SITE.name,
   appleWebApp: { capable: true, title: SITE.mindprint ? "Mindprint" : SITE.name, statusBarStyle: "black-translucent" },
-  icons: { apple: "/icons/apple-touch-icon.png" },
+  icons: { icon: `${SITE.icons}/favicon.ico`, apple: `${SITE.icons}/apple-touch-icon.png` },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
