@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommunityShell } from "@/components/community/Shell";
-import { HealthNote, JoinButton, PostListItem } from "@/components/community/Parts";
-import { ModeratorForm, PostComposer } from "@/components/community/Forms";
-import { feed, spaceBySlug, type Sort } from "@/lib/community/data";
+import { Audience, HealthNote, JoinButton, PostListItem } from "@/components/community/Parts";
+import { ModeratorForm, PostComposer, Submit } from "@/components/community/Forms";
+import { setSpacePublic } from "@/app/actions/community";
+import { feed, readableByAnyone, spaceBySlug, type Sort } from "@/lib/community/data";
 import { COMMUNITY, spaceTint } from "@/lib/community/config";
 
 /** Signed-in pages: render per request rather than streaming a static shell. */
@@ -28,6 +29,7 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
         const modNames = ((mods.data ?? []) as unknown as { member: { handle: string } | null }[]).flatMap((m) => (m.member ? [m.member.handle] : []));
         const isHost = space.created_by === me.id || me.team;
         const joined = Boolean(membership.data);
+        const open = readableByAnyone(space);
         const last = posts.at(-1);
         const tab = (on: boolean) => `inline-flex min-h-11 items-center rounded-full px-4 text-sm no-underline ${on ? "bg-lavender-soft font-medium text-ink" : "text-ink-quiet"}`;
         return (
@@ -40,7 +42,23 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
               <h1 className="text-3xl font-bold tracking-tight" style={{ color: spaceTint(space.slug).ink }}>{space.name}</h1>
               <p className="text-ink">{space.about}</p>
               {space.rule && <p className="text-sm"><span className="font-medium">House rule:</span> {space.rule}</p>}
+              <Audience open={open} what="space" link={`/s/${space.slug}`} />
               <div className="mt-1"><JoinButton spaceId={space.id} joined={joined} /></div>
+              {isHost && (
+                <details className="rounded-2xl bg-white/70 p-4">
+                  <summary className="min-h-11 cursor-pointer content-center text-sm">Who can read this space</summary>
+                  <form action={setSpacePublic} className="flex flex-col items-start gap-3 pt-3 text-sm">
+                    <input type="hidden" name="space" value={space.id} />
+                    <input type="hidden" name="public" value={open ? "no" : "yes"} />
+                    {open ? (
+                      <p>It’s public: anyone can read its posts and replies, and they can show up in Google. Making it members-only hides them from everyone who isn’t signed in.</p>
+                    ) : (
+                      <p>It’s members-only. If you make it public, only posts written from then on can be read by anyone. Posts already here stay members-only. Posts with a content note always stay members-only.</p>
+                    )}
+                    <Submit className="min-h-11 rounded-md border border-line-strong px-4 font-medium">{open ? "Make it members-only" : "Make it public"}</Submit>
+                  </form>
+                </details>
+              )}
               {(modNames.length > 0 || isHost) && (
                 <details className="mt-2 rounded-2xl bg-white/70 p-4">
                   <summary className="min-h-11 cursor-pointer content-center text-sm">
@@ -56,7 +74,7 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
               )}
             </div>
             <HealthNote />
-            {space.status === "open" && <div id="write" className="scroll-mt-24"><PostComposer spaceId={space.id} spaceName={space.name} startOpen={sp.compose === "1"} /></div>}
+            {space.status === "open" && <div id="write" className="scroll-mt-24"><PostComposer spaceId={space.id} spaceName={space.name} startOpen={sp.compose === "1"} isPublic={open} /></div>}
             <nav aria-label="Order" className="flex gap-1">
               <Link href={`?sort=new`} aria-current={sort === "new" ? "true" : undefined} className={tab(sort === "new")}>Newest</Link>
               <Link href={`?sort=active`} aria-current={sort === "active" ? "true" : undefined} className={tab(sort === "active")}>Latest replies</Link>

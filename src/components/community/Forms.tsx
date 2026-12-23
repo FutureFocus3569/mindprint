@@ -122,11 +122,24 @@ export function JoinForm({ suggestion, back }: { suggestion: string; back?: stri
   );
 }
 
-export function PostComposer({ spaceId, spaceName, startOpen = false }: { spaceId: string; spaceName: string; startOpen?: boolean }) {
+/** Says, right by the button, who will be able to read what they're about to send. */
+function ReaderNote({ open, what }: { open: boolean; what: "post" | "reply" }) {
+  return (
+    <p className="text-sm text-ink-quiet">
+      <span className="font-semibold text-ink">{open ? "Public: " : "Members only: "}</span>
+      {open
+        ? `anyone on the internet can read your ${what}, even without an account. They’ll see your username, never your name or email.`
+        : `only signed-in members can read your ${what}.`}
+    </p>
+  );
+}
+
+export function PostComposer({ spaceId, spaceName, startOpen = false, isPublic = false }: { spaceId: string; spaceName: string; startOpen?: boolean; isPublic?: boolean }) {
   const [open, setOpen] = useState(startOpen);
   const [state, action, pending] = useActionState(createPost, {});
   const [text, setText] = useState("");
   const [wish, setWish] = useState("anything");
+  const [note, setNote] = useState("");
   const id = useId();
   if (!open)
     return (
@@ -163,11 +176,13 @@ export function PostComposer({ spaceId, spaceName, startOpen = false }: { spaceI
       </fieldset>
       <div className="flex flex-col gap-2">
         <label htmlFor={`${id}-n`} className="text-sm font-medium">Content note <span className="font-normal text-ink-faint">(folds your post away until someone chooses to read it)</span></label>
-        <select id={`${id}-n`} name="note" defaultValue="" className={`${input} min-h-11`}>
+        <select id={`${id}-n`} name="note" value={note} onChange={(e) => setNote(e.target.value)} className={`${input} min-h-11`}>
           <option value="">None needed</option>
           {CONTENT_NOTES.map((n) => <option key={n} value={n}>{n}</option>)}
         </select>
       </div>
+      <ReaderNote open={isPublic && !note} what="post" />
+      {isPublic && note && <p className="-mt-2 text-sm text-ink-faint">Posts with a content note stay members-only, even in a public space.</p>}
       <Message state={state} />
       <div className="flex flex-wrap gap-2">
         <Submit busy={pending}>Post</Submit>
@@ -199,7 +214,7 @@ export function EditPostForm({ post }: { post: { id: string; title: string; body
   );
 }
 
-export function ReplyForm({ postId, parentId, label, compact = false }: { postId: string; parentId?: string; label: string; compact?: boolean }) {
+export function ReplyForm({ postId, parentId, label, compact = false, publicNote = false }: { postId: string; parentId?: string; label: string; compact?: boolean; publicNote?: boolean }) {
   const ref = useRef<HTMLFormElement>(null);
   const [open, setOpen] = useState(!compact);
   const [text, setText] = useState("");
@@ -226,6 +241,7 @@ export function ReplyForm({ postId, parentId, label, compact = false }: { postId
       <label htmlFor={`${id}-r`} className="text-sm text-ink-quiet">{label}</label>
       <textarea id={`${id}-r`} name="body" required rows={compact ? 3 : 4} maxLength={3000} autoFocus={compact} onChange={(e) => setText(e.target.value)} className={input} />
       <CareNote text={text} />
+      <ReaderNote open={publicNote} what="reply" />
       <Message state={state} />
       <div className="flex gap-2">
         <Submit className={`${primary} px-5 text-sm`} busy={pending}>Send reply</Submit>
@@ -276,12 +292,13 @@ export function NewSpaceForm() {
       </div>
       <div className="flex flex-col gap-2">
         <label htmlFor={`${id}-r`} className="font-medium">One house rule <span className="font-normal text-ink-faint">(optional)</span></label>
-        <input id={`${id}-r`} name="rule" maxLength={200} placeholder="Info-dumping welcome." className={input} />
+        <input id={`${id}-r`} name="rule" maxLength={200} placeholder="Be kind, every family is different." className={input} />
       </div>
       <label className="flex min-h-11 cursor-pointer items-center gap-3">
         <input type="checkbox" name="label" value="yes" className="size-5 accent-[var(--lavender)]" />
         <span>This space is about a diagnosis or identity <span className="text-ink-faint">(we won’t suggest it to people automatically)</span></span>
       </label>
+      <p className="text-sm text-ink-quiet">New spaces start <span className="font-semibold text-ink">members-only</span>. You can make yours public later, so anyone can read it without an account.</p>
       <Message state={state} />
       <Submit busy={pending}>Start this space</Submit>
     </form>

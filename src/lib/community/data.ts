@@ -64,8 +64,21 @@ export type Space = {
   hosted_by_team: boolean;
   created_by: string | null;
   status: "open" | "hidden";
+  is_public: boolean;
+  public_since: string | null;
   created_at: string;
 };
+
+/**
+ * Whether people who aren't signed in can read a post. Mirrors the database's
+ * post_is_public rule (which is what actually decides), so the app can say so
+ * beside the post and reply boxes.
+ */
+export function readableByAnyone(space: Pick<Space, "is_public" | "public_since">, post?: { created_at: string; content_note: string | null; status: string }) {
+  if (!space.is_public || !space.public_since) return false;
+  if (!post) return true;
+  return post.status === "visible" && !post.content_note && Date.parse(post.created_at) >= Date.parse(space.public_since);
+}
 
 /** Who is looking, and what they're allowed to do. */
 export async function viewer(): Promise<{ v: Viewer; db: NonNullable<Awaited<ReturnType<typeof serverSupabase>>> | null }> {

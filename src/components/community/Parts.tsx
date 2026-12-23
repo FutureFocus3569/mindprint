@@ -308,7 +308,7 @@ export function PostFull({ p, me, team, mod = false }: { p: PostCard; me: string
 
 type Node = Reply & { children: Node[] };
 
-export function ReplyTree({ replies, post, me, mod = false }: { replies: Reply[]; post: PostCard; me: string; mod?: boolean }) {
+export function ReplyTree({ replies, post, me, mod = false, publicNote = false }: { replies: Reply[]; post: PostCard; me: string; mod?: boolean; publicNote?: boolean }) {
   const byId = new Map<string, Node>(replies.map((r) => [r.id, { ...r, children: [] }]));
   const roots: Node[] = [];
   for (const n of byId.values()) {
@@ -362,7 +362,7 @@ export function ReplyTree({ replies, post, me, mod = false }: { replies: Reply[]
                     </button>
                   </form>
                 )}
-                {canReply && n.depth < 3 && <ReplyForm postId={post.id} parentId={n.id} label={`Reply to ${n.author}`} compact />}
+                {canReply && n.depth < 3 && <ReplyForm postId={post.id} parentId={n.id} label={`Reply to ${n.author}`} compact publicNote={publicNote} />}
               </div>
             )}
           </div>
@@ -389,6 +389,27 @@ export function HealthNote() {
   return (
     <p className="rounded-lg border border-line bg-white px-4 py-3 text-sm text-ink-quiet">
       <span className="font-semibold text-ink">{HEALTH_NOTE.short}</span> {HEALTH_NOTE.urgent}
+    </p>
+  );
+}
+
+/** Who can read something: shown on spaces and posts so members know before they write. */
+export function Audience({ open, link, what = "post" }: { open: boolean; link?: string; what?: "post" | "space" }) {
+  return (
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-quiet">
+      <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${open ? "bg-lavender-soft text-ink" : "border border-line-strong text-ink"}`}>
+        {open ? "Public" : "Members only"}
+      </span>
+      <span>
+        {open
+          ? what === "space"
+            ? "Anyone can read posts here, even without an account."
+            : "Anyone can read this and its replies, even without an account."
+          : what === "space"
+            ? "Only signed-in members can read posts here."
+            : "Only signed-in members can read this."}
+      </span>
+      {open && link && <Link href={link}>See the public page</Link>}
     </p>
   );
 }

@@ -10,6 +10,11 @@ const MINDPRINT = false;
 export const SITE = {
   mindprint: MINDPRINT,
   name: COMMUNITY.name,
+  /** The public address, for the sitemap, share links and search engines. */
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   /** App icons and favicon (public/icons/<set>/). The mark beside the name is public/brand/symbol.svg. */
   icons: MINDPRINT ? "/icons/mindprint" : "/icons/wevven",
   description: "An anonymous community where parents ask questions, share what’s working and find people going through the same stage.",
