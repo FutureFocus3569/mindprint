@@ -92,7 +92,7 @@ export const BADGES: Record<string, { name: string; about: string; given?: boole
   "good-listener": { name: "Good listener", about: "Sent care to 10 people.", hue: "#ff8fb1" },
   "helped-someone": { name: "Helped someone", about: "A reply of theirs helped someone.", hue: "#7cc8ff" },
   helper: { name: "Helper", about: "Ten replies that helped someone.", hue: "#5be0a0" },
-  "one-year": { name: "One year here", about: "Part of The Overlap for a year.", given: true, hue: "#c9b8ff" },
+  "one-year": { name: "One year here", about: "A member for a year.", given: true, hue: "#c9b8ff" },
   kindness: { name: "Kindness award", about: "Recognised by the team for kindness.", given: true, hue: "#ff9f7a" },
   host: { name: "Host", about: "Helps look after a space.", given: true, hue: "#ffe27a" },
 };

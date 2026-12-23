@@ -37,7 +37,7 @@ export function InstallApp() {
   return (
     <div className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-5">
       <p className="font-medium">Get {COMMUNITY.name} on your phone</p>
-      <p className="text-sm text-ink-quiet">It opens full screen like any other app, with The Overlap, chats and notifications one tap away.</p>
+      <p className="text-sm text-ink-quiet">It opens full screen like any other app, with your spaces, chats and notifications one tap away.</p>
       {prompt ? (
         <button
           type="button"
