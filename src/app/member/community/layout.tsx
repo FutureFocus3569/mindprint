@@ -1,4 +1,3 @@
-import "@fontsource-variable/inter";
 
 /** The community app wears its own look, separate from the rest of the site. */
 export default function CommunityLayout({ children }: { children: React.ReactNode }) {

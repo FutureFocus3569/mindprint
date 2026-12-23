@@ -7,7 +7,7 @@ import { Icon } from "./Icons";
 
 const H = COMMUNITY.home;
 const TABS = [
-  { href: H, label: "Today", icon: "today", match: (p: string) => p === H || p.startsWith(`${H}/q/`) || p.startsWith(`${H}/suggest`) },
+  { href: H, label: "Home", icon: "today", match: (p: string) => p === H || p.startsWith(`${H}/q/`) || p.startsWith(`${H}/suggest`) },
   { href: `${H}/spaces`, label: "Spaces", icon: "spaces", match: (p: string) => /\/(spaces|s\/|post\/|new-space|search)/.test(p.slice(H.length)) },
   { href: `${H}/chats`, label: "Chats", icon: "chat", match: (p: string) => p.startsWith(`${H}/chats`) },
   { href: `${H}/me`, label: "Me", icon: "me", match: (p: string) => /\/(me|u\/|settings|saved|notifications)/.test(p.slice(H.length)) },

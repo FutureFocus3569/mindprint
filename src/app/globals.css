@@ -38,7 +38,7 @@
   --lavender-soft: #ece9ff;
   --iris: #3b3fc4;
   --accent-fill: #12142b;
-  --accent-ink: #ffffff;
+  --accent-ink: #16181d;
   --feature: #0e1024;
   --feature-ink: #eef0ff;
   --halo: radial-gradient(circle, #e6fff7 0%, #ebe7ff 45%, var(--page) 72%);
@@ -58,7 +58,7 @@
   --lavender-soft: #efe9ff;
   --iris: #5a2bef;
   --accent-fill: #6b3cff;
-  --accent-ink: #ffffff;
+  --accent-ink: #16181d;
   --feature: #15121f;
   --feature-ink: #f5f2ff;
   --halo: radial-gradient(circle, #f3ffd6 0%, #efe9ff 45%, var(--page) 72%);
@@ -99,7 +99,7 @@
   --lavender-soft: #e8e6f7;
   --iris: #4a57b5;
   --accent-fill: #1a1d26;
-  --accent-ink: #ffffff;
+  --accent-ink: #16181d;
   --feature: #1a1d26;
   --feature-ink: #eceef3;
   --halo: radial-gradient(circle, #fdf6ff 0%, #e6f3ff 45%, var(--page) 72%);
@@ -197,29 +197,39 @@ body {
 
 /* The community app's own look: warm cream, one purple, lots of space. */
 .overlap-app {
-  --page: #fffaf5;
+  --page: #f6f6f6;
   --surface: #ffffff;
   --surface-solid: #ffffff;
   --ink: #16181d;
-  --ink-quiet: #3a404c;
-  --ink-faint: #5b6270;
-  --line: #f0e2d6;
-  --line-strong: #9c8d80;
-  --lavender: #5a3fd1;
-  --lavender-soft: #efeaff;
-  --iris: #5a3fd1;
-  --accent-fill: #5a3fd1;
-  --accent-ink: #ffffff;
-  --brand-sans: "Inter Variable", system-ui, sans-serif;
-  --brand-display: "Inter Variable", system-ui, sans-serif;
+  --ink-quiet: #3d3d3d;
+  --ink-faint: #5e5e5e;
+  --line: #e4e4e4;
+  --line-strong: #8f8f8f;
+  /* True neutral greys with one golden yellow accent. Buttons carry dark text;
+     links and active states use the deeper gold so they stay readable. */
+  --lavender: #7a5a00;
+  --lavender-soft: #fdf4dc;
+  --iris: #7a5a00;
+  --accent-fill: #f4c95d;
+  --accent-ink: #16181d;
+  /* The phone's own typeface, like a native app. */
+  --brand-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --brand-display: var(--brand-sans);
+  /* Tighter corners: cards and buttons read as made, not generated. */
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.625rem;
   color: var(--ink);
   font-family: var(--brand-sans);
 }
-.overlap-app .font-display { font-weight: 700; letter-spacing: -0.015em; }
+.overlap-app .font-display { font-weight: 700; letter-spacing: -0.01em; }
 .overlap-app .font-display.font-light { font-weight: 700; }
+/* Buttons, chips and tabs get small square-ish corners. Dots, avatars and
+   round icon buttons (sized with size-*) stay round. */
+.overlap-app .rounded-full:not([class*="size-"]):not(.halo) { border-radius: 0.375rem; }
 
-/* The community's cream page reaches the edges, including on scroll and overscroll. */
+/* The community's page colour reaches the edges, including on scroll and overscroll. */
 html:has(.overlap-app),
 html:has(.overlap-app) body {
-  background: #fffaf5;
+  background: #f6f6f6;
 }

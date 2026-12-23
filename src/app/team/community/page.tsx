@@ -186,7 +186,7 @@ async function Moderation() {
         </ul>
       </section>
 
-      <section aria-labelledby="questions-heading" className="flex flex-col gap-4">
+      {COMMUNITY.dailyQuestions && <section aria-labelledby="questions-heading" className="flex flex-col gap-4">
         <h2 id="questions-heading" className="text-xl font-medium">Daily questions</h2>
         {ups.length === 0 ? (
           <p className="text-ink-quiet">Nothing scheduled. Members see the last question until a new one goes up.</p>
@@ -226,7 +226,7 @@ async function Moderation() {
             ))}
           </ul>
         )}
-      </section>
+      </section>}
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-medium">{COMMUNITY.spaces[0].toUpperCase() + COMMUNITY.spaces.slice(1)}</h2>

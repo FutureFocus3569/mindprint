@@ -1,29 +1,29 @@
 /**
  * The community's name and wording, in one place so it can be renamed in minutes.
- * Courtney chose "The Overlap" on 21 Dec 2026.
+ * The name: Wevven ("we" + "woven", rhymes with seven), chosen 24 Dec 2026. Change it here only:
+ * trade mark and handle checks were still running when it was chosen.
  */
 export const COMMUNITY = {
-  name: "The Overlap",
-  tab: "The Overlap",
-  tagline: "Where your experiences overlap with other people’s.",
+  name: "Wevven",
+  tab: "Wevven",
+  tagline: "Support from parents who’ve been there.",
   space: "space",
   spaces: "spaces",
   home: "/member/community",
+  /** Daily questions are switched off (23 Dec 2026). The data and pages stay, so this can be turned back on. */
+  dailyQuestions: false,
+  /** Mindprint trait flair and Mindprint artwork pictures. Off while the community is for parents. */
+  mindprintBits: false,
 };
 
-/** Each space gets its own soft colour, so they're easy to tell apart. Ink passes 4.5:1 on its tint. */
-const TINTS = [
-  { bg: "#ffe6d5", ink: "#8a3a17" },
-  { bg: "#d9f2e6", ink: "#1f6b4a" },
-  { bg: "#e9e3ff", ink: "#4b33b8" },
-  { bg: "#dcecfb", ink: "#1f4f86" },
-  { bg: "#fff1c2", ink: "#6e5200" },
-  { bg: "#fde2ec", ink: "#8f2350" },
-];
+/**
+ * Spaces share one neutral look (23 Dec 2026: Courtney asked for fewer colours).
+ * Kept as a function so per-space colours could come back in one place.
+ */
+const NEUTRAL = { bg: "#ffffff", ink: "#16181d" };
 export function spaceTint(slug: string) {
-  let h = 0;
-  for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return TINTS[h % TINTS.length];
+  void slug;
+  return NEUTRAL;
 }
 
 export const WISHES = [
@@ -52,14 +52,20 @@ export const REPORT_REASONS = [
 
 export const GUIDELINES = [
   { t: "Share your own experience.", d: "Talk about what happens for you. Other people’s stories are theirs to tell." },
-  { t: "Kindness first.", d: "Laugh with people, never at them. No mocking, slurs or pile-ons." },
+  { t: "Kindness first.", d: "Every family does it differently. No judging, mocking, slurs or pile-ons." },
   { t: "Respect how they asked to be answered.", d: "If someone asks you to just listen, send care instead of advice." },
-  { t: "No diagnosing each other.", d: "Nobody here tells anyone what they are. You can share what helped you." },
-  { t: "Keep private things private.", d: "No real names, addresses, workplaces or photos of other people. Never share anything that identifies a child." },
+  { t: "No diagnosing.", d: "Nobody here diagnoses anyone, child or adult. You can share what helped you." },
+  { t: "Keep kids private.", d: "No children’s full names, photos, schools or locations, yours or anyone else’s. No real names, addresses or workplaces of other adults either." },
   { t: "Adults only.", d: "Everyone here is 18 or over. Nothing sexual, and no moving people to other apps." },
-  { t: "No selling or medical claims.", d: "No ads, cures, supplements or treatment advice." },
+  { t: "Experience, not medical advice.", d: "Share what worked for your family, but don’t tell anyone to start or stop a treatment. No ads, cures or supplements. If you’re worried about a child’s health, talk to a doctor or nurse." },
   { t: "If you’re in danger, get real help.", d: "This is a peer community, not a crisis service. Free, confidential helplines are listed at findahelpline.com." },
 ];
+
+/** Shown on every space and post: this is peer support, and where to go when it's urgent. Works in any country. */
+export const HEALTH_NOTE = {
+  short: "Parents sharing experience, not medical advice.",
+  urgent: "If your child seems very unwell or you’re worried, contact your doctor or local health line. In an emergency, call your local emergency number.",
+};
 
 /** Shown before posting when the words sound like someone may be at risk. The team is also told. */
 export const CARE_PATTERN =
@@ -81,13 +87,13 @@ export const tagLabel = (t: string | null) => TAGS.find((x) => x.value === t)?.l
  * "given" badges are awarded by the team by hand.
  */
 export const BADGES: Record<string, { name: string; about: string; given?: boolean; hue: string }> = {
-  founding: { name: "Founding member", about: "Joined while The Overlap was brand new.", hue: "#8c7cff" },
+  founding: { name: "Founding member", about: "Joined in the very early days.", hue: "#8c7cff" },
   "first-post": { name: "First post", about: "Shared something for the first time.", hue: "#7cf5d2" },
   "space-starter": { name: "Space starter", about: "Started a space for others.", hue: "#ffc46b" },
   "good-listener": { name: "Good listener", about: "Sent care to 10 people.", hue: "#ff8fb1" },
   "helped-someone": { name: "Helped someone", about: "A reply of theirs helped someone.", hue: "#7cc8ff" },
   helper: { name: "Helper", about: "Ten replies that helped someone.", hue: "#5be0a0" },
-  "one-year": { name: "One year here", about: "Part of The Overlap for a year.", given: true, hue: "#c9b8ff" },
+  "one-year": { name: "One year here", about: "A member for a year.", given: true, hue: "#c9b8ff" },
   kindness: { name: "Kindness award", about: "Recognised by the team for kindness.", given: true, hue: "#ff9f7a" },
   host: { name: "Host", about: "Helps look after a space.", given: true, hue: "#ffe27a" },
 };

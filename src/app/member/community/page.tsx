@@ -1,113 +1,162 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityShell } from "@/components/community/Shell";
-import { PostListItem } from "@/components/community/Parts";
-import { allSpaces, dailyQuestions, feed, questionResults, type Sort } from "@/lib/community/data";
-import { QuestionCard, QuestionRow } from "@/components/community/Question";
-import { COMMUNITY, TAGS } from "@/lib/community/config";
+import { JoinButton, PostListItem } from "@/components/community/Parts";
+import { CreatePostBar } from "@/components/community/Forms";
+import { allSpaces, dailyQuestions, feed, questionResults, spaceStats, type Sort } from "@/lib/community/data";
+import { QuestionCard } from "@/components/community/Question";
+import { COMMUNITY, TAGS, spaceTint } from "@/lib/community/config";
 import { InstallApp } from "@/components/community/InstallApp";
 
 export const metadata: Metadata = { title: COMMUNITY.name };
 
+const H = COMMUNITY.home;
+const SORTS: { value: Sort; label: string }[] = [
+  { value: "hot", label: "Hot" },
+  { value: "new", label: "New" },
+  { value: "top", label: "Top this week" },
+];
+
+/**
+ * The community's front page, like Reddit's: create a post, then one feed of posts
+ * (your spaces, or every space) sorted Hot, New or Top, and the side shows the
+ * busiest spaces to join.
+ */
 export default function CommunityHome({ searchParams }: PageProps<"/member/community">) {
   return (
     <CommunityShell>
       {async (me, db) => {
         const sp = await searchParams;
-        const sort: Sort = sp.sort === "active" ? "active" : "new";
-        const view = sp.view === "all" ? "all" : "mine";
+        const sort: Sort = SORTS.find((s) => s.value === sp.sort)?.value ?? "hot";
         const tag = TAGS.find((t) => t.value === sp.tag)?.value;
-        const [spaces, questions] = await Promise.all([allSpaces(db, me.id), dailyQuestions(db)]);
-        const joined = spaces.filter((s) => s.joined);
+        const [spaces, questions, stats] = await Promise.all([allSpaces(db, me.id), COMMUNITY.dailyQuestions ? dailyQuestions(db, 1) : Promise.resolve([]), spaceStats(db)]);
+        const open = spaces.filter((s) => s.status === "open");
+        const joined = open.filter((s) => s.joined);
+        // New members see everything until they join a space.
+        const view = sp.view === "all" || (sp.view !== "mine" && joined.length === 0) ? "all" : "mine";
+        const today = questions[0];
         const [posts, results] = await Promise.all([
           feed(db, { sort, tag, spaceIds: view === "mine" ? joined.map((s) => s.id) : undefined }),
-          questions[0] && questions[0].my_choice !== null ? questionResults(db, questions[0].id) : Promise.resolve(null),
+          today && today.my_choice !== null ? questionResults(db, today.id) : Promise.resolve(null),
         ]);
-        const today = questions[0];
         const nzDay = (iso: string) => new Date(iso).toLocaleDateString("en-NZ", { timeZone: "Pacific/Auckland" });
         const isToday = today && nzDay(today.created_at) === nzDay(new Date().toISOString());
+        // The daily question already sits at the top, so it isn't repeated in the feed.
+        const list = today ? posts.filter((p) => p.id !== today.post_id) : posts;
+        const popular = [...open]
+          .sort((a, b) => (stats.get(b.id)?.week ?? 0) - (stats.get(a.id)?.week ?? 0) || (stats.get(b.id)?.members ?? 0) - (stats.get(a.id)?.members ?? 0))
+          .slice(0, 5);
+
+        const href = (o: { sort?: Sort; view?: string; tag?: string | null }) => {
+          const q = new URLSearchParams();
+          q.set("view", o.view ?? view);
+          q.set("sort", o.sort ?? sort);
+          const t = o.tag === undefined ? tag : o.tag;
+          if (t) q.set("tag", t);
+          return `${H}?${q}`;
+        };
         const tab = (on: boolean) =>
-          `inline-flex min-h-11 items-center rounded-full px-4 text-sm no-underline ${on ? "bg-lavender-soft font-medium text-ink" : "text-ink-quiet"}`;
-        const href = (s: string, v: string, t: string | undefined = tag) => `${COMMUNITY.home}?view=${v}&sort=${s}${t ? `&tag=${t}` : ""}`;
-        const chip = (on: boolean) => `inline-flex min-h-9 items-center rounded-full border px-3 text-sm no-underline ${on ? "border-lavender bg-lavender-soft font-medium text-ink" : "border-line text-ink-quiet"}`;
+          `inline-flex min-h-11 items-center border-b-2 text-[15px] no-underline ${on ? "border-ink font-bold text-ink" : "border-transparent text-ink-quiet hover:text-ink"}`;
+        const chip = (on: boolean) =>
+          `inline-flex min-h-9 shrink-0 items-center rounded-full border px-3 text-sm no-underline ${on ? "border-lavender bg-lavender-soft font-medium text-ink" : "border-line bg-white text-ink-quiet"}`;
+        const members = (n: number) => `${n} ${n === 1 ? "member" : "members"}`;
+
         return (
           <div className="flex flex-col gap-8 py-6 lg:flex-row lg:gap-10">
-            <div className="flex min-w-0 flex-1 flex-col gap-8">
-            <h1 className="sr-only">Today in {COMMUNITY.name}</h1>
-            {today ? (
-              <QuestionCard q={today} results={results} label={isToday ? "Today’s question" : "Latest question"} />
-            ) : (
-              <p className="rounded-3xl bg-lavender-soft p-6">The first daily question is on its way. Have a good one? <Link href={`${COMMUNITY.home}/suggest`}>Suggest it</Link>.</p>
-            )}
-            {questions.length > 1 && (
-              <section aria-labelledby="earlier-heading" className="flex flex-col gap-3">
-                <h2 id="earlier-heading" className="font-semibold">Earlier questions</h2>
-                <ul className="grid gap-2 sm:grid-cols-2">
-                  {questions.slice(1, 7).map((q) => <li key={q.id}><QuestionRow q={q} /></li>)}
-                </ul>
-              </section>
-            )}
-            <Link href={`${COMMUNITY.home}/suggest`} className="flex min-h-12 items-center justify-center rounded-2xl border border-dashed border-line-strong font-semibold text-iris no-underline">
-              Suggest tomorrow’s question
-            </Link>
-            <section aria-labelledby="feed-heading" className="flex min-w-0 flex-col gap-4">
-              <h2 id="feed-heading" className="text-xl font-bold tracking-tight">From your {COMMUNITY.spaces}</h2>
+            <div className="flex min-w-0 flex-1 flex-col gap-4">
+              <h1 className="sr-only">Home</h1>
+              <CreatePostBar spaces={open.map((s) => ({ slug: s.slug, name: s.name }))} home={H} />
 
-              <nav aria-label="Which posts" className="flex flex-wrap items-center justify-between gap-2">
-                <span className="flex gap-1">
-                  <Link href={href(sort, "mine")} aria-current={view === "mine" ? "page" : undefined} className={tab(view === "mine")}>My {COMMUNITY.spaces}</Link>
-                  <Link href={href(sort, "all")} aria-current={view === "all" ? "page" : undefined} className={tab(view === "all")}>Everything</Link>
+              <nav aria-label="Which posts and in what order" className="flex flex-wrap items-center justify-between gap-2">
+                <span className="flex gap-4">
+                  <Link href={href({ view: "mine" })} aria-current={view === "mine" ? "page" : undefined} className={tab(view === "mine")}>Your spaces</Link>
+                  <Link href={href({ view: "all" })} aria-current={view === "all" ? "page" : undefined} className={tab(view === "all")}>Everything</Link>
                 </span>
                 <span className="flex gap-1">
-                  <Link href={href("new", view)} aria-current={sort === "new" ? "true" : undefined} className={tab(sort === "new")}>Newest</Link>
-                  <Link href={href("active", view)} aria-current={sort === "active" ? "true" : undefined} className={tab(sort === "active")}>Latest replies</Link>
+                  {SORTS.map((s) => (
+                    <Link key={s.value} href={href({ sort: s.value })} aria-current={sort === s.value ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm no-underline ${sort === s.value ? "font-semibold text-iris underline decoration-2 underline-offset-8" : "text-ink-quiet"}`}>
+                      {s.label}
+                    </Link>
+                  ))}
                 </span>
               </nav>
-              <nav aria-label="Filter by tag" className="-mt-1 flex flex-wrap gap-1.5">
-                <Link href={href(sort, view, "")} aria-current={!tag ? "true" : undefined} className={chip(!tag)}>All</Link>
+              <nav aria-label="Filter by tag" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+                <Link href={href({ tag: null })} aria-current={!tag ? "true" : undefined} className={chip(!tag)}>All</Link>
                 {TAGS.map((t) => (
-                  <Link key={t.value} href={href(sort, view, t.value)} aria-current={tag === t.value ? "true" : undefined} className={chip(tag === t.value)}>{t.label}</Link>
+                  <Link key={t.value} href={href({ tag: t.value })} aria-current={tag === t.value ? "true" : undefined} className={chip(tag === t.value)}>{t.label}</Link>
                 ))}
               </nav>
 
-              {posts.length === 0 ? (
+              {today && !tag && (
+                <QuestionCard q={today} results={results} compact label={isToday ? "Pinned · Today’s question" : "Pinned · Latest question"} />
+              )}
+
+              {list.length === 0 ? (
                 <div className="flex flex-col items-start gap-3 rounded-3xl border border-line bg-surface p-6">
-                  <p className="text-lg">{tag ? "No posts with that tag yet." : joined.length === 0 ? `Join a ${COMMUNITY.space} or two and their posts will show up here.` : "It’s quiet here so far. Be the first to share something."}</p>
-                  <Link href={`${COMMUNITY.home}/spaces`} className="inline-flex min-h-11 items-center rounded-full bg-accent-fill px-5 font-medium text-accent-ink no-underline">
+                  <p className="text-lg">
+                    {tag
+                      ? "No posts with that tag yet."
+                      : sort === "top"
+                        ? "Nothing yet this week. Try New."
+                        : view === "mine" && joined.length === 0
+                          ? `Join a ${COMMUNITY.space} or two and their posts will show up here.`
+                          : "No posts yet."}
+                  </p>
+                  <Link href={`${H}/spaces`} className="inline-flex min-h-11 items-center rounded-full bg-accent-fill px-5 font-medium text-accent-ink no-underline">
                     Browse {COMMUNITY.spaces}
                   </Link>
                 </div>
               ) : (
-                <ul className="flex flex-col gap-4">
-                  {posts.map((p) => (
+                <ul className="flex flex-col gap-2">
+                  {list.map((p) => (
                     <li key={p.id}><PostListItem p={p} showSpace /></li>
                   ))}
                 </ul>
               )}
-              {posts.length >= 30 && <p className="text-center text-sm text-ink-faint">That’s the latest 30. Open a {COMMUNITY.space} to see more.</p>}
-            </section>
+              {posts.length >= 30 && <p className="text-center text-sm text-ink-faint">That’s the top 30. Open a {COMMUNITY.space} to see more.</p>}
             </div>
 
             <aside className="flex flex-col gap-5 lg:w-[300px] lg:shrink-0">
-              <section aria-labelledby="mine-heading" className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-5">
-                <h2 id="mine-heading" className="font-medium">Your {COMMUNITY.spaces}</h2>
-                {joined.length === 0 ? (
-                  <p className="text-sm text-ink-quiet">You haven’t joined any yet.</p>
-                ) : (
-                  <ul className="flex flex-col">
-                    {joined.map((s) => (
-                      <li key={s.id}><Link href={`${COMMUNITY.home}/s/${s.slug}`} className="flex min-h-11 items-center text-ink no-underline hover:underline">{s.name}</Link></li>
-                    ))}
-                  </ul>
-                )}
+              <section aria-labelledby="popular-heading" className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-5">
+                <h2 id="popular-heading" className="font-semibold">Popular {COMMUNITY.spaces}</h2>
+                <ol className="flex flex-col gap-3">
+                  {popular.map((s, i) => {
+                    const st = stats.get(s.id);
+                    const tint = spaceTint(s.slug);
+                    return (
+                      <li key={s.id} className="flex items-center gap-3">
+                        <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full border border-line text-sm font-bold" style={{ background: tint.bg, color: tint.ink }}>{i + 1}</span>
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <Link href={`${H}/s/${s.slug}`} className="truncate font-medium text-ink no-underline hover:underline">{s.name}</Link>
+                          <span className="text-xs text-ink-faint">{members(st?.members ?? 0)}{st?.week ? ` · ${st.week} ${st.week === 1 ? "post" : "posts"} this week` : ""}</span>
+                        </span>
+                        {!s.joined && <JoinButton spaceId={s.id} joined={false} />}
+                      </li>
+                    );
+                  })}
+                </ol>
                 <div className="flex flex-wrap gap-2">
-                  <Link href={`${COMMUNITY.home}/spaces`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm text-ink no-underline">Browse all</Link>
-                  <Link href={`${COMMUNITY.home}/new-space`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm text-ink no-underline">Start a {COMMUNITY.space}</Link>
+                  <Link href={`${H}/spaces`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm text-ink no-underline">See all</Link>
+                  <Link href={`${H}/new-space`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm text-ink no-underline">Start a {COMMUNITY.space}</Link>
                 </div>
               </section>
-              <p className="text-sm text-ink-faint">
-                Posting as <Link href={`${COMMUNITY.home}/u/${me.handle}`} className="font-medium">{me.handle}</Link> · <Link href={`${COMMUNITY.home}/saved`}>Saved</Link> · <Link href={`${COMMUNITY.home}/settings`}>Profile, blocks and guidelines</Link>
-              </p>
+
+              {joined.length > 0 && (
+                <section aria-labelledby="mine-heading" className="flex flex-col gap-1 rounded-3xl border border-line bg-surface p-5">
+                  <h2 id="mine-heading" className="mb-1 font-semibold">Your {COMMUNITY.spaces}</h2>
+                  <ul className="flex flex-col">
+                    {joined.map((s) => (
+                      <li key={s.id}><Link href={`${H}/s/${s.slug}`} className="flex min-h-11 items-center text-ink no-underline hover:underline">{s.name}</Link></li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {COMMUNITY.dailyQuestions && (
+                <Link href={`${H}/suggest`} className="text-sm font-semibold text-iris">
+                  Suggest a daily question
+                </Link>
+              )}
               <InstallApp />
               <p className="text-sm text-ink-faint">
                 In a crisis? This is a peer community. Free, confidential helplines: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommunityShell } from "@/components/community/Shell";
-import { JoinButton, PostListItem } from "@/components/community/Parts";
+import { HealthNote, JoinButton, PostListItem } from "@/components/community/Parts";
 import { ModeratorForm, PostComposer } from "@/components/community/Forms";
 import { feed, spaceBySlug, type Sort } from "@/lib/community/data";
 import { COMMUNITY, spaceTint } from "@/lib/community/config";
@@ -32,7 +32,7 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
         const tab = (on: boolean) => `inline-flex min-h-11 items-center rounded-full px-4 text-sm no-underline ${on ? "bg-lavender-soft font-medium text-ink" : "text-ink-quiet"}`;
         return (
           <div className="flex max-w-[760px] flex-col gap-5 py-6 md:py-10">
-            <div className="flex flex-col gap-2 rounded-3xl p-5 md:p-6" style={{ background: spaceTint(space.slug).bg }}>
+            <div className="flex flex-col gap-2 rounded-3xl border border-line p-5 md:p-6" style={{ background: spaceTint(space.slug).bg }}>
               <span className="flex justify-between gap-3 text-sm text-ink-quiet">
                 <Link href={`${COMMUNITY.home}/spaces`} className="text-ink-quiet">‹ All {COMMUNITY.spaces}</Link>
                 <span>{space.hosted_by_team ? "Hosted by the team" : "Started by a member"}</span>
@@ -55,13 +55,14 @@ export default function SpacePage({ params, searchParams }: PageProps<"/member/c
                 </details>
               )}
             </div>
-            {space.status === "open" && <PostComposer spaceId={space.id} spaceName={space.name} />}
+            <HealthNote />
+            {space.status === "open" && <div id="write" className="scroll-mt-24"><PostComposer spaceId={space.id} spaceName={space.name} startOpen={sp.compose === "1"} /></div>}
             <nav aria-label="Order" className="flex gap-1">
               <Link href={`?sort=new`} aria-current={sort === "new" ? "true" : undefined} className={tab(sort === "new")}>Newest</Link>
               <Link href={`?sort=active`} aria-current={sort === "active" ? "true" : undefined} className={tab(sort === "active")}>Latest replies</Link>
             </nav>
             {posts.length === 0 ? (
-              <p className="rounded-3xl border border-line bg-surface p-6 text-ink-quiet">Nothing here yet. Your post could be the one that makes someone feel less alone.</p>
+              <p className="rounded-3xl border border-line bg-surface p-6 text-ink-quiet">No posts yet.</p>
             ) : (
               <ul className="flex flex-col gap-4">
                 {posts.map((p) => <li key={p.id}><PostListItem p={p} showSpace={false} /></li>)}

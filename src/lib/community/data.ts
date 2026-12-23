@@ -100,7 +100,13 @@ export async function allSpaces(db: DB, userId: string) {
   return ((spaces.data ?? []) as Space[]).map((s) => ({ ...s, joined: joined.has(s.id) }));
 }
 
-export type Sort = "new" | "active";
+/** Members and posts this week, per open space. Counts only. */
+export async function spaceStats(db: DB) {
+  const { data } = await db.rpc("space_stats");
+  return new Map(((data ?? []) as { space_id: string; members: number; posts_this_week: number }[]).map((r) => [r.space_id, { members: Number(r.members), week: Number(r.posts_this_week) }]));
+}
+
+export type Sort = "new" | "active" | "hot" | "top";
 
 const POST_COLUMNS =
   "id, space_id, author_id, author, author_print, author_flair, title, body, wish, content_note, status, tag, pinned, created_at, edited_at, last_activity_at, space_slug, space_name, space_host, reply_count, same_count, care_count, i_said_same, i_sent_care, i_saved";
@@ -109,6 +115,12 @@ export async function feed(
   db: DB,
   opts: { spaceIds?: string[]; sort: Sort; limit?: number; before?: string; pinnedFirst?: boolean; tag?: string; search?: string; authorId?: string; ids?: string[] },
 ) {
+  if (opts.sort === "hot" || opts.sort === "top") {
+    const { data } = await db
+      .rpc("ranked_posts", { p_sort: opts.sort, p_space_ids: opts.spaceIds ?? null, p_tag: opts.tag ?? null, p_limit: opts.limit ?? 30 })
+      .select(POST_COLUMNS);
+    return (data ?? []) as unknown as PostCard[];
+  }
   const column = opts.sort === "active" ? "last_activity_at" : "created_at";
   let q = db.from("post_feed").select(POST_COLUMNS).neq("status", "deleted");
   if (opts.pinnedFirst) q = q.order("pinned", { ascending: false });

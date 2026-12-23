@@ -2,6 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { useRouter } from "next/navigation";
 import {
   createPost,
   createReply,
@@ -20,7 +21,7 @@ import {
   updateProfile,
   type FormState,
 } from "@/app/actions/community";
-import { CARE_PATTERN, CONTENT_NOTES, GUIDELINES, REPORT_REASONS, TAGS, WISHES } from "@/lib/community/config";
+import { CARE_PATTERN, COMMUNITY, CONTENT_NOTES, GUIDELINES, REPORT_REASONS, TAGS, WISHES } from "@/lib/community/config";
 import { CHARACTERISTICS } from "@/lib/characteristics";
 
 const input = "w-full rounded-2xl border border-line-strong bg-transparent p-3 text-ink";
@@ -298,6 +299,7 @@ export function ProfileForm({ bio, flair, usesPrint, hasPrint, chat }: { bio: st
         <label htmlFor={`${id}-b`} className="font-medium">A line about you <span className="font-normal text-ink-faint">(optional)</span></label>
         <input id={`${id}-b`} name="bio" maxLength={200} defaultValue={bio} placeholder="Birds, maps and old radios." className={input} />
       </div>
+      {COMMUNITY.mindprintBits && (<>
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 font-medium">Flair: up to three traits beside your name <span className="font-normal text-ink-faint">({picked.length} of 3)</span></legend>
         <p className="text-sm text-ink-faint">Only choose what you’re happy for other members to see.</p>
@@ -317,6 +319,7 @@ export function ProfileForm({ bio, flair, usesPrint, hasPrint, chat }: { bio: st
         <input type="checkbox" name="print" value="yes" defaultChecked={usesPrint} disabled={!hasPrint} className="size-5 accent-[var(--lavender)]" />
         <span>Use my Mindprint artwork as my picture {!hasPrint && <span className="text-ink-faint">(save your Mindprint to your account first)</span>}</span>
       </label>
+      </>)}
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 font-medium">Chat requests</legend>
         <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="radio" name="chat" value="members" defaultChecked={chat !== "nobody"} className="accent-[var(--lavender)]" />Members can send me a request</label>
@@ -336,7 +339,7 @@ export function ChatRequestForm({ handle }: { handle: string }) {
       <input type="hidden" name="handle" value={handle} />
       <label htmlFor={`${id}-h`} className="font-medium">Say hello to {handle}</label>
       <p className="text-sm text-ink-faint">They’ll see only this message until they accept. If they decline, you can’t send another.</p>
-      <textarea id={`${id}-h`} name="hello" required minLength={2} maxLength={300} rows={3} className={input} placeholder="Hi! Your post about the supermarket lights was so me." />
+      <textarea id={`${id}-h`} name="hello" required minLength={2} maxLength={300} rows={3} className={input} placeholder="Hi, I saw your post about…" />
       <Message state={state} />
       <Submit busy={pending}>Send chat request</Submit>
     </form>
@@ -525,6 +528,41 @@ export function ScheduleQuestionForm({ spaces, preset, nextDay }: { spaces: { id
       </div>
       <Message state={state} />
       <Submit busy={pending}>Schedule</Submit>
+    </form>
+  );
+}
+
+/** Reddit's "Create post" bar: pick where it goes, then write it there. */
+export function CreatePostBar({ spaces, home }: { spaces: { slug: string; name: string }[]; home: string }) {
+  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const id = useId();
+  if (!open)
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="flex min-h-13 w-full items-center gap-3 rounded-full border border-line-strong bg-white px-5 text-left text-ink-quiet hover:border-[var(--lavender)]">
+        <span aria-hidden="true" className="text-xl leading-none text-iris">+</span> Create a post
+      </button>
+    );
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const slug = new FormData(e.currentTarget).get("space");
+        if (slug) router.push(`${home}/s/${slug}?compose=1#write`);
+      }}
+      className="flex flex-col gap-3 rounded-3xl border border-line-strong bg-white p-4 sm:flex-row sm:items-end"
+    >
+      <div className="flex flex-1 flex-col gap-1.5">
+        <label htmlFor={`${id}-s`} className="text-sm font-medium">Which space is it for?</label>
+        <select id={`${id}-s`} name="space" required defaultValue="" autoFocus className={`${input} min-h-11`}>
+          <option value="" disabled>Choose a space</option>
+          {spaces.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
+        </select>
+      </div>
+      <div className="flex gap-2">
+        <button type="submit" className={`${primary} px-5`}>Write it</button>
+        <button type="button" onClick={() => setOpen(false)} className={quiet}>Cancel</button>
+      </div>
     </form>
   );
 }
