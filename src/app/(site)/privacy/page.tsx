@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ParentPrivacy } from "@/components/parent/ParentSite";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Your privacy" };
 
@@ -12,6 +14,7 @@ const POINTS = [
 ];
 
 export default function PrivacyPage() {
+  if (!SITE.mindprint) return <ParentPrivacy />;
   return (
     <main className="mx-auto flex max-w-[860px] flex-col gap-8 px-6 pb-24 pt-4 sm:px-8">
       <h1 className="font-display text-5xl font-light sm:text-6xl">Your privacy</h1>

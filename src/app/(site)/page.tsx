@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ParentLanding } from "@/components/parent/ParentSite";
+import { SITE } from "@/lib/site";
 import Image from "next/image";
 import { EvidenceTag } from "@/components/EvidenceTag";
 import { CHARACTERISTICS, HOMEPAGE_QUESTIONS } from "@/lib/characteristics";
@@ -19,6 +21,7 @@ const STEPS = [
 ];
 
 export default function Home() {
+  if (!SITE.mindprint) return <ParentLanding />;
   return (
     <main>
       <section className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-12 px-6 pb-24 pt-10 sm:px-8 sm:pt-14">

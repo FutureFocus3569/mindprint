@@ -49,7 +49,7 @@ function firstFreeDay(times: string[]) {
 
 async function Moderation() {
   const team = await teamMember();
-  if (!team) return <p className="py-16 text-center text-ink-quiet">This page is for the Mindprint team. <Link href="/signin">Sign in</Link></p>;
+  if (!team) return <p className="py-16 text-center text-ink-quiet">This page is for the team. <Link href="/signin">Sign in</Link></p>;
   const db = team.supabase;
   const [settings, reports, spaces, log] = await Promise.all([
     db.from("community_settings").select("open").maybeSingle(),

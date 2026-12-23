@@ -48,14 +48,14 @@ export function Gate({ v }: { v: Exclude<Viewer, { state: "member" | "needs-hand
       <div className={box}>
         <h1 className="font-display text-3xl font-light">Your community access is paused</h1>
         <p className="text-ink-quiet">The team has paused your posting and reading in {COMMUNITY.name}.{v.reason ? ` Reason: ${v.reason}` : ""}</p>
-        <p className="text-ink-quiet">Your Mindprint and everything else in your account still work as normal.</p>
+        <p className="text-ink-quiet">If you think this is a mistake, please contact the team.</p>
       </div>
     );
   return (
     <div className={box}>
       <h1 className="font-display text-4xl font-light">{COMMUNITY.name} opens soon</h1>
       <p className="text-ink-quiet">{COMMUNITY.tagline} We’re getting moderation ready so it’s safe from day one. Founding members will hear first.</p>
-      <Link href="/member/wavelengths" className={btn}>See what it will look like</Link>
+      {COMMUNITY.mindprintBits && <Link href="/member/wavelengths" className={btn}>See what it will look like</Link>}
     </div>
   );
 }
