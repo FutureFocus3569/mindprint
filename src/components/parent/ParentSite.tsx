@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { GUIDELINES, HEALTH_NOTE, STARTER_SPACES, spaceTint } from "@/lib/community/config";
+import { GUIDELINES, HEALTH_NOTE, MEMBERS_ONLY_STARTERS, STARTER_SPACES, spaceTint } from "@/lib/community/config";
 
 const button = "inline-flex min-h-12 items-center justify-center rounded-md px-6 font-semibold no-underline";
 
@@ -49,14 +49,19 @@ export function ParentLanding() {
           {STARTER_SPACES.map((s) => {
             const tint = spaceTint(s.slug);
             return (
-              <li key={s.slug} className="flex flex-col gap-1.5 rounded-lg border border-line p-4" style={{ background: tint.bg }}>
-                <span className="font-bold" style={{ color: tint.ink }}>{s.name}</span>
+              <li key={s.slug} className="relative flex flex-col gap-1.5 rounded-lg border border-line p-4 hover:border-line-strong" style={{ background: tint.bg }}>
+                {MEMBERS_ONLY_STARTERS.includes(s.slug) ? (
+                  <span className="font-bold" style={{ color: tint.ink }}>{s.name}</span>
+                ) : (
+                  <Link href={`/s/${s.slug}`} className="font-bold no-underline after:absolute after:inset-0 hover:underline" style={{ color: tint.ink }}>{s.name}</Link>
+                )}
                 <span className="text-sm text-ink-quiet">{s.about}</span>
+                {MEMBERS_ONLY_STARTERS.includes(s.slug) && <span className="text-xs text-ink-faint">Members only</span>}
               </li>
             );
           })}
         </ul>
-        <p className="text-ink-quiet">Can’t see yours? Members can start their own community and choose who helps run it.</p>
+        <p className="text-ink-quiet">Can’t see yours? Members can start their own community and choose who helps run it. <Link href="/s">Read the open communities</Link></p>
       </section>
 
       <section aria-labelledby="how-heading" className="flex flex-col gap-5">
@@ -97,6 +102,7 @@ export function ParentLanding() {
 
 const PRIVACY = [
   ["Only your username is shown", "Other members see the username you pick. Never your real name, email address or phone number."],
+  ["Who can read your posts", "Posts and replies in public spaces can be read by anyone, including search engines like Google, without an account. Members-only spaces, posts with a content note, profiles, chats and who reacted are only ever seen by signed-in members. Every space, and the box you write in, tells you which it is."],
   ["Kids stay private", "Our rules don’t allow children’s full names, photos, schools or locations, and moderators remove them."],
   ["No selling, no advertising", "We will never sell your information or use it for advertising."],
   ["Delete any time", "You can delete your account from Settings. Your posts and replies go with it."],

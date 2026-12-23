@@ -54,6 +54,7 @@ export const GUIDELINES = [
   { t: "Kindness first.", d: "Every family does it differently. No judging, mocking, slurs or pile-ons." },
   { t: "Respect how they asked to be answered.", d: "If someone asks you to just listen, send care instead of advice." },
   { t: "No diagnosing.", d: "Nobody here diagnoses anyone, child or adult. You can share what helped you." },
+  { t: "Some spaces are public.", d: "Anyone can read posts in a public space, even without an account. Each space and the box you write in say whether it’s public. Posts with a content note stay members-only." },
   { t: "Keep kids private.", d: "No children’s full names, photos, schools or locations, yours or anyone else’s. No real names, addresses or workplaces of other adults either." },
   { t: "Adults only.", d: "Everyone here is 18 or over. Nothing sexual, and no moving people to other apps." },
   { t: "Experience, not medical advice.", d: "Share what worked for your family, but don’t tell anyone to start or stop a treatment. No ads, cures or supplements. If you’re worried about a child’s health, talk to a doctor or nurse." },
@@ -61,6 +62,9 @@ export const GUIDELINES = [
 ];
 
 /** The communities we open with (also created in the database by migration 0400). Shown on the public home page. */
+/** Starter spaces that are members-only (more personal topics). Kept in step with migration 20261223000100. */
+export const MEMBERS_ONLY_STARTERS = ["neurodivergent-kids", "solo-and-co-parenting", "parents-wellbeing"];
+
 export const STARTER_SPACES = [
   { slug: "colic-and-unsettled-babies", name: "Colic and unsettled babies", about: "Long evenings of crying, what helped, and getting through it." },
   { slug: "baby-and-toddler-sleep", name: "Baby and toddler sleep", about: "Naps, night wakes, early mornings and every sleep approach." },

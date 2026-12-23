@@ -8,6 +8,11 @@ import { COMMUNITY } from "@/lib/community/config";
 export const SITE = {
   mindprint: false,
   name: COMMUNITY.name,
+  /** The public address, for the sitemap, share links and search engines. */
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   description: "An anonymous community where parents ask questions, share what’s working and find people going through the same stage.",
 };
 

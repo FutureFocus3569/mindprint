@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { PUBLIC_TAG } from "@/lib/community/public";
 import { redirect } from "next/navigation";
 import { serverSupabase } from "@/lib/supabase/session";
 import { COMMUNITY, CONTENT_NOTES, TAGS, WISHES } from "@/lib/community/config";
@@ -9,6 +10,9 @@ import { CHARACTERISTICS } from "@/lib/characteristics";
 export type FormState = { error?: string; ok?: string };
 
 const str = (f: FormData, k: string, max = 6000) => String(f.get(k) ?? "").trim().slice(0, max);
+
+/** Anything a visitor might see changed: drop the cached public pages straight away. */
+const publicChanged = () => updateTag(PUBLIC_TAG);
 
 async function db() {
   const supabase = await serverSupabase();
@@ -84,6 +88,7 @@ export async function createPost(_: FormState, form: FormData): Promise<FormStat
     const added = await supabase.rpc("add_poll", { p_post: data as string, p_options: poll });
     if (added.error) console.error("Poll not added", added.error.message);
   }
+  publicChanged();
   revalidatePath(COMMUNITY.home, "layout");
   redirect(`${COMMUNITY.home}/post/${data as string}`);
 }
@@ -100,6 +105,7 @@ export async function editPost(_: FormState, form: FormData): Promise<FormState>
   if (error) return { error: friendly(error.message) };
   const tag = str(form, "tag", 20);
   await (await db()).rpc("set_post_tag", { p_post: id, p_tag: TAGS.some((t) => t.value === tag) ? tag : "" });
+  publicChanged();
   revalidatePath(`${COMMUNITY.home}/post/${id}`);
   redirect(`${COMMUNITY.home}/post/${id}`);
 }
@@ -107,6 +113,7 @@ export async function editPost(_: FormState, form: FormData): Promise<FormState>
 export async function deletePost(form: FormData) {
   const id = str(form, "post", 40);
   must(await (await db()).rpc("delete_my_post", { p_post: id }));
+  publicChanged();
   revalidatePath(COMMUNITY.home, "layout");
   redirect(`${COMMUNITY.home}/post/${id}`);
 }
@@ -117,12 +124,14 @@ export async function createReply(_: FormState, form: FormData): Promise<FormSta
   if (!body) return { error: "Write something first." };
   const { error } = await (await db()).rpc("create_reply", { p_post: post, p_parent: str(form, "parent", 40) || null, p_body: body });
   if (error) return { error: friendly(error.message) };
+  publicChanged();
   revalidatePath(`${COMMUNITY.home}/post/${post}`);
   return { ok: "Sent." };
 }
 
 export async function deleteReply(form: FormData) {
   must(await (await db()).rpc("delete_my_reply", { p_reply: str(form, "reply", 40) }));
+  publicChanged();
   revalidatePath(`${COMMUNITY.home}/post/${str(form, "post", 40)}`);
 }
 
@@ -130,6 +139,7 @@ export async function toggleReaction(form: FormData) {
   const post = str(form, "post", 40) || null;
   const reply = str(form, "reply", 40) || null;
   must(await (await db()).rpc("toggle_reaction", { p_post: reply ? null : post, p_reply: reply, p_kind: str(form, "kind", 10) }));
+  publicChanged();
   revalidatePath(COMMUNITY.home, "layout");
 }
 
@@ -171,6 +181,7 @@ export async function modSetStatus(form: FormData) {
     p_status: str(form, "status", 10),
     p_note: str(form, "note", 500) || null,
   }));
+  publicChanged();
   revalidatePath("/team/community");
   revalidatePath(COMMUNITY.home, "layout");
 }
@@ -187,17 +198,20 @@ export async function modSuspend(form: FormData) {
     p_suspend: form.get("suspend") === "yes",
     p_reason: str(form, "reason", 500) || null,
   }));
+  publicChanged();
   revalidatePath("/team/community");
 }
 
 export async function modSetSpace(form: FormData) {
   must(await (await db()).rpc("mod_set_space", { p_space: str(form, "space", 40), p_status: str(form, "status", 10) }));
+  publicChanged();
   revalidatePath("/team/community");
   revalidatePath(COMMUNITY.home, "layout");
 }
 
 export async function modSetOpen(form: FormData) {
   must(await (await db()).rpc("mod_set_open", { p_open: form.get("open") === "yes" }));
+  publicChanged();
   revalidatePath("/team/community");
   revalidatePath(COMMUNITY.home, "layout");
 }
@@ -212,6 +226,7 @@ export async function updateProfile(_: FormState, form: FormData): Promise<FormS
     p_chat_requests: form.get("chat") === "nobody" ? "nobody" : "members",
   });
   if (error) return { error: friendly(error.message) };
+  publicChanged();
   revalidatePath(COMMUNITY.home, "layout");
   return { ok: "Saved." };
 }
@@ -223,6 +238,7 @@ export async function toggleSaved(form: FormData) {
 
 export async function toggleHelped(form: FormData) {
   must(await (await db()).rpc("toggle_helped", { p_reply: str(form, "reply", 40) }));
+  publicChanged();
   revalidatePath(`${COMMUNITY.home}/post/${str(form, "post", 40)}`);
 }
 
@@ -308,7 +324,16 @@ export async function spaceModSetStatus(form: FormData) {
       p_note: str(form, "note", 300),
     }),
   );
+  publicChanged();
   revalidatePath(COMMUNITY.home, "layout");
+}
+
+export async function setSpacePublic(form: FormData) {
+  const space = str(form, "space", 40);
+  must(await (await db()).rpc("set_space_public", { p_space: space, p_public: form.get("public") === "yes" }));
+  publicChanged();
+  revalidatePath(COMMUNITY.home, "layout");
+  revalidatePath("/team/community");
 }
 
 export async function setSpaceModerator(_: FormState, form: FormData): Promise<FormState> {
@@ -328,6 +353,7 @@ export async function deleteMyAccount(_: FormState, form: FormData): Promise<For
   const supabase = await db();
   const { error } = await supabase.rpc("delete_my_account", { p_confirm: "DELETE" });
   if (error) return { error: friendly(error.message) };
+  publicChanged();
   await supabase.auth.signOut();
   redirect("/?deleted=1");
 }
