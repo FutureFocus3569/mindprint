@@ -5,9 +5,13 @@ import { COMMUNITY } from "@/lib/community/config";
  * hidden while the product focuses on the parenting community (23 Dec 2026).
  * Nothing is deleted: set mindprint to true to bring them all back.
  */
+const MINDPRINT = false;
+
 export const SITE = {
-  mindprint: false,
+  mindprint: MINDPRINT,
   name: COMMUNITY.name,
+  /** App icons and favicon (public/icons/<set>/). The mark beside the name is public/brand/symbol.svg. */
+  icons: MINDPRINT ? "/icons/mindprint" : "/icons/wevven",
   description: "An anonymous community where parents ask questions, share what’s working and find people going through the same stage.",
 };
 
